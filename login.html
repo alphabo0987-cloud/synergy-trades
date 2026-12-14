@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Synergy</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 900: '#0a0f1c' },
+            accent: '#0ea5e9'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-sky-50 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="font-semibold text-lg tracking-wide">Synergy</a>
+
+      <nav class="flex items-center gap-6 text-sm">
+        <a href="contact.html" class="hover:text-sky-300 transition">Contact</a>
+        <a href="register.html" class="hover:text-sky-300 transition">Register</a>
+        <a href="login.html" class="hover:text-sky-300 transition">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Login Form Section -->
+  <div class="flex-1 flex items-center justify-center px-4 py-12">
+    <div class="w-full max-w-md">
+
+      <!-- Logo -->
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-red-500 text-white text-xl font-bold">
+          S
+        </div>
+      </div>
+
+      <!-- Form Card -->
+      <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8">
+
+        <form id="login-form" method="POST" class="space-y-5">
+
+          <!-- Email -->
+          <div>
+            <label for="email" class="block text-sm text-gray-500 mb-1.5">email</label>
+
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+              </span>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+                class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition"
+              >
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div>
+            <label for="password" class="block text-sm text-gray-500 mb-1.5">password</label>
+
+            <div class="relative">
+              <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+              </span>
+
+              <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                autocomplete="current-password"
+                class="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition"
+              >
+            </div>
+          </div>
+
+          <!-- Error Message -->
+          <p id="login-error" class="text-red-500 text-sm hidden" role="alert"></p>
+
+          <!-- Success Message -->
+          <p id="login-success" class="text-green-600 text-sm hidden" role="status"></p>
+
+          <!-- Sign In Button -->
+          <button
+            type="submit"
+            id="login-btn"
+            class="w-full bg-sky-500 hover:bg-sky-600 disabled:opacity-60 text-white font-medium py-3 rounded-lg transition duration-200"
+          >
+            Sign In
+          </button>
+
+        </form>
+
+        <!-- Forgot Password -->
+        <div class="text-center mt-5">
+          <a href="forgot-password.html" class="text-sm text-sky-500 hover:text-sky-600 transition">
+            Forgot Password?
+          </a>
+        </div>
+
+        <!-- Sign Up -->
+        <div class="text-center mt-4 text-sm text-gray-600">
+          Dont have an account?
+          <a href="register.html" class="text-sky-500 hover:text-sky-600 font-medium transition">Sign Up</a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Supabase Login Script -->
+  <script>
+    const SYNERGY_LOGIN_URL = 'https://cebzqvaxyzjprnjnoaba.supabase.co';
+
+    const SYNERGY_LOGIN_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNlYnpxdmF4eXpqcHJuam5vYWJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTA2MjIsImV4cCI6MjExMjQ4NjYyMn0.Cl0BiCWIQnqODq03PdjxrdR3bLmmtFnYfGJfE7KywVI';
+
+    const synergyLoginClient = window.supabase.createClient(
+      SYNERGY_LOGIN_URL,
+      SYNERGY_LOGIN_KEY
+    );
+
+    const loginForm = document.getElementById('login-form');
+    const loginButton = document.getElementById('login-btn');
+    const loginError = document.getElementById('login-error');
+    const loginSuccess = document.getElementById('login-success');
+
+    loginForm.addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      loginError.classList.add('hidden');
+      loginSuccess.classList.add('hidden');
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+
+      loginButton.disabled = true;
+      loginButton.textContent = 'Signing in...';
+
+      try {
+        const { data, error } = await synergyLoginClient.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
+
+        if (error) {
+          throw error;
+        }
+
+        if (!data.user) {
+          throw new Error('Login could not be completed. Please try again.');
+        }
+
+        loginSuccess.textContent = 'Login successful! Opening your dashboard...';
+        loginSuccess.classList.remove('hidden');
+
+        window.location.href = 'dashboard.html';
+
+      } catch (error) {
+        console.error('Login error:', error);
+
+        loginError.textContent =
+          error.message || 'Unable to sign in. Please try again.';
+
+        loginError.classList.remove('hidden');
+
+        loginButton.disabled = false;
+        loginButton.textContent = 'Sign In';
+      }
+    });
+  </script>
+
+</body>
+</html>

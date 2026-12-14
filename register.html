@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create An Account | Synergy</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 900: '#0a0f1c' },
+            accent: '#0ea5e9'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-sky-50 min-h-screen">
+
+  <!-- Top Navigation Bar -->
+  <header class="bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="font-semibold text-lg tracking-wide">Synergy</a>
+
+      <nav class="flex items-center gap-6 text-sm">
+        <a href="contact.html" class="hover:text-sky-300 transition">Contact</a>
+        <a href="register.html" class="hover:text-sky-300 transition">Register</a>
+        <a href="login.html" class="hover:text-sky-300 transition">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page Title -->
+  <div class="text-center pt-10 pb-6">
+    <h1 class="text-xl font-medium text-gray-800">Create An Account</h1>
+  </div>
+
+  <!-- Registration Form -->
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-8">
+
+      <form id="register-form" method="POST" class="space-y-5">
+
+        <!-- Currency + Email -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="currency" class="block text-sm text-gray-600 mb-1.5">Currency</label>
+            <select id="currency" name="currency" required
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg bg-white">
+              <option value="USD" selected>USD</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+              <option value="CAD">CAD</option>
+              <option value="AUD">AUD</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="email" class="block text-sm text-gray-600 mb-1.5">Email</label>
+            <input type="email" id="email" name="email" required
+              autocomplete="email"
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+          </div>
+        </div>
+
+        <!-- Passwords -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="password" class="block text-sm text-gray-600 mb-1.5">Password</label>
+            <input type="password" id="password" name="password" required minlength="8"
+              autocomplete="new-password"
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+          </div>
+
+          <div>
+            <label for="confirm_password" class="block text-sm text-gray-600 mb-1.5">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" required minlength="8"
+              autocomplete="new-password"
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+          </div>
+        </div>
+
+        <!-- First Name + Last Name -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="first_name" class="block text-sm text-gray-600 mb-1.5">First Name</label>
+            <input type="text" id="first_name" name="first_name" required
+              autocomplete="given-name"
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+          </div>
+
+          <div>
+            <label for="last_name" class="block text-sm text-gray-600 mb-1.5">Last Name</label>
+            <input type="text" id="last_name" name="last_name" required
+              autocomplete="family-name"
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+          </div>
+        </div>
+
+        <!-- Mobile + Country -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="mobile" class="block text-sm text-gray-600 mb-1.5">Mobile Number</label>
+            <input type="tel" id="mobile" name="mobile" required
+              autocomplete="tel"
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+          </div>
+
+          <div>
+            <label for="country" class="block text-sm text-gray-600 mb-1.5">Country</label>
+            <select id="country" name="country" required
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg bg-white">
+              <option value="United States" selected>United States</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="Canada">Canada</option>
+              <option value="Australia">Australia</option>
+              <option value="Germany">Germany</option>
+              <option value="France">France</option>
+              <option value="Nigeria">Nigeria</option>
+              <option value="South Africa">South Africa</option>
+              <option value="India">India</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- State + City -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="state" class="block text-sm text-gray-600 mb-1.5">State / Province</label>
+            <input type="text" id="state" name="state"
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+          </div>
+
+          <div>
+            <label for="city" class="block text-sm text-gray-600 mb-1.5">City</label>
+            <input type="text" id="city" name="city"
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+          </div>
+        </div>
+
+        <!-- Address + Date of Birth -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label for="address" class="block text-sm text-gray-600 mb-1.5">Address</label>
+            <input type="text" id="address" name="address"
+              autocomplete="street-address"
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+          </div>
+
+          <div>
+            <label for="dob" class="block text-sm text-gray-600 mb-1.5">Date Of Birth</label>
+            <input type="date" id="dob" name="dob" required
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="flex items-start gap-2 pt-2">
+          <input type="checkbox" id="terms" name="terms" required
+            class="mt-1 w-4 h-4 text-sky-500 border-gray-300 rounded">
+
+          <label for="terms" class="text-sm text-gray-600 leading-snug">
+            I Declare That The Information Provided Is Correct And Accept All Terms Of Service
+          </label>
+        </div>
+
+        <!-- Messages -->
+        <p id="register-error" class="text-red-500 text-sm hidden" role="alert"></p>
+        <p id="register-success" class="text-green-600 text-sm hidden" role="status"></p>
+
+        <!-- Submit Button -->
+        <button type="submit" id="register-btn"
+          class="w-full bg-sky-500 hover:bg-sky-600 disabled:opacity-60 text-white font-medium py-3 rounded-lg transition duration-200 uppercase tracking-wide text-sm">
+          Create My Account
+        </button>
+
+      </form>
+    </div>
+
+    <p class="text-center text-sm text-gray-600 mt-6">
+      Already have an account?
+      <a href="login.html" class="text-sky-500 hover:text-sky-600 font-medium transition">Login</a>
+    </p>
+  </div>
+
+  <!-- Supabase Registration Script: only declare the client once -->
+  <script>
+    const SYNERGY_SUPABASE_URL = 'https://cebzqvaxyzjprnjnoaba.supabase.co';
+
+    const SYNERGY_SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNlYnpxdmF4eXpqcHJuam5vYWJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY5MTA2MjIsImV4cCI6MjExMjQ4NjYyMn0.Cl0BiCWIQnqODq03PdjxrdR3bLmmtFnYfGJfE7KywVI';
+
+    const synergySupabase = window.supabase.createClient(
+      SYNERGY_SUPABASE_URL,
+      SYNERGY_SUPABASE_ANON_KEY
+    );
+
+    const registrationForm = document.getElementById('register-form');
+    const registrationButton = document.getElementById('register-btn');
+    const registrationError = document.getElementById('register-error');
+    const registrationSuccess = document.getElementById('register-success');
+
+    registrationForm.addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      registrationError.classList.add('hidden');
+      registrationSuccess.classList.add('hidden');
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirm_password').value;
+
+      if (password !== confirmPassword) {
+        registrationError.textContent = 'Passwords do not match.';
+        registrationError.classList.remove('hidden');
+        return;
+      }
+
+      if (password.length < 8) {
+        registrationError.textContent = 'Your password must contain at least 8 characters.';
+        registrationError.classList.remove('hidden');
+        return;
+      }
+
+      registrationButton.disabled = true;
+      registrationButton.textContent = 'Creating Account...';
+
+      try {
+        const firstName = document.getElementById('first_name').value.trim();
+        const lastName = document.getElementById('last_name').value.trim();
+
+        const { data, error } = await synergySupabase.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            data: {
+              full_name: firstName + ' ' + lastName,
+              first_name: firstName,
+              last_name: lastName,
+              phone: document.getElementById('mobile').value.trim(),
+              currency: document.getElementById('currency').value,
+              country: document.getElementById('country').value,
+              state: document.getElementById('state').value.trim(),
+              city: document.getElementById('city').value.trim(),
+              address: document.getElementById('address').value.trim(),
+              date_of_birth: document.getElementById('dob').value
+            }
+          }
+        });
+
+        if (error) {
+          throw error;
+        }
+
+        if (data.session) {
+          registrationSuccess.textContent =
+            'Account created successfully! You can now log in.';
+        } else {
+          registrationSuccess.textContent =
+            'Your registration was received. Check your email if verification is required.';
+        }
+
+        registrationSuccess.classList.remove('hidden');
+        registrationButton.textContent = 'Account Created';
+
+      } catch (error) {
+        console.error('Registration error:', error);
+
+        registrationError.textContent =
+          error.message || 'Something went wrong. Please try again.';
+
+        registrationError.classList.remove('hidden');
+        registrationButton.disabled = false;
+        registrationButton.textContent = 'Create My Account';
+      }
+    });
+  </script>
+
+</body>
+</html>
