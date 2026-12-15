@@ -32,10 +32,10 @@
     .site-drawer { --drawer-bg:#050505; --drawer-text:#f8fafc; position:fixed; z-index:1001; inset:0 auto 0 0; width:min(300px,88vw); padding:22px 18px; overflow-y:auto; background:var(--drawer-bg); color:var(--drawer-text); transform:translateX(-105%); transition:transform .32s cubic-bezier(.2,.75,.25,1); box-shadow:12px 0 40px rgba(0,0,0,.35); }
     .site-drawer.is-open { transform:translateX(0); }
     .drawer-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
-    .drawer-brand { color:inherit; font-size:18px; font-weight:600; text-decoration:none; }
-    .drawer-close { border:0; background:transparent; color:inherit; font-size:30px; line-height:1; cursor:pointer; padding:2px 8px; }
+    .drawer-brand { color:inherit; font-size:20.3px; font-weight:600; text-decoration:none; }
+    .drawer-close { border:0; background:transparent; color:inherit; font-size:33.8px; line-height:1; cursor:pointer; padding:2px 8px; }
     .drawer-links { display:flex; flex-direction:column; gap:2px; }
-    .drawer-links a { display:block; color:inherit; text-decoration:none; min-height:32px; padding:7px 8px; border-radius:6px; font-size:12px; }
+    .drawer-links a { display:block; color:inherit; text-decoration:none; min-height:32px; padding:7px 8px; border-radius:6px; font-size:13.5px; }
     .drawer-links a:hover { background:rgba(148,163,184,.16); color:#38bdf8; }
     .theme-toggle { display:grid; place-items:center; width:34px; height:34px; padding:0; border:1px solid rgba(148,163,184,.35); border-radius:50%; color:inherit; background:rgba(148,163,184,.1); cursor:pointer; margin:0 0 8px 8px; }
     .theme-toggle svg { width:17px; height:17px; }
@@ -44,20 +44,20 @@
     header .flex.items-center.justify-between { min-height:44px; }
     nav.fixed { background:#01001f; }
     .cookie-main { width:min(834px,calc(100% - 32px)); margin:0 auto; padding:70px 0 45px; }
-    .cookie-main h1 { font-size:30px; line-height:1.2; font-weight:400; margin:0 0 11px; color:#fff; }
-    .cookie-panel { background:#0b1017; padding:16px; color:#d1d5db; font-size:14px; line-height:1.5; }
+    .cookie-main h1 { font-size:33.8px; line-height:1.2; font-weight:400; margin:0 0 11px; color:#fff; }
+    .cookie-panel { background:#0b1017; padding:16px; color:#d1d5db; font-size:15.8px; line-height:1.5; }
     .cookie-panel p { margin:0 0 14px; }
     .cookie-panel .cookie-uses p { margin-bottom:14px; }
     .cookie-panel section { margin-top:43px; }
-    .cookie-panel h2 { color:#f8fafc; font-size:15px;font-weight:500; line-height:1.4; font-weight:400; margin:0 0 14px; text-transform:uppercase; }
+    .cookie-panel h2 { color:#f8fafc; font-size:16.9px;font-weight:500; line-height:1.4; font-weight:400; margin:0 0 14px; text-transform:uppercase; }
     .cookie-panel a { color:inherit; }
     .cookie-footer { background:#01001f; padding:36px 16px 40px; }
     .cookie-footer-inner { width:min(818px,100%); margin:0 auto; display:flex; justify-content:space-between; align-items:flex-start; gap:28px; }
-    .cookie-contact { display:grid; gap:14px; font-size:11px; color:#cbd5e1; }
+    .cookie-contact { display:grid; gap:14px; font-size:12.4px; color:#cbd5e1; }
     .cookie-contact a,.cookie-footer a { color:inherit; text-decoration:none; }
     .cookie-footer a:hover { color:#fff; }
-    .cookie-links { display:flex; gap:53px; margin-right:30px; font-size:10px; color:#cbd5e1; }
-    .cookie-links h2 { color:#f8fafc; font-size:13px; font-weight:400; margin:0 0 5px; }
+    .cookie-links { display:flex; gap:53px; margin-right:30px; font-size:11.3px; color:#cbd5e1; }
+    .cookie-links h2 { color:#f8fafc; font-size:14.6px; font-weight:400; margin:0 0 5px; }
     .cookie-links a { display:block; line-height:1.5; }
     body.dark-mode { background:#000 !important; color:#fff !important; }
     body.dark-mode h1, body.dark-mode h2 { color:#f8fafc !important; }
@@ -82,10 +82,10 @@
     body.menu-open { overflow:hidden; }
     @media (max-width:640px) {
       .cookie-main { padding-top:64px; padding-bottom:36px; }
-      .cookie-main h1 { font-size:27px; }
-      .cookie-panel { padding:16px; font-size:13px; line-height:1.55; }
+      .cookie-main h1 { font-size:30.4px; }
+      .cookie-panel { padding:16px; font-size:14.6px; line-height:1.55; }
       .cookie-panel section { margin-top:30px; }
-      .cookie-panel h2 { font-size:12px; }
+      .cookie-panel h2 { font-size:13.5px; }
       .cookie-footer-inner { flex-direction:column; gap:26px; }
       .cookie-links { width:100%; justify-content:space-between; gap:12px; margin-right:0; }
     }
@@ -93,7 +93,7 @@
     html, body { overflow-x: hidden; max-width: 100%; }
     @media (max-width: 900px) {
       .bitcoin-footer-inner, .cookie-footer-inner, .mining-footer-inner, .crypto-footer-inner, .forex-footer-inner, .options-footer-inner, .stocks-footer-inner, .swing-footer-inner { flex-direction: column !important; gap: 24px !important; }
-      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { width: 100% !important; margin-right: 0 !important; flex-wrap: wrap !important; gap: 20px !important; font-size: 12px !important; }
+      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { width: 100% !important; margin-right: 0 !important; flex-wrap: wrap !important; gap: 20px !important; font-size: 13.5px !important; }
     }
     @media (max-width: 480px) {
       .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px 16px !important; }

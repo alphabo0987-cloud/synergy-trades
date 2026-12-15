@@ -30,20 +30,20 @@
     .site-drawer { --drawer-bg:#050505; --drawer-text:#f8fafc; position:fixed; z-index:1001; inset:0 auto 0 0; width:min(300px,88vw); padding:22px 18px; overflow-y:auto; background:var(--drawer-bg); color:var(--drawer-text); transform:translateX(-105%); transition:transform .32s cubic-bezier(.2,.75,.25,1); box-shadow:12px 0 40px rgba(0,0,0,.35); }
     .site-drawer.is-open { transform:translateX(0); }
     .drawer-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
-    .drawer-brand { color:inherit; font-size:18px; font-weight:600; text-decoration:none; }
-    .drawer-close { border:0; background:transparent; color:inherit; font-size:30px; line-height:1; cursor:pointer; padding:2px 8px; }
+    .drawer-brand { color:inherit; font-size:20.3px; font-weight:600; text-decoration:none; }
+    .drawer-close { border:0; background:transparent; color:inherit; font-size:33.8px; line-height:1; cursor:pointer; padding:2px 8px; }
     .drawer-links { display:flex; flex-direction:column; gap:2px; }
-    .drawer-links a { display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none; min-height:32px; padding:5px 8px; border-radius:6px; font-size:12px; transition:background .2s,color .2s; }
+    .drawer-links a { display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none; min-height:32px; padding:5px 8px; border-radius:6px; font-size:13.5px; transition:background .2s,color .2s; }
     .drawer-links a:hover { background:rgba(148,163,184,.16); color:#38bdf8; }
     .drawer-links svg { width:15px; height:15px; flex:none; }
     .theme-toggle { display:grid; place-items:center; width:34px; height:34px; padding:0; border:1px solid rgba(148,163,184,.35); border-radius:50%; color:inherit; background:rgba(148,163,184,.1); cursor:pointer; }
     .theme-icon svg { width:17px; height:17px; }
     .theme-icon .sun-icon { display:none; }
     .copy-main { width:min(980px,calc(100% - 48px)); padding-top:64px; padding-bottom:48px; }
-    .copy-title { margin:0 0 16px; font-size:32px; line-height:1.2; font-weight:400; }
-    .copy-content { background:#0b1017; padding:24px; color:#d1d5db; font-size:14px; line-height:1.6; }
+    .copy-title { margin:0 0 16px; font-size:36px; line-height:1.2; font-weight:400; }
+    .copy-content { background:#0b1017; padding:24px; color:#d1d5db; font-size:15.8px; line-height:1.6; }
     .copy-content section + section { margin-top:28px; }
-    .copy-content h2 { margin:0 0 12px; color:#f8fafc; font-size:13px; line-height:1.4; font-weight:400; }
+    .copy-content h2 { margin:0 0 12px; color:#f8fafc; font-size:14.6px; line-height:1.4; font-weight:400; }
     .copy-content p { margin:0 0 14px; color:#d1d5db; }
     .copy-content p:last-child { margin-bottom:0; }
     .copy-footer-inner { width:min(980px,calc(100% - 48px)); }
@@ -60,33 +60,33 @@
     body.menu-open { overflow:hidden; }
     @media (min-width:801px) and (max-width:1024px) {
       .copy-main { width:min(820px,calc(100% - 48px)); }
-      .copy-title { font-size:28px; }
-      .copy-content { padding:20px; font-size:12px; line-height:1.55; }
+      .copy-title { font-size:31.5px; }
+      .copy-content { padding:20px; font-size:13.5px; line-height:1.55; }
       .copy-content section + section { margin-top:24px; }
-      .copy-content h2 { margin-bottom:12px; font-size:12px; }
+      .copy-content h2 { margin-bottom:12px; font-size:13.5px; }
       .copy-content p { margin-bottom:12px; }
       .copy-footer-inner { width:min(820px,calc(100% - 48px)); }
     }
     @media (max-width:800px) {
       .copy-main { width:min(640px,calc(100% - 32px)); padding-top:56px; padding-bottom:36px; }
-      .copy-title { margin-bottom:12px; font-size:24px; }
-      .copy-content { padding:12px; font-size:13px; line-height:1.55; }
+      .copy-title { margin-bottom:12px; font-size:27px; }
+      .copy-content { padding:12px; font-size:14.6px; line-height:1.55; }
       .copy-content section + section { margin-top:18px; }
-      .copy-content h2 { margin-bottom:10px; font-size:13px; }
+      .copy-content h2 { margin-bottom:10px; font-size:14.6px; }
       .copy-content p { margin-bottom:10px; }
       .copy-footer-inner { width:min(640px,calc(100% - 32px)); }
     }
     @media (max-width:640px) {
       .copy-main { padding-top:64px; }
-      .copy-content { font-size:13px; line-height:1.55; padding:18px; }
-      .copy-content h2 { font-size:12px; }
+      .copy-content { font-size:14.6px; line-height:1.55; padding:18px; }
+      .copy-content h2 { font-size:13.5px; }
     }
     @media (prefers-reduced-motion:reduce) { .site-drawer,.drawer-backdrop { transition:none; } }
 
     html, body { overflow-x: hidden; max-width: 100%; }
     @media (max-width: 900px) {
       .bitcoin-footer-inner, .cookie-footer-inner, .mining-footer-inner, .crypto-footer-inner, .forex-footer-inner, .options-footer-inner, .stocks-footer-inner, .swing-footer-inner { flex-direction: column !important; gap: 24px !important; }
-      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { width: 100% !important; margin-right: 0 !important; flex-wrap: wrap !important; gap: 20px !important; font-size: 12px !important; }
+      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { width: 100% !important; margin-right: 0 !important; flex-wrap: wrap !important; gap: 20px !important; font-size: 13.5px !important; }
     }
     @media (max-width: 480px) {
       .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px 16px !important; }
@@ -177,7 +177,7 @@
     </article>
   </main>
 
-  <footer class="bg-[#01001f] border-t border-white/10 py-7 text-[11px] text-gray-300">
+  <footer class="bg-[#01001f] border-t border-white/10 py-7 text-[12.4px] text-gray-300">
     <div class="copy-footer-inner mx-auto flex flex-col sm:flex-row items-start justify-between gap-6">
       <div class="space-y-2">
         <p><a href="tel:+13463030674" class="hover:text-white">☎ +1 (346) 303-0674</a></p>

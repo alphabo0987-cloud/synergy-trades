@@ -32,30 +32,30 @@
     .site-drawer { --drawer-bg:#0f172a; --drawer-text:#f8fafc; --drawer-muted:#94a3b8; position:fixed; z-index:1001; inset:0 auto 0 0; width:min(350px,88vw); padding:24px; overflow-y:auto; background:var(--drawer-bg); color:var(--drawer-text); transform:translateX(-105%); transition:transform .32s cubic-bezier(.2,.75,.25,1); box-shadow:12px 0 40px rgba(0,0,0,.28); }
     .site-drawer.is-open { transform:translateX(0); }
     .drawer-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:36px; }
-    .drawer-brand { color:inherit; font-size:20px; font-weight:650; text-decoration:none; letter-spacing:.02em; }
-    .drawer-close { border:0; background:transparent; color:inherit; font-size:32px; line-height:1; cursor:pointer; padding:2px 8px; }
+    .drawer-brand { color:inherit; font-size:22.5px; font-weight:650; text-decoration:none; letter-spacing:.02em; }
+    .drawer-close { border:0; background:transparent; color:inherit; font-size:36px; line-height:1; cursor:pointer; padding:2px 8px; }
     .drawer-links { display:flex; flex-direction:column; gap:3px; }
-    .drawer-links a { display:block; color:inherit; text-decoration:none; padding:11px 12px; border-radius:7px; font-size:14px; transition:background .2s,color .2s; }
+    .drawer-links a { display:block; color:inherit; text-decoration:none; padding:11px 12px; border-radius:7px; font-size:15.8px; transition:background .2s,color .2s; }
     .drawer-links a:hover { background:rgba(148,163,184,.16); color:#38bdf8; }
     body.menu-open { overflow:hidden; }
     nav.fixed { background:#01001f; }
     @media (min-width:768px) { nav.fixed [data-theme-toggle] { display:none !important; } }
     .prose-page { width:min(1040px,calc(100% - 32px)); margin:0 auto; padding:82px 0 91px; }
-    .prose-page h1 { font-size:36px; line-height:1.2; font-weight:400; margin:0 0 21px; color:#fff; }
-    .crypto-panel { display:grid; gap:18px; background:#0b1017; padding:20px; color:#f1f5f9; font-size:13px; line-height:1.4; }
+    .prose-page h1 { font-size:40.5px; line-height:1.2; font-weight:400; margin:0 0 21px; color:#fff; }
+    .crypto-panel { display:grid; gap:18px; background:#0b1017; padding:20px; color:#f1f5f9; font-size:14.6px; line-height:1.4; }
     .crypto-panel p { margin:0; color:#f1f5f9; }
-    .crypto-panel section h2 { font-size:13px; line-height:1.4; font-weight:400; margin:0; color:#f8fafc; }
+    .crypto-panel section h2 { font-size:14.6px; line-height:1.4; font-weight:400; margin:0; color:#f8fafc; }
     .crypto-footer { background:#01001f; padding:44px 16px 54px; }
     .crypto-footer-inner { width:min(1020px,100%); margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:40px; }
-    .crypto-contact { display:grid; gap:18px; font-size:12px; color:#cbd5e1; }
+    .crypto-contact { display:grid; gap:18px; font-size:13.5px; color:#cbd5e1; }
     .crypto-contact a,.crypto-footer a { color:inherit; text-decoration:none; }
     .crypto-footer a:hover { color:#fff; }
-    .crypto-footer-links { width:500px; display:flex; justify-content:space-between; gap:28px; font-size:12px; color:#cbd5e1; }
-    .crypto-footer-links h2 { color:#f8fafc; font-size:16px; font-weight:400; margin:0 0 5px; }
+    .crypto-footer-links { width:500px; display:flex; justify-content:space-between; gap:28px; font-size:13.5px; color:#cbd5e1; }
+    .crypto-footer-links h2 { color:#f8fafc; font-size:18px; font-weight:400; margin:0 0 5px; }
     .crypto-footer-links a { display:block; line-height:1.5; }
     .card { background:#0f172a; border:1px solid rgba(148,163,184,.15); border-radius:10px; padding:1.25rem 1.4rem; margin-bottom:1rem; }
     .faq-item { background:#0f172a; border:1px solid rgba(148,163,184,.15); border-radius:10px; margin-bottom:.6rem; overflow:hidden; }
-    .faq-item summary { cursor:pointer; padding:14px 16px; font-size:15px; color:#e2e8f0; list-style:none; }
+    .faq-item summary { cursor:pointer; padding:14px 16px; font-size:16.9px; color:#e2e8f0; list-style:none; }
     .faq-item summary::-webkit-details-marker { display:none; }
     .faq-item[open] summary { border-bottom:1px solid rgba(148,163,184,.12); }
     .faq-item p { padding:12px 16px 16px; margin:0; }
@@ -84,18 +84,18 @@
     }
     @media (max-width:640px) {
       .prose-page { padding:64px 0 48px; }
-      .prose-page h1 { font-size:30px; margin-bottom:14px; }
-      .crypto-panel { padding:16px; gap:20px; font-size:14px; line-height:1.5; }
-      .crypto-panel section h2 { font-size:14px; }
+      .prose-page h1 { font-size:33.8px; margin-bottom:14px; }
+      .crypto-panel { padding:16px; gap:20px; font-size:15.8px; line-height:1.5; }
+      .crypto-panel section h2 { font-size:15.8px; }
       .crypto-footer-inner { flex-direction:column; gap:28px; }
-      .crypto-footer-links { width:100%; gap:14px; font-size:11px; }
-      .crypto-footer-links h2 { font-size:14px; }
+      .crypto-footer-links { width:100%; gap:14px; font-size:12.4px; }
+      .crypto-footer-links h2 { font-size:15.8px; }
     }
 
     html, body { overflow-x: hidden; max-width: 100%; }
     @media (max-width: 900px) {
       .bitcoin-footer-inner, .cookie-footer-inner, .mining-footer-inner, .crypto-footer-inner, .forex-footer-inner, .options-footer-inner, .stocks-footer-inner, .swing-footer-inner { flex-direction: column !important; gap: 24px !important; }
-      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { width: 100% !important; margin-right: 0 !important; flex-wrap: wrap !important; gap: 20px !important; font-size: 12px !important; }
+      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { width: 100% !important; margin-right: 0 !important; flex-wrap: wrap !important; gap: 20px !important; font-size: 13.5px !important; }
     }
     @media (max-width: 480px) {
       .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px 16px !important; }

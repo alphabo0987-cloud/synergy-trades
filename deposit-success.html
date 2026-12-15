@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0f1c">
+  <title>Deposit Request Received | Synergy</title>
+  <link rel="stylesheet" href="synergy-design.css">
+  <style>
+    body{min-height:100vh;margin:0;display:flex;flex-direction:column;background:#f3f6fa;color:#172033;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    body.dark-mode{background:#0a0e1a;color:#f8fafc}
+    .success-header{height:64px;padding:0 24px;display:flex;align-items:center;justify-content:space-between;background:#0a0f1c;color:#fff}
+    .success-brand{color:inherit;text-decoration:none;font-size:20px;font-weight:700;letter-spacing:.04em}
+    .success-home{color:#dbeafe;text-decoration:none;font-size:14px}
+    .success-home:hover{color:#fff}
+    .success-theme{width:36px;height:36px;display:grid;place-items:center;border:1px solid #475569;border-radius:50%;background:#172235;color:#fff;cursor:pointer}
+    .success-theme svg{width:18px;height:18px}
+    .success-main{width:min(100% - 32px,560px);margin:auto;box-sizing:border-box;padding:48px 0}
+    .success-card{padding:36px;border:1px solid #e2e8f0;border-radius:20px;background:#fff;box-shadow:0 16px 48px rgba(15,23,42,.08);text-align:center}
+    .success-icon{width:64px;height:64px;margin:0 auto 20px;display:grid;place-items:center;border-radius:50%;background:#dcfce7;color:#15803d}
+    .success-icon[hidden],.success-details[hidden],.success-note[hidden]{display:none}
+    .success-icon svg{width:34px;height:34px}
+    .success-card h1{margin:0 0 10px;font-size:clamp(24px,5vw,32px);line-height:1.2;color:#111827}
+    .success-intro{margin:0 auto 24px;max-width:430px;color:#526174;line-height:1.6}
+    .success-details{padding:18px;border:1px solid #dbe3ec;border-radius:12px;background:#f8fafc;text-align:left}
+    .success-detail{display:flex;justify-content:space-between;gap:16px;padding:8px 0}
+    .success-detail+.success-detail{border-top:1px solid #e2e8f0}
+    .success-label{color:#64748b}
+    .success-value{font-weight:650;text-align:right;overflow-wrap:anywhere}
+    .success-reference{font-size:13px;font-weight:500}
+    .success-note{margin:20px 0 0;padding:14px;border-left:3px solid #f59e0b;border-radius:6px;background:#fffbeb;color:#713f12;font-size:14px;line-height:1.55;text-align:left}
+    .success-actions{margin-top:24px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .success-button{min-height:44px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #0891b2;border-radius:9px;background:#0891b2;color:#fff;font-weight:650;text-decoration:none}
+    .success-button:hover{background:#0e7490}
+    .success-button.secondary{background:transparent;color:#0e7490}
+    .success-footer{padding:18px;text-align:center;color:#64748b;font-size:13px}
+    body.dark-mode .success-header{background:#0b1118}
+    body.dark-mode .success-card{border-color:#26364b;background:#121d2d;box-shadow:0 16px 48px rgba(0,0,0,.2)}
+    body.dark-mode .success-card h1{color:#f8fafc}
+    body.dark-mode .success-intro,body.dark-mode .success-label,body.dark-mode .success-footer{color:#aab8ca}
+    body.dark-mode .success-details{border-color:#344256;background:#172235}
+    body.dark-mode .success-detail+.success-detail{border-color:#344256}
+    body.dark-mode .success-note{border-color:#f59e0b;background:#332b18;color:#fde68a}
+    body.dark-mode .success-button.secondary{color:#67e8f9}
+    @media(max-width:520px){.success-header{height:58px;padding:0 14px}.success-card{padding:26px 18px}.success-detail{align-items:flex-start;flex-direction:column;gap:4px}.success-value{text-align:left}.success-main{padding:28px 0}}
+  </style>
+</head>
+<body>
+  <header class="success-header">
+    <a class="success-brand" href="dashboard.html">SYNERGY</a>
+    <div style="display:flex;align-items:center;gap:16px">
+      <a class="success-home" href="dashboard.html">Dashboard</a>
+      <button class="success-theme" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="success-main">
+    <section class="success-card" aria-labelledby="success-title" aria-live="polite">
+      <div class="success-icon" id="success-icon" aria-hidden="true" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>
+      </div>
+      <h1 id="success-title">Checking deposit request</h1>
+      <p class="success-intro" id="success-intro">Please wait while we check the request reference.</p>
+      <div class="success-details" id="success-details" hidden>
+        <div class="success-detail"><span class="success-label">Reference</span><strong class="success-value success-reference" id="deposit-reference">Loading…</strong></div>
+        <div class="success-detail"><span class="success-label">Status</span><strong class="success-value">PENDING</strong></div>
+      </div>
+      <p class="success-note" id="success-note" hidden>No wallet balance has been credited yet. The payment must be independently verified and approved before funds are added.</p>
+      <div class="success-actions">
+        <a class="success-button" href="dashboard.html">Return to dashboard</a>
+        <a class="success-button secondary" href="dashboard.html#deposits">View deposit history</a>
+      </div>
+    </section>
+  </main>
+  <footer class="success-footer">Synergy. All Rights Reserved.</footer>
+  <script>
+    const reference = new URLSearchParams(window.location.search).get('reference') || '';
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    const hasReference = uuidPattern.test(reference);
+    if (hasReference) {
+      document.getElementById('success-title').textContent = 'Deposit request submitted';
+      document.getElementById('success-intro').textContent = 'Your deposit request was received successfully. We will verify the payment before updating your account.';
+      document.getElementById('deposit-reference').textContent = reference;
+      document.getElementById('success-icon').hidden = false;
+      document.getElementById('success-details').hidden = false;
+      document.getElementById('success-note').hidden = false;
+    } else {
+      document.getElementById('success-title').textContent = 'Deposit status unavailable';
+      document.getElementById('success-intro').textContent = 'We could not confirm a deposit request reference. Check your deposit history before submitting again.';
+    }
+
+    const themeToggle = document.getElementById('theme-toggle');
+    function applyTheme(theme) {
+      const dark = theme === 'dark';
+      document.body.classList.toggle('dark-mode', dark);
+      themeToggle.querySelector('.moon-icon').style.display = dark ? 'none' : 'block';
+      themeToggle.querySelector('.sun-icon').style.display = dark ? 'block' : 'none';
+      themeToggle.setAttribute('aria-pressed', String(dark));
+    }
+    let savedTheme = 'dark';
+    try { savedTheme = localStorage.getItem('synergy-theme') || 'dark'; } catch (_) {}
+    applyTheme(savedTheme);
+    themeToggle.addEventListener('click', () => {
+      const nextTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      try { localStorage.setItem('synergy-theme', nextTheme); } catch (_) {}
+    });
+  </script>
+</body>
+</html>

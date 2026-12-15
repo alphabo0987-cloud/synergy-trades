@@ -54,7 +54,7 @@
       z-index: 10;
     }
 
-    .logo{font-size:13px;font-weight:500;color:#fff;text-decoration:none}
+    .logo{font-size:14.6px;font-weight:500;color:#fff;text-decoration:none}
     .burger{width:16px;height:12px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}
     .burger i{display:block;height:2px;background:#fff;border-radius:2px}
 
@@ -81,8 +81,8 @@
 
     .headline{text-align:center;margin:2.6vw 0 2.6vw;opacity:0;transform:translateX(-40px);transition:opacity 1.1s ease .5s,transform 1.1s ease .5s}
     .headline.in{opacity:1;transform:none}
-    .headline h2{font-size:clamp(20px,1.65vw,28px);font-weight:400}
-    .headline p{font-size:clamp(12px,.85vw,14px);margin-top:.6vw;font-weight:500}
+    .headline h2{font-size:clamp(22.5px,1.65vw,31.5px);font-weight:400}
+    .headline p{font-size:clamp(13.5px,.85vw,15.8px);margin-top:.6vw;font-weight:500}
 
     @media(max-width:700px){.row{grid-template-columns:repeat(2,1fr);row-gap:22px}.tile{width:34vw}.hero{padding-top:90px}}
   </style>
@@ -139,12 +139,12 @@
 
     /* ---------- Text column ---------- */
     .copy .copy__text { max-width: 460px; }
-    .copy .copy__title { margin: 0 0 28px; font-size: 28px; font-weight: 400; letter-spacing: -.01em; }
-    .copy .copy__body  { margin: 0 0 22px; font-size: 18px; line-height: 1.42; font-weight: 300; }
+    .copy .copy__title { margin: 0 0 28px; font-size: 31.5px; font-weight: 400; letter-spacing: -.01em; }
+    .copy .copy__body  { margin: 0 0 22px; font-size: 20.3px; line-height: 1.42; font-weight: 300; }
     .copy .copy__body strong { font-weight: 600; }
     .copy .copy__btn {
       appearance: none; border: 0; background: transparent; color: #fff;
-      font: 600 13px/1 var(--font);
+      font: 600 14.6px/1 var(--font);
       padding: 12px 24px; margin-left: -2px;
       border-radius: 999px; cursor: pointer;
       transition: background-color .2s;
@@ -169,10 +169,10 @@
       background: linear-gradient(to top, rgba(1, 0, 31, .85) 0%, rgba(1, 0, 31, 0) 55%);
     }
     .copy .card__info { position: absolute; left: 10px; bottom: 10px; z-index: 1; line-height: 1.2; }
-    .copy .card__name { margin: 0 0 4px; font-size: 10px; font-weight: 600; }
-    .copy .card__ret  { margin: 0; font-size: 14px; font-weight: 300; color: var(--green); }
-    .copy .card__ret small { font-size: 9px; }
-    .copy .card__lbl  { margin: 2px 0 0; font-size: 9px; letter-spacing: .02em; color: var(--muted); }
+    .copy .card__name { margin: 0 0 4px; font-size: 11.3px; font-weight: 600; }
+    .copy .card__ret  { margin: 0; font-size: 15.8px; font-weight: 300; color: var(--green); }
+    .copy .card__ret small { font-size: 10.1px; }
+    .copy .card__lbl  { margin: 2px 0 0; font-size: 10.1px; letter-spacing: .02em; color: var(--muted); }
 
     .copy .c1 { left: 6px;   top: 0;     height: 120px; }
     .copy .c2 { left: 148px; top: 0;     height: 120px; }
@@ -189,8 +189,8 @@
       box-shadow: 0 0 0 2px rgba(150, 150, 255, .75), 0 12px 30px rgba(0, 0, 0, .5);
       animation: copy-pulse 8s ease-in-out infinite;
     }
-    .copy .card--feature .card__name { font-size: 11px; }
-    .copy .card--feature .card__ret  { font-size: 18px; }
+    .copy .card--feature .card__name { font-size: 12.4px; }
+    .copy .card--feature .card__ret  { font-size: 20.3px; }
 
     .copy .stats {
       position: absolute; z-index: 3; left: 262px; top: 232px;
@@ -200,13 +200,13 @@
       border: 1px solid rgba(255, 255, 255, .2);
       opacity: 0; animation: copy-reveal 8s ease-in-out infinite;
     }
-    .copy .stats__title { margin: 0 0 8px; font-size: 9px; }
+    .copy .stats__title { margin: 0 0 8px; font-size: 10.1px; }
     .copy .bars { display: flex; align-items: flex-end; gap: 4px; height: 78px; }
     .copy .bars i { flex: 1; border-radius: 2px 2px 0 0; background: linear-gradient(#a6ec7b, #4fae3a); }
     .copy .bars i:nth-child(1) { height: 34%; } .copy .bars i:nth-child(2) { height: 22%; }
     .copy .bars i:nth-child(3) { height: 30%; } .copy .bars i:nth-child(4) { height: 42%; }
     .copy .bars i:nth-child(5) { height: 58%; } .copy .bars i:nth-child(6) { height: 82%; }
-    .copy .stats__axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 8px; color: var(--muted); }
+    .copy .stats__axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 9px; color: var(--muted); }
 
     .copy .copy-hint {
       position: absolute; z-index: 3; left: 190px; top: 332px; width: 90px; height: 50px;
@@ -242,8 +242,8 @@
     }
     @media (max-width: 480px) {
       .copy .collage { transform: scale(.78); transform-origin: top center; height: 340px; }
-      .copy .copy__title { font-size: 24px; }
-      .copy .copy__body  { font-size: 16px; }
+      .copy .copy__title { font-size: 27px; }
+      .copy .copy__body  { font-size: 18px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .copy, .copy * { animation: none !important; }
@@ -274,18 +274,18 @@
   }
   .site-drawer.is-open { transform: translateX(0); }
   .drawer-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:36px; }
-  .drawer-brand { color:inherit; font-size:20px; font-weight:650; text-decoration:none; letter-spacing:.02em; }
-  .drawer-close { border:0; background:transparent; color:inherit; font-size:32px; line-height:1; cursor:pointer; padding:2px 8px; }
-  .drawer-label { color:var(--drawer-muted); text-transform:uppercase; letter-spacing:.14em; font-size:10px; margin:0 0 12px; }
+  .drawer-brand { color:inherit; font-size:22.5px; font-weight:650; text-decoration:none; letter-spacing:.02em; }
+  .drawer-close { border:0; background:transparent; color:inherit; font-size:36px; line-height:1; cursor:pointer; padding:2px 8px; }
+  .drawer-label { color:var(--drawer-muted); text-transform:uppercase; letter-spacing:.14em; font-size:11.3px; margin:0 0 12px; }
   .drawer-links { display:flex; flex-direction:column; gap:3px; }
   .drawer-links a, .drawer-account-links a {
     display:block; color:inherit; text-decoration:none; padding:11px 12px; border-radius:7px;
-    font-size:14px; transition:background .2s,color .2s;
+    font-size:15.8px; transition:background .2s,color .2s;
   }
   .drawer-links a:hover, .drawer-account-links a:hover { background:rgba(148,163,184,.16); color:#38bdf8; }
   .drawer-divider { height:1px; background:rgba(148,163,184,.2); margin:22px 0 12px; }
   .drawer-account-links { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
-  .drawer-account-links a { text-align:center; font-size:12px; padding:10px 3px; }
+  .drawer-account-links a { text-align:center; font-size:13.5px; padding:10px 3px; }
   .theme-toggle {
     display:grid; place-items:center; flex:0 0 40px; width:40px; height:40px;
     padding:0; border:1px solid rgba(148,163,184,.35); border-radius:50%;
@@ -351,10 +351,10 @@
 .pc-wrap{max-width:1000px;margin:0 auto;padding:0 20px;font-family:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .pc-row{display:grid;grid-template-columns:482px 1fr;gap:56px;align-items:center}
 .pc-row + .pc-row{margin-top:110px}
-.pc-h{font-size:32px;font-weight:300;color:#1c1c2b;margin-bottom:18px;letter-spacing:-.01em}
-.pc-p{font-size:18px;line-height:1.5;font-weight:300;color:#8a8a8a;margin-bottom:14px}
+.pc-h{font-size:36px;font-weight:300;color:#1c1c2b;margin-bottom:18px;letter-spacing:-.01em}
+.pc-p{font-size:20.3px;line-height:1.5;font-weight:300;color:#8a8a8a;margin-bottom:14px}
 .pc-p .k{color:#1f1f2e;font-weight:400;font-size:.92em}
-.pc-btn{display:inline-block;margin-top:6px;background:#38b2cc;color:#fff;font:500 12px/1 "Outfit",sans-serif;padding:11px 15px;border-radius:2px;text-decoration:none;letter-spacing:.02em;transition:background .2s}
+.pc-btn{display:inline-block;margin-top:6px;background:#38b2cc;color:#fff;font:500 13.5px/1 "Outfit",sans-serif;padding:11px 15px;border-radius:2px;text-decoration:none;letter-spacing:.02em;transition:background .2s}
 .pc-btn:hover{background:#2c9fb8}
 .sp-fade,.cm-fade{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s cubic-bezier(.22,.75,.25,1);transition-delay:var(--d,0s)}
 .sp.in .sp-fade,.cm.in .cm-fade{opacity:1;transform:none}
@@ -366,8 +366,8 @@
 .sp.in .sp-card{opacity:1;transform:none}
 .sp-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sp-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8) 0%,rgba(0,0,0,0) 45%)}
-.sp-card-t{position:absolute;z-index:1;left:38px;top:136px;font:600 17px/1 "Open Sans","Outfit",sans-serif;color:#fff}
-.sp-card-v{position:absolute;z-index:1;left:38px;top:164px;font:300 27px/1 "Outfit",sans-serif;color:#9be37a}
+.sp-card-t{position:absolute;z-index:1;left:38px;top:136px;font:600 19.1px/1 "Open Sans","Outfit",sans-serif;color:#fff}
+.sp-card-v{position:absolute;z-index:1;left:38px;top:164px;font:300 30.4px/1 "Outfit",sans-serif;color:#9be37a}
 .sp-tile{position:absolute;z-index:3;border-radius:6px;overflow:hidden;box-shadow:0 14px 28px rgba(20,20,60,.16);opacity:0;transform:translateY(14px) scale(.6);transition:opacity .6s ease,transform .7s cubic-bezier(.3,1.4,.5,1);transition-delay:var(--d)}
 .sp.in .sp-tile{opacity:1;transform:none}
 .sp-tile svg{display:block;width:100%;height:100%}
@@ -386,9 +386,9 @@
 .cm-bub{position:absolute;background:#fff;border-radius:12px;box-shadow:0 20px 48px rgba(0,0,0,.10),0 2px 8px rgba(0,0,0,.04);opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.75,.25,1)}
 .cm-john{left:50px;top:73px;width:386px;height:155px;z-index:3}
 .cm-amy{left:0;top:262px;width:352px;height:189px;z-index:3}
-.cm-name{position:absolute;left:28px;top:26px;font-size:17px;font-weight:400;color:#2b9cf0}
+.cm-name{position:absolute;left:28px;top:26px;font-size:19.1px;font-weight:400;color:#2b9cf0}
 .cm-amy .cm-name{left:31px;top:26px;color:#5bb4f5}
-.cm-msg{position:absolute;left:28px;top:56px;right:90px;font-size:18px;line-height:1.3;font-weight:400;color:#111;letter-spacing:-.01em;min-height:48px}
+.cm-msg{position:absolute;left:28px;top:56px;right:90px;font-size:20.3px;line-height:1.3;font-weight:400;color:#111;letter-spacing:-.01em;min-height:48px}
 .cm-amy .cm-msg{left:31px;right:50px;top:55px}
 .cm-dots{position:absolute;left:50%;top:50%;transform:translate(-50%,-30%);display:flex;gap:7px;opacity:0;transition:opacity .25s}
 .cm-dots i{width:6px;height:6px;border-radius:50%;background:#cfcfcf;animation:cm-dot 1s ease-in-out infinite}
@@ -396,7 +396,7 @@
 @keyframes cm-dot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-5px);opacity:1}}
 .cm-bub.typing .cm-dots{opacity:1}
 .cm-bub.typing .cm-name{opacity:1}
-.cm-react{position:absolute;left:31px;top:121px;display:flex;gap:22px;font-size:17px;font-weight:300;color:#9a9a9a;opacity:0;transition:opacity .7s ease}
+.cm-react{position:absolute;left:31px;top:121px;display:flex;gap:22px;font-size:19.1px;font-weight:300;color:#9a9a9a;opacity:0;transition:opacity .7s ease}
 .cm-react span{display:flex;align-items:center;gap:7px}
 .cm-react.show{opacity:1}
 .cm .show-el{opacity:1;transform:none}
@@ -410,7 +410,7 @@
   .sp-stage{transform:scale(.65);transform-origin:top center}
   .cm-stage{transform:scale(.72);transform-origin:top center}
   .cm .sp-vis{height:370px}
-  .pc-h{font-size:27px}.pc-p{font-size:16px}
+  .pc-h{font-size:30.4px}.pc-p{font-size:18px}
 }
 @media (max-width:360px){
   .copy .collage{transform:scale(.58)}
@@ -419,20 +419,20 @@
 }
 
 /* Slight homepage reading-size increase only. */
-#top .max-w-4xl > p:first-of-type{font-size:13px}
-#top .max-w-4xl > h1{font-size:clamp(32px,7vw,38px)}
-#top .max-w-4xl > p:nth-of-type(2){font-size:13px}
-#top .max-w-4xl a{text-size-adjust:100%;font-size:12px}
-#about p{font-size:17px}
-#copy .copy__body{font-size:19px}
-#portfolios .pc-p{font-size:19px}
-#testimonials p{font-size:12px}
+#top .max-w-4xl > p:first-of-type{font-size:14.6px}
+#top .max-w-4xl > h1{font-size:clamp(36px,7vw,42.8px)}
+#top .max-w-4xl > p:nth-of-type(2){font-size:14.6px}
+#top .max-w-4xl a{text-size-adjust:100%;font-size:13.5px}
+#about p{font-size:19.1px}
+#copy .copy__body{font-size:21.4px}
+#portfolios .pc-p{font-size:21.4px}
+#testimonials p{font-size:13.5px}
 @media (max-width:520px){
-  #top .max-w-4xl > p:first-of-type{font-size:12px}
-  #top .max-w-4xl > p:nth-of-type(2){font-size:12px}
-  #about p{font-size:16px}
-  #copy .copy__body{font-size:17px}
-  #portfolios .pc-p{font-size:17px}
+  #top .max-w-4xl > p:first-of-type{font-size:13.5px}
+  #top .max-w-4xl > p:nth-of-type(2){font-size:13.5px}
+  #about p{font-size:18px}
+  #copy .copy__body{font-size:19.1px}
+  #portfolios .pc-p{font-size:19.1px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -469,7 +469,7 @@
           <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         </span>
       </button>
-      <div style="margin:0 0 10px 12px"><select aria-label="Select language" style="background:transparent;color:inherit;border:1px solid rgba(148,163,184,.3);border-radius:6px;padding:6px 10px;font-size:12px;width:calc(100% - 12px)"><option value="en">SELECT LANGUAGE · English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></div>
+      <div style="margin:0 0 10px 12px"><select aria-label="Select language" style="background:transparent;color:inherit;border:1px solid rgba(148,163,184,.3);border-radius:6px;padding:6px 10px;font-size:13.5px;width:calc(100% - 12px)"><option value="en">SELECT LANGUAGE · English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option></select></div>
       <a href="#top" data-menu-link>Home</a>
       <a href="faqs.html" data-menu-link>FAQs</a>
       <a href="plans.html" data-menu-link>Plans</a>
@@ -552,7 +552,7 @@
     <div class="hero-overlay"></div>
 
     <div class="max-w-4xl mx-auto px-4">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-[11px] text-sky-200 mb-5">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/15 text-[12.4px] text-sky-200 mb-5">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
         Welcome to Synergy
       </div>
@@ -578,7 +578,7 @@
 
     <!-- Ticker strip -->
     <div class="absolute bottom-0 left-0 right-0 bg-navy-900/85 backdrop-blur-md border-t border-white/10 py-3.5 overflow-hidden">
-      <div class="flex animate-marquee whitespace-nowrap text-[11px]">
+      <div class="flex animate-marquee whitespace-nowrap text-[12.4px]">
       <div class="flex gap-10 pr-10 shrink-0">
         <a href="https://www.tradingview.com/symbols/BTCUSDT/?exchange=BINANCE" target="_blank" rel="noopener noreferrer" class="tick-link text-orange-400 font-medium" title="View BTCUSDT on TradingView" data-sym="BTCUSDT">BTCUSDT <span class="tick-price">47,676.16</span> <span class="tick-chg text-green-400">+1,247.42 (+2.69%)</span></a>
         <a href="https://www.tradingview.com/symbols/ETHUSDT/?exchange=BINANCE" target="_blank" rel="noopener noreferrer" class="tick-link text-purple-400 font-medium" title="View ETHUSDT on TradingView" data-sym="ETHUSDT">ETHUSDT <span class="tick-price">1,451.19</span> <span class="tick-chg text-green-400">+19.23 (+1.34%)</span></a>
@@ -792,8 +792,8 @@
             <path d="M594 288l1 6"/><circle cx="597" cy="306" r="12"/>
           </svg>
         </div>
-        <h3 class="text-[19px] font-normal mb-1 text-white">Social</h3>
-        <p class="text-[11px] text-gray-400 leading-[17px]">More than 25 million users globally</p>
+        <h3 class="text-[21.4px] font-normal mb-1 text-white">Social</h3>
+        <p class="text-[12.4px] text-gray-400 leading-[17px]">More than 25 million users globally</p>
       </div>
 
       <!-- Reliable -->
@@ -813,8 +813,8 @@
             <path d="M820 298l8 4 13-9"/>
           </svg>
         </div>
-        <h3 class="text-[19px] font-normal mb-1 text-white">Reliable</h3>
-        <p class="text-[11px] text-gray-400 leading-[17px]">Regulated by bodies around the world</p>
+        <h3 class="text-[21.4px] font-normal mb-1 text-white">Reliable</h3>
+        <p class="text-[12.4px] text-gray-400 leading-[17px]">Regulated by bodies around the world</p>
       </div>
 
       <!-- Secured -->
@@ -837,8 +837,8 @@
             <circle cx="1125.5" cy="228.9" r="0.7" style="fill:#1fc94a"/>
           </svg>
         </div>
-        <h3 class="text-[19px] font-normal mb-1 text-white">Secured</h3>
-        <p class="text-[11px] text-gray-400 leading-[17px]">Utilising top-tier security practices</p>
+        <h3 class="text-[21.4px] font-normal mb-1 text-white">Secured</h3>
+        <p class="text-[12.4px] text-gray-400 leading-[17px]">Utilising top-tier security practices</p>
       </div>
 
       <!-- Global -->
@@ -854,8 +854,8 @@
             <path d="M1351 212l7-3 3 9"/>
           </svg>
         </div>
-        <h3 class="text-[19px] font-normal mb-1 text-white">Global</h3>
-        <p class="text-[11px] text-gray-400 leading-[17px]">Providing services around the world</p>
+        <h3 class="text-[21.4px] font-normal mb-1 text-white">Global</h3>
+        <p class="text-[12.4px] text-gray-400 leading-[17px]">Providing services around the world</p>
       </div>
 
     </div>
@@ -1037,7 +1037,7 @@
         <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
         <p class="text-xs text-gray-300 leading-relaxed mb-4">I've been using Synergy for about six months now and it has transformed my approach to trading. Automation lets me focus on strategy.</p>
         <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[11px] text-gray-400">Verified user</div></div>
+          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[12.4px] text-gray-400">Verified user</div></div>
           <img src="https://randomuser.me/api/portraits/men/11.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
         </div>
       </div>
@@ -1046,7 +1046,7 @@
         <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
         <p class="text-xs text-gray-300 leading-relaxed mb-4">Copy trading let me follow experienced investors while I learned. The interface is clean and easy to use.</p>
         <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[11px] text-gray-400">Investor</div></div>
+          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[12.4px] text-gray-400">Investor</div></div>
           <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
         </div>
       </div>
@@ -1055,7 +1055,7 @@
         <div class="text-cyan-400 text-sm mb-2.5">★★★★★</div>
         <p class="text-xs text-gray-300 leading-relaxed mb-4">The best part is diversification. I can copy multiple traders at once and my portfolio feels balanced.</p>
         <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[11px] text-gray-400">User</div></div>
+          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[12.4px] text-gray-400">User</div></div>
           <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
         </div>
       </div>
@@ -1064,7 +1064,7 @@
         <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
         <p class="text-xs text-gray-300 leading-relaxed mb-4">Risk management tools are amazing. I can set limits and sleep well knowing my positions are protected.</p>
         <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[11px] text-gray-400">User</div></div>
+          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[12.4px] text-gray-400">User</div></div>
           <img src="https://randomuser.me/api/portraits/women/50.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
         </div>
       </div>
@@ -1073,7 +1073,7 @@
         <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
         <p class="text-xs text-gray-300 leading-relaxed mb-4">This platform helped me start earning. Watching professionals trade has taught me valuable strategies.</p>
         <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[11px] text-gray-400">User</div></div>
+          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[12.4px] text-gray-400">User</div></div>
           <img src="https://randomuser.me/api/portraits/men/62.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
         </div>
       </div>
@@ -1082,7 +1082,7 @@
         <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
         <p class="text-xs text-gray-300 leading-relaxed mb-4">Love how easy it is to use this platform. The interface is clean and I can track my copied trades in real time.</p>
         <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[11px] text-gray-400">User</div></div>
+          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[12.4px] text-gray-400">User</div></div>
           <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
         </div>
       </div>
