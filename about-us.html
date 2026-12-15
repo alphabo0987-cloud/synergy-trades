@@ -4,6 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us | Synergy</title>
+  <meta name="description" content="About Us | Synergy — Multi-asset trading, copy trading, and digital asset solutions on Synergy.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="About Us | Synergy">
+  <meta property="og:description" content="About Us | Synergy — Multi-asset trading, copy trading, and digital asset solutions on Synergy.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230ea5e9%27/%3E%3Ctext x=%2732%27 y=%2744%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27700%27 font-size=%2738%27 fill=%27%23fff%27%3ES%3C/text%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -17,8 +22,31 @@
       }
     }
   </script>
+  <style>
+    body.dark-mode { background:#0a0e1a !important; color:#e2e8f0 !important; }
+    body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 { color:#f8fafc !important; }
+    body.dark-mode p, body.dark-mode label, body.dark-mode li, body.dark-mode .text-gray-600, body.dark-mode .text-gray-700, body.dark-mode .text-gray-500, body.dark-mode .text-slate-500 { color:#cbd5e1 !important; }
+    body.dark-mode .bg-white, body.dark-mode .bg-white\/95 { background:#0f172a !important; border-color:#1e293b !important; box-shadow:0 16px 40px rgba(0,0,0,.4) !important; }
+    body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background:#1e293b !important; color:#f8fafc !important; border-color:#334155 !important; }
+    body.dark-mode .text-gray-800, body.dark-mode .text-gray-900, body.dark-mode .text-slate-900 { color:#f8fafc !important; }
+    body.dark-mode #theme-toggle .moon-icon { display:none !important; }
+    body.dark-mode #theme-toggle .sun-icon { display:block !important; }
+  </style>
 </head>
-<body class="bg-sky-50 min-h-screen">
+<body class="bg-sky-50 min-h-screen flex flex-col">
+  <header class="bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="index.html" class="font-semibold text-lg tracking-wide">Synergy</a>
+      <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm">
+        <a href="index.html" class="hover:text-sky-300 transition">Home</a>
+        <a href="contact.html" class="hover:text-sky-300 transition">Contact</a>
+        <a href="register.html" class="hover:text-sky-300 transition">Register</a>
+        <a href="login.html" class="hover:text-sky-300 transition">Login</a>
+        <button type="button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme" style="display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9999px;border:1px solid rgba(148,163,184,.35);background:rgba(148,163,184,.12);color:inherit;cursor:pointer;padding:0;flex:none"><svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg><svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16">
     <h1 class="text-3xl md:text-4xl font-semibold text-gray-900 mb-8">About Us</h1>
     
@@ -40,5 +68,34 @@
       </p>
     </div>
   </div>
+
+  <footer class="bg-navy-900 text-gray-300 py-8 text-xs mt-auto">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span>Synergy. All Rights Reserved.</span>
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="mailto:synergytrades01@gmail.com" class="hover:text-white transition">synergytrades01@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var btn=document.getElementById('theme-toggle');
+      function apply(t){
+        var dark=t==='dark';
+        document.body.classList.toggle('dark-mode',dark);
+        if(btn){btn.setAttribute('aria-pressed',String(dark));btn.setAttribute('title',dark?'Switch to light mode':'Switch to dark mode');}
+      }
+      var saved='light';
+      try{saved=localStorage.getItem('synergy-theme')||'light';}catch(_){}
+      apply(saved);
+      if(btn)btn.addEventListener('click',function(){
+        var next=document.body.classList.contains('dark-mode')?'light':'dark';
+        apply(next);
+        try{localStorage.setItem('synergy-theme',next);}catch(_){}
+      });
+    })();
+  </script>
 </body>
 </html>

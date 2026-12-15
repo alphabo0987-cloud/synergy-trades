@@ -5,6 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create An Account | Synergy</title>
+  <meta name="description" content="Create your Synergy account to start copy trading, mining, staking, and multi-asset investing.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Create An Account | Synergy">
+  <meta property="og:description" content="Create your Synergy account to start copy trading, mining, staking, and multi-asset investing.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230ea5e9%27/%3E%3Ctext x=%2732%27 y=%2744%27 text-anchor=%27middle%27 font-family=%27Arial,sans-serif%27 font-weight=%27700%27 font-size=%2738%27 fill=%27%23fff%27%3ES%3C/text%3E%3C/svg%3E">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -16,36 +21,54 @@
           colors: {
             navy: { 900: '#0a0f1c' },
             accent: '#0ea5e9'
+          },
+          fontFamily: {
+            sans: ['Outfit', 'system-ui', '-apple-system', 'sans-serif']
           }
         }
       }
     };
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body.dark-mode { background:#0a0e1a !important; color:#e2e8f0 !important; }
+    body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 { color:#f8fafc !important; }
+    body.dark-mode p, body.dark-mode label, body.dark-mode li, body.dark-mode .text-gray-600, body.dark-mode .text-gray-700, body.dark-mode .text-gray-500, body.dark-mode .text-slate-500 { color:#cbd5e1 !important; }
+    body.dark-mode .bg-white, body.dark-mode .bg-white\/95 { background:#0f172a !important; border-color:#1e293b !important; box-shadow:0 16px 40px rgba(0,0,0,.4) !important; }
+    body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background:#1e293b !important; color:#f8fafc !important; border-color:#334155 !important; }
+    body.dark-mode .text-gray-800, body.dark-mode .text-gray-900, body.dark-mode .text-slate-900 { color:#f8fafc !important; }
+    body.dark-mode #theme-toggle .moon-icon { display:none !important; }
+    body.dark-mode #theme-toggle .sun-icon { display:block !important; }
+  </style>
 </head>
 
-<body class="bg-sky-50 min-h-screen">
+<body class="bg-gradient-to-br from-slate-50 via-sky-50 to-cyan-50 min-h-screen">
 
   <!-- Top Navigation Bar -->
   <header class="bg-navy-900 text-white">
     <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
       <a href="index.html" class="font-semibold text-lg tracking-wide">Synergy</a>
 
-      <nav class="flex items-center gap-6 text-sm">
+      <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm">
         <a href="contact.html" class="hover:text-sky-300 transition">Contact</a>
-        <a href="register.html" class="hover:text-sky-300 transition">Register</a>
+        <a href="register.html" class="text-sky-400 font-medium transition">Register</a>
         <a href="login.html" class="hover:text-sky-300 transition">Login</a>
+        <button type="button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme" style="display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9999px;border:1px solid rgba(148,163,184,.35);background:rgba(148,163,184,.12);color:inherit;cursor:pointer;padding:0;flex:none"><svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg><svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
       </nav>
     </div>
   </header>
 
   <!-- Page Title -->
   <div class="text-center pt-10 pb-6">
-    <h1 class="text-xl font-medium text-gray-800">Create An Account</h1>
+    <h1 class="text-2xl font-semibold text-slate-900">Create An Account</h1>
+    <p class="text-xs text-slate-500 mt-1">Join Synergy and start trading in minutes</p>
   </div>
 
   <!-- Registration Form -->
   <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-8">
+    <div class="bg-white/95 backdrop-blur rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-100 p-6 md:p-8">
 
       <form id="register-form" method="POST" class="space-y-5">
 
@@ -54,12 +77,12 @@
           <div>
             <label for="currency" class="block text-sm text-gray-600 mb-1.5">Currency</label>
             <select id="currency" name="currency" required
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg bg-white">
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
               <option value="USD" selected>USD</option>
+              <option value="USDT">USDT</option>
               <option value="EUR">EUR</option>
               <option value="GBP">GBP</option>
-              <option value="CAD">CAD</option>
-              <option value="AUD">AUD</option>
+              <option value="NGN">NGN</option>
             </select>
           </div>
 
@@ -67,7 +90,7 @@
             <label for="email" class="block text-sm text-gray-600 mb-1.5">Email</label>
             <input type="email" id="email" name="email" required
               autocomplete="email"
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
           </div>
         </div>
 
@@ -77,14 +100,14 @@
             <label for="password" class="block text-sm text-gray-600 mb-1.5">Password</label>
             <input type="password" id="password" name="password" required minlength="8"
               autocomplete="new-password"
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
           </div>
 
           <div>
             <label for="confirm_password" class="block text-sm text-gray-600 mb-1.5">Confirm Password</label>
             <input type="password" id="confirm_password" name="confirm_password" required minlength="8"
               autocomplete="new-password"
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
           </div>
         </div>
 
@@ -94,14 +117,14 @@
             <label for="first_name" class="block text-sm text-gray-600 mb-1.5">First Name</label>
             <input type="text" id="first_name" name="first_name" required
               autocomplete="given-name"
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
           </div>
 
           <div>
             <label for="last_name" class="block text-sm text-gray-600 mb-1.5">Last Name</label>
             <input type="text" id="last_name" name="last_name" required
               autocomplete="family-name"
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
           </div>
         </div>
 
@@ -111,13 +134,13 @@
             <label for="mobile" class="block text-sm text-gray-600 mb-1.5">Mobile Number</label>
             <input type="tel" id="mobile" name="mobile" required
               autocomplete="tel"
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
           </div>
 
           <div>
             <label for="country" class="block text-sm text-gray-600 mb-1.5">Country</label>
             <select id="country" name="country" required
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg bg-white">
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
               <option value="United States" selected>United States</option>
               <option value="United Kingdom">United Kingdom</option>
               <option value="Canada">Canada</option>
@@ -137,13 +160,13 @@
           <div>
             <label for="state" class="block text-sm text-gray-600 mb-1.5">State / Province</label>
             <input type="text" id="state" name="state"
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
           </div>
 
           <div>
             <label for="city" class="block text-sm text-gray-600 mb-1.5">City</label>
             <input type="text" id="city" name="city"
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
           </div>
         </div>
 
@@ -153,13 +176,13 @@
             <label for="address" class="block text-sm text-gray-600 mb-1.5">Address</label>
             <input type="text" id="address" name="address"
               autocomplete="street-address"
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
           </div>
 
           <div>
             <label for="dob" class="block text-sm text-gray-600 mb-1.5">Date Of Birth</label>
             <input type="date" id="dob" name="dob" required
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg">
+              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
           </div>
         </div>
 
@@ -169,7 +192,7 @@
             class="mt-1 w-4 h-4 text-sky-500 border-gray-300 rounded">
 
           <label for="terms" class="text-sm text-gray-600 leading-snug">
-            I Declare That The Information Provided Is Correct And Accept All Terms Of Service
+            I declare that the information provided is correct and accept all <a href="terms-and-conditions.html" class="text-sky-600 hover:underline font-medium">Terms of Service</a>.
           </label>
         </div>
 
@@ -179,7 +202,7 @@
 
         <!-- Submit Button -->
         <button type="submit" id="register-btn"
-          class="w-full bg-sky-500 hover:bg-sky-600 disabled:opacity-60 text-white font-medium py-3 rounded-lg transition duration-200 uppercase tracking-wide text-sm">
+          class="w-full bg-sky-500 hover:bg-sky-600 disabled:opacity-60 text-white font-medium py-3 rounded-lg shadow-md shadow-sky-500/20 transition duration-200 uppercase tracking-wide text-sm">
           Create My Account
         </button>
 
@@ -284,5 +307,33 @@
     });
   </script>
 
+  <footer class="bg-navy-900 text-gray-300 py-8 text-xs">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span>Synergy. All Rights Reserved.</span>
+      <div class="flex items-center gap-6">
+        <a href="index.html" class="hover:text-white transition">Home</a>
+        <a href="mailto:synergytrades01@gmail.com" class="hover:text-white transition">synergytrades01@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      var btn=document.getElementById('theme-toggle');
+      function apply(t){
+        var dark=t==='dark';
+        document.body.classList.toggle('dark-mode',dark);
+        if(btn){btn.setAttribute('aria-pressed',String(dark));btn.setAttribute('title',dark?'Switch to light mode':'Switch to dark mode');}
+      }
+      var saved='light';
+      try{saved=localStorage.getItem('synergy-theme')||'light';}catch(_){}
+      apply(saved);
+      if(btn)btn.addEventListener('click',function(){
+        var next=document.body.classList.contains('dark-mode')?'light':'dark';
+        apply(next);
+        try{localStorage.setItem('synergy-theme',next);}catch(_){}
+      });
+    })();
+  </script>
 </body>
 </html>
