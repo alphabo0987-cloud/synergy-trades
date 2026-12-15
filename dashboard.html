@@ -438,6 +438,7 @@
       <div class="quick-actions">
         <button class="outline-btn" id="addFunds">ADD FUNDS</button>
         <button class="outline-btn" id="myTraders">MY TRADERS (0)</button>
+        <button class="outline-btn" id="tradeNowBtn" style="grid-column:1/-1;background:var(--accent);color:#fff;font-weight:600">TRADE NOW (BTC / MARKETS)</button>
       </div>
 
       <div class="btc-card">
@@ -729,10 +730,24 @@
     </div>
   </section>
   <section class="section-page" id="copyTradingPage" aria-label="Copy Trading">
-    <div class="menu-page"><h1 class="menu-page-title">Copy Trading</h1><div class="copy-page-list" id="copyTradingList"></div></div>
+    <div class="menu-page"><h1 class="menu-page-title">Copy Trading</h1><div class="copy-page-list" id="copyTradingList"></div><p style="text-align:center;margin-top:20px;font-size:12px"><a href="copy-trading-agreement.html" style="color:#36abc0">Read Copy Trading Agreement</a></p></div>
   </section>
   <section class="section-page" id="planPaymentPage" aria-label="Plan payment">
-    <div class="payment-wrap"><div id="planPaymentHeading" style="font-size:13px;color:#69757d;text-transform:uppercase">PURCHASE TRADING BALANCE TOTAL</div><h1 id="planPaymentAmount">$0.00</h1><p class="payment-sub">SELECT DEPOSIT METHOD</p><button class="payment-choice" id="depositCryptoChoice">Deposit Crypto<small>deposit supported crypto currencies</small></button><button class="payment-choice" id="bitcoinChoice">Bitcoin<small>Deposit via Bitcoin</small></button><button type="button" class="payment-choice" id="buyCryptoLink" style="background:transparent">BUY CRYPTO</button></div>
+    <div class="payment-wrap"><div id="planPaymentHeading" style="font-size:13px;color:#69757d;text-transform:uppercase">PURCHASE TRADING BALANCE TOTAL</div><h1 id="planPaymentAmount">$0.00</h1><p class="payment-sub">SELECT DEPOSIT METHOD</p><button class="payment-choice" id="depositCryptoChoice">Deposit Crypto<small>deposit supported crypto currencies</small></button><button class="payment-choice" id="bitcoinChoice">Bitcoin<small>Deposit via Bitcoin</small></button><a href="buy-crypto.html" class="payment-choice" id="buyCryptoLink" style="background:transparent;text-decoration:none">BUY CRYPTO</a></div>
+  </section>
+  <section class="section-page" id="bitcoinDirectionsPage" aria-label="Bitcoin deposit directions">
+    <div class="payment-wrap" style="text-align:left">
+      <button type="button" class="account-back" id="btcDirectionsBack" style="margin:0 0 16px">← Back to Deposit Methods</button>
+      <h1 style="font-size:24px;margin-bottom:8px">Deposit via Bitcoin</h1>
+      <p class="payment-sub" style="margin-bottom:18px">Follow these steps to purchase and send Bitcoin to your Synergy wallet:</p>
+      <ol style="padding-left:20px;line-height:1.75;font-size:14px;margin:0 0 22px">
+        <li>Download or open <strong>Bitcoin.com Wallet</strong> (or your preferred crypto wallet app).</li>
+        <li>Select <strong>Buy</strong> and choose <strong>Bitcoin (BTC)</strong> using card, Apple Pay, or bank transfer (via MoonPay-powered checkout).</li>
+        <li>Once your BTC arrives in your wallet, return here and copy your official Synergy BTC receiving address.</li>
+        <li>Send the exact BTC amount on the <strong>Bitcoin network</strong> and submit your transaction hash to credit your account.</li>
+      </ol>
+      <button type="button" class="menu-primary" id="btcDirectionsProceed">CONTINUE TO BITCOIN RECEIVING ADDRESS</button>
+    </div>
   </section>
   <section class="section-page" id="cryptoPaymentPage" aria-label="Crypto payment">
     <div class="payment-wrap"><h1 id="cryptoPayHeading">PAY $0.00</h1><p class="payment-sub">Send Crypto</p><div class="payment-card"><p id="cryptoAmount">0.00000000 BTC</p><label for="paymentCurrency" style="display:block;text-align:left;font-size:12px;color:#75818a;margin:20px 0 8px">Select Payment Method</label><select id="paymentCurrency" style="width:100%;height:44px;border:1px solid #d5dce0;padding:0 10px"><option>Bitcoin (BTC BTC/Bitcoin)</option><option>Ethereum (ETH)</option><option>USDT (TRC20)</option></select><p class="payment-feedback" id="cryptoPaymentFeedback">Payment instructions are a demo preview.</p><button class="menu-primary" id="showWalletPayment">CONTINUE</button></div></div>
@@ -1128,7 +1143,14 @@
     function closeModal(){modalBackdrop.classList.remove('show');}
     document.getElementById('modalClose').addEventListener('click',closeModal);
     modalBackdrop.addEventListener('click',e=>{if(e.target===modalBackdrop)closeModal();});
-    document.getElementById('addFunds').addEventListener('click',()=>openFundPage('Deposit Balance'));
+    document.getElementById('addFunds').addEventListener('click',()=>{
+      document.getElementById('planPaymentHeading').textContent='FUND YOUR ACCOUNT';
+      document.getElementById('planPaymentAmount').textContent='Select Method';
+      showSection('PlanPayment');
+    });
+    document.getElementById('tradeNowBtn').addEventListener('click',()=>{
+      openAssetDetail(activeMarketCoin||{id:'bitcoin',name:'Bitcoin / U.S. Dollar',ticker:'BTC',symbol:'BINANCE:BTCUSDT',price:null,change24h:null,image:'https://assets.coingecko.com/coins/images/1/large/bitcoin.png'});
+    });
     document.getElementById('userName').addEventListener('click',()=>showSection('Account'));
     const fundNetworkByCurrency = {
       BTC: { value: 'BITCOIN', label: 'Bitcoin' },
@@ -1513,8 +1535,9 @@
       showSection('PlanPayment');
     }));
     document.getElementById('depositCryptoChoice').addEventListener('click',()=>{openFundPage(`Fund ${chosenPlan.name}`);});
-    document.getElementById('bitcoinChoice').addEventListener('click',()=>{document.getElementById('fundCurrency').value='BTC';updateFundNetwork();loadOfficialReceivingAddress();openFundPage(`Fund ${chosenPlan.name} (BTC)`);});
-    document.getElementById('buyCryptoLink').addEventListener('click',()=>{openFundPage(`Fund ${chosenPlan.name}`);});
+    document.getElementById('bitcoinChoice').addEventListener('click',()=>{showSection('BitcoinDirections');});
+    document.getElementById('btcDirectionsBack').addEventListener('click',()=>showSection('PlanPayment'));
+    document.getElementById('btcDirectionsProceed').addEventListener('click',()=>{document.getElementById('fundCurrency').value='BTC';updateFundNetwork();loadOfficialReceivingAddress();openFundPage('Deposit via Bitcoin (BTC)');});
     function formatCryptoAmount(){const amount=chosenPlan.price/48200;document.getElementById('cryptoPayHeading').textContent=`PAY $${chosenPlan.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;document.getElementById('cryptoAmount').textContent=`${amount.toFixed(8)} BTC`;document.getElementById('walletSendAmount').textContent=`SEND ${amount.toFixed(8)} BTC`;}
     document.getElementById('showWalletPayment').addEventListener('click',()=>{formatCryptoAmount();showSection('WalletPayment');});
     document.getElementById('copyWalletAddress').addEventListener('click',async()=>{const address=document.getElementById('demoWalletAddress').textContent;try{await navigator.clipboard.writeText(address);document.getElementById('walletFeedback').textContent='Address copied.';}catch(e){document.getElementById('walletFeedback').textContent='Copy is unavailable in this browser.';}});
