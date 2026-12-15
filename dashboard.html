@@ -296,12 +296,17 @@
     .signal-plan{margin-top:34px}.signal-plan .plan-price{margin-bottom:30px}
     .menu-notice{background:#fff;border-radius:9px;padding:14px 20px;color:#65717a;margin-bottom:10px}
     .history-list{display:grid;gap:8px}.history-row{background:#fff;border-radius:10px;min-height:82px;display:grid;grid-template-columns:92px 1fr auto;gap:18px;align-items:center;padding:12px 22px;color:#626d75}.history-date{text-align:center;line-height:1.15}.history-date strong{display:block;font-size:31.5px;font-weight:400}.history-description{font-size:15.8px;line-height:1.6}.history-status{font-size:14.6px;padding-right:4px}
+    .deposit-evidence-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12.4px;line-height:1.4}
+    .deposit-evidence-button{position:relative;display:inline-flex;align-items:center;min-height:34px;padding:6px 10px;border:1px solid #42b7c8;border-radius:6px;color:#16849a;cursor:pointer}
+    .deposit-evidence-button input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+    .deposit-evidence-note{color:#64748b}
     .deposit-add{position:fixed;right:28px;bottom:98px;width:56px;height:56px;border:0;border-radius:50%;background:#3bb4c5;color:#fff;font-size:33.8px;box-shadow:0 3px 10px #0002}
     .payment-wrap{width:min(680px,calc(100% - 30px));margin:35px auto;background:#fff;padding:32px 26px;box-shadow:0 2px 6px #0002;text-align:center;color:#303941}
     .payment-wrap h1{font-size:38.3px;font-weight:400;margin:8px 0}.payment-sub{color:#65727a;margin:0 0 32px}.payment-choice{display:block;width:100%;padding:27px 16px;margin:10px 0;border:0;border-radius:10px;background:#f0f4f6;color:#36aabd;font-size:18px}.payment-choice small{display:block;color:#89939a;margin-top:7px}.payment-card{background:#fff;border:1px solid #e1e5e8;padding:28px 22px;margin:20px auto;max-width:540px}.payment-address{overflow-wrap:anywhere;margin:28px 0 14px;font-size:16.9px}.payment-qr{width:132px;height:132px;margin:12px auto;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0/12px 12px;border:9px solid white;outline:1px solid #ddd}.payment-feedback{min-height:20px;color:#399eae;font-size:14.6px}
     .withdraw-card{width:min(520px,100%);margin:0 auto;background:#fff;padding:28px;border-radius:8px;box-shadow:0 2px 8px #0001}.withdraw-card label{display:block;font-size:14.6px;color:#687781;margin:16px 0 7px}.withdraw-card input,.withdraw-card select{width:100%;height:46px;border:1px solid #d5dde2;border-radius:5px;padding:0 12px;font:inherit;background:white}.withdraw-info{color:#75818a;font-size:13.5px;line-height:1.5;margin:15px 0}
     .copy-page-list{display:grid;gap:14px}.copy-profile-row{background:#fff;border-radius:10px;display:grid;grid-template-columns:112px minmax(140px,1fr) repeat(3,minmax(90px,.6fr));gap:18px;align-items:center;padding:16px}.copy-profile-row img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid #111}.copy-profile-name{font-size:20.3px;color:#222}.copy-stat{text-align:center;border-left:1px solid #e5e8ea;padding:8px}.copy-stat strong{display:block;font-size:24.8px;font-weight:400}.copy-stat small{color:#75818a}.copy-action{grid-column:1/-1;width:100%;height:38px;border:0;background:#3ab0c1;color:#fff}
     body.dark-mode .menu-page{color:#eef4fa}body.dark-mode .plan-card,body.dark-mode .menu-notice,body.dark-mode .history-row,body.dark-mode .payment-wrap,body.dark-mode .payment-card,body.dark-mode .withdraw-card,body.dark-mode .copy-profile-row{background:#1b293c;color:#e5edf5}body.dark-mode .plan-card h3,body.dark-mode .copy-profile-name{color:#e5edf5}body.dark-mode .plan-features li{border-color:#304052}body.dark-mode .withdraw-card input,body.dark-mode .withdraw-card select,body.dark-mode #paymentCurrency{background:#101827;color:#eef4fa;border-color:#344256}
+    body.dark-mode .deposit-evidence-button{color:#67e8f9;border-color:#43b6c8}body.dark-mode .deposit-evidence-note{color:#94a3b8}
     body.dark-mode .payment-choice{background:#172235;color:#5fd4e6;border:1px solid #344256}body.dark-mode .payment-choice small{color:#94a3b8}body.dark-mode .payment-sub{color:#94a3b8}
     @media(max-width:850px){.plan-grid{grid-template-columns:1fr 1fr}.copy-profile-row{grid-template-columns:80px 1fr 1fr}.copy-profile-row img{width:72px;height:72px}.copy-stat{border-left:0}.menu-page-title{font-size:31.5px}}
     @media(max-width:560px){.menu-page{width:calc(100% - 22px);margin-top:14px}.plan-grid,.plan-secondary{grid-template-columns:1fr}.plan-card{padding:22px}.history-row{grid-template-columns:58px 1fr auto;padding:10px}.history-date strong{font-size:25.9px}.history-description{font-size:13.5px}.copy-profile-row{grid-template-columns:68px 1fr;gap:10px}.copy-stat{grid-column:auto;text-align:left}.copy-action{grid-column:1/-1}.payment-wrap{padding:24px 14px}}
@@ -468,6 +473,14 @@
     }
     @media(max-width:520px){
       body.dark-mode .drawer{width:100vw}
+    }
+    @media(max-width:650px){
+      .history-row.deposit-history-row{grid-template-columns:minmax(0,1fr);gap:8px;padding:12px;align-items:start}
+      .deposit-history-row .history-date{text-align:left;overflow-wrap:anywhere;line-height:1.4}
+      .deposit-history-row .history-description{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+      .deposit-history-row .history-status{grid-column:1;grid-row:auto;justify-self:start;max-width:100%;padding:4px 8px;border-radius:5px;background:#edf8fa;white-space:normal;overflow-wrap:anywhere;text-align:left}
+      body.dark-mode .deposit-history-row .history-status{background:#172235}
+      .deposit-evidence-control{align-items:flex-start}
     }
 
   </style>
@@ -705,6 +718,7 @@
         </section>
         <div class="fund-field"><label for="fundAmount">Amount sent (in selected cryptocurrency)</label><input id="fundAmount" name="amount" type="number" min="0.00000001" step="any" placeholder="Enter crypto amount" required></div>
         <div class="fund-field"><label for="fundTxRef">Blockchain transaction ID / hash</label><input id="fundTxRef" name="tx_ref" type="text" minlength="10" maxlength="150" autocomplete="off" placeholder="Paste your transaction hash" required></div>
+        <div class="fund-field"><label for="fundEvidence">Payment evidence image (optional)</label><input id="fundEvidence" name="evidence" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG, or WebP up to 5 MB. You can also add or replace an image from deposit history.</small></div>
         <p class="fund-feedback" style="text-align:left;margin:0 0 16px">All verified deposits are converted to USDT and credited to your USDT wallet. Submitting this form creates a pending request only. Do not submit a transaction until you have sent funds to the correct official receiving address.</p>
         <button class="fund-proceed" id="fundSubmitButton" type="submit">Submit Deposit</button>
         <p class="fund-feedback" id="fundFeedback" aria-live="polite"></p>
@@ -1236,6 +1250,28 @@
       document.getElementById('refreshWalletData').addEventListener('click', () => {
         loadUserWalletData().then(loadUserFinancialSummary).catch(error => { console.error('Wallet refresh failed:', error); walletStatus.textContent = 'Could not refresh wallet data.'; });
       });
+      async function uploadDepositEvidence(depositId, file) {
+        const allowedTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
+        if (!allowedTypes.has(file.type)) throw new Error('Choose a JPEG, PNG, or WebP image.');
+        if (file.size > 5 * 1024 * 1024) throw new Error('Payment evidence images must be 5 MB or smaller.');
+        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(depositId)) {
+          throw new Error('The deposit reference is invalid.');
+        }
+
+        const objectPath = `${authenticatedUser.id}/${depositId}/payment-evidence`;
+        const { error: uploadError } = await synergySupabase.storage
+          .from('deposit-evidence')
+          .upload(objectPath, file, { cacheControl: '3600', contentType: file.type, upsert: true });
+        if (uploadError) throw uploadError;
+
+        const { data, error } = await synergySupabase.rpc('attach_deposit_payment_evidence', {
+          p_deposit_id: depositId,
+          p_object_path: objectPath,
+        });
+        if (error) throw error;
+        if (!data?.success) throw new Error('The server did not confirm the evidence attachment.');
+      }
+
       async function loadUserDepositRequests() {
         if (!userDepositRequests) return;
         userDepositRequests.innerHTML = '<p class="user-wallet-empty">Loading deposit requests…</p>';
@@ -1243,7 +1279,7 @@
         let data;
         try {
           data = await fetchAllHistoryRows((from, to) => synergySupabase.from('deposits')
-            .select('id,currency,network,amount,status,tx_ref,created_at,credited_amount,admin_note')
+            .select('id,currency,network,amount,status,tx_ref,created_at,credited_amount,admin_note,evidence_path')
             .eq('user_id', authenticatedUser.id)
             .order('created_at', { ascending: false })
             .order('id', { ascending: false })
@@ -1264,10 +1300,31 @@
           const status = String(d.status || 'pending').toUpperCase();
           const note = d.admin_note ? `<div style="font-size:13.5px;color:#64748b;margin-top:4px">Note: ${safeText(d.admin_note)}</div>` : '';
           const credited = d.status === 'confirmed' && d.credited_amount != null ? `<div style="font-size:13.5px;color:#16824b;margin-top:4px">Credited: ${moneyText(d.credited_amount,'USDT')}</div>` : '';
-          return `<div class="history-row"><div class="history-date">${safeText(date)}</div><div class="history-description"><strong>${safeText(d.currency)} · ${safeText(d.network)}</strong><br>${moneyText(d.amount,d.currency)}<div style="font-size:12.4px;color:#64748b">Reference: ${safeText(d.tx_ref || '—')}</div>${note}${credited}</div><div class="history-status">${safeText(status)}</div></div>`;
+          const evidenceControl = d.status === 'pending'
+            ? `<div class="deposit-evidence-control"><label class="deposit-evidence-button">${d.evidence_path ? 'Replace image evidence' : 'Add payment image'}<input type="file" data-deposit-evidence="${safeText(d.id)}" accept="image/jpeg,image/png,image/webp" aria-label="Add or replace payment evidence image"></label><span class="deposit-evidence-note">${d.evidence_path ? 'Image attached' : 'Optional · JPEG, PNG, or WebP up to 5 MB'}</span></div>`
+            : d.evidence_path ? '<div class="deposit-evidence-control"><span class="deposit-evidence-note">Payment image attached</span></div>' : '';
+          return `<div class="history-row deposit-history-row"><div class="history-date">${safeText(date)}</div><div class="history-description"><strong>${safeText(d.currency)} · ${safeText(d.network)}</strong><br>${moneyText(d.amount,d.currency)}<div class="deposit-tx-reference">Reference: ${safeText(d.tx_ref || '—')}</div>${note}${credited}${evidenceControl}</div><div class="history-status">${safeText(status)}</div></div>`;
         }).join('');
         depositRequestStatus.textContent = `${data.length} deposit request(s) loaded. Pending requests are not wallet credits.`;
       }
+      userDepositRequests.addEventListener('change', async event => {
+        const input = event.target.closest('input[data-deposit-evidence]');
+        const file = input?.files?.[0];
+        if (!input || !file) return;
+        input.disabled = true;
+        depositRequestStatus.textContent = 'Uploading payment evidence image…';
+        try {
+          await uploadDepositEvidence(input.dataset.depositEvidence, file);
+          await loadUserDepositRequests();
+          depositRequestStatus.textContent = 'Payment evidence image attached to the deposit request.';
+        } catch (error) {
+          console.error('Deposit payment evidence upload failed:', error);
+          depositRequestStatus.textContent = error.message || 'Evidence image could not be uploaded.';
+        } finally {
+          input.value = '';
+          input.disabled = false;
+        }
+      });
 
       await loadUserWalletData();
       await loadUserFinancialSummary();
@@ -1397,6 +1454,7 @@
       updateFundNetwork();
       document.getElementById('fundAmount').value='';
       document.getElementById('fundTxRef').value='';
+      document.getElementById('fundEvidence').value='';
       document.getElementById('fundFeedback').textContent='';
       document.getElementById('fundSubmitButton').disabled=true;
       document.getElementById('fundSubmitButton').textContent='Submit Deposit';
@@ -1409,10 +1467,13 @@
       const network=document.getElementById('fundNetwork').value;
       const amount=Number(document.getElementById('fundAmount').value);
       const txRef=document.getElementById('fundTxRef').value.trim();
+      const evidenceFile=document.getElementById('fundEvidence').files?.[0]||null;
       const feedback=document.getElementById('fundFeedback');
       const submitButton=document.getElementById('fundSubmitButton');
       if(!Number.isFinite(amount)||amount<=0){feedback.textContent='Enter a crypto amount greater than zero.';return;}
       if(!txRef||txRef.length<10||txRef.length>150){feedback.textContent='Enter a valid transaction ID / hash (10–150 characters).';return;}
+      if(evidenceFile&&!['image/jpeg','image/png','image/webp'].includes(evidenceFile.type)){feedback.textContent='Choose a JPEG, PNG, or WebP payment image.';return;}
+      if(evidenceFile&&evidenceFile.size>5*1024*1024){feedback.textContent='Payment evidence images must be 5 MB or smaller.';return;}
       if(!fundNetworkByCurrency[currency]||fundNetworkByCurrency[currency].value!==network){feedback.textContent='The selected cryptocurrency and network do not match.';return;}
       if(!activeFundAddress){feedback.textContent='Deposits are not currently available for this cryptocurrency. Do not send funds or submit a deposit yet.';return;}
       submitButton.disabled=true;
@@ -1427,9 +1488,21 @@
         });
         if(error) throw error;
         if(!data||data.success!==true||!data.deposit_id) throw new Error('The server did not confirm the deposit request. Please refresh and check your deposit history before trying again.');
+        let evidenceStatus='none';
+        if(evidenceFile){
+          feedback.textContent='Deposit request saved. Uploading payment evidence image…';
+          try{
+            await uploadDepositEvidence(data.deposit_id,evidenceFile);
+            evidenceStatus='uploaded';
+          }catch(uploadError){
+            console.error('Deposit payment evidence upload failed:',uploadError);
+            evidenceStatus='failed';
+          }
+        }
         document.getElementById('fundAmount').value='';
         document.getElementById('fundTxRef').value='';
-        window.location.assign(`deposit-success.html?reference=${encodeURIComponent(data.deposit_id)}`);
+        document.getElementById('fundEvidence').value='';
+        window.location.assign(`deposit-success.html?reference=${encodeURIComponent(data.deposit_id)}&evidence=${evidenceStatus}`);
       }catch(error){
         console.error('Crypto deposit submission failed:',error);
         feedback.textContent=error.message||'Unable to submit the deposit request. Please try again.';

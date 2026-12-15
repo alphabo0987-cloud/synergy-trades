@@ -29,6 +29,8 @@
     .success-value{font-weight:650;text-align:right;overflow-wrap:anywhere}
     .success-reference{font-size:13px;font-weight:500}
     .success-note{margin:20px 0 0;padding:14px;border-left:3px solid #f59e0b;border-radius:6px;background:#fffbeb;color:#713f12;font-size:14px;line-height:1.55;text-align:left}
+    .success-evidence-note{margin:12px 0 0;color:#526174;font-size:14px;line-height:1.5}
+    .success-evidence-note.is-error{color:#b42318}
     .success-actions{margin-top:24px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
     .success-button{min-height:44px;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #0891b2;border-radius:9px;background:#0891b2;color:#fff;font-weight:650;text-decoration:none}
     .success-button:hover{background:#0e7490}
@@ -41,6 +43,8 @@
     body.dark-mode .success-details{border-color:#344256;background:#172235}
     body.dark-mode .success-detail+.success-detail{border-color:#344256}
     body.dark-mode .success-note{border-color:#f59e0b;background:#332b18;color:#fde68a}
+    body.dark-mode .success-evidence-note{color:#aab8ca}
+    body.dark-mode .success-evidence-note.is-error{color:#fca5a5}
     body.dark-mode .success-button.secondary{color:#67e8f9}
     @media(max-width:520px){.success-header{height:58px;padding:0 14px}.success-card{padding:26px 18px}.success-detail{align-items:flex-start;flex-direction:column;gap:4px}.success-value{text-align:left}.success-main{padding:28px 0}}
   </style>
@@ -68,6 +72,7 @@
         <div class="success-detail"><span class="success-label">Status</span><strong class="success-value">PENDING</strong></div>
       </div>
       <p class="success-note" id="success-note" hidden>No wallet balance has been credited yet. The payment must be independently verified and approved before funds are added.</p>
+      <p class="success-evidence-note" id="success-evidence-note" hidden></p>
       <div class="success-actions">
         <a class="success-button" href="dashboard.html">Return to dashboard</a>
         <a class="success-button secondary" href="dashboard.html#deposits">View deposit history</a>
@@ -77,6 +82,7 @@
   <footer class="success-footer">Synergy. All Rights Reserved.</footer>
   <script>
     const reference = new URLSearchParams(window.location.search).get('reference') || '';
+    const evidenceStatus = new URLSearchParams(window.location.search).get('evidence');
     const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
     const hasReference = uuidPattern.test(reference);
     if (hasReference) {
@@ -86,6 +92,16 @@
       document.getElementById('success-icon').hidden = false;
       document.getElementById('success-details').hidden = false;
       document.getElementById('success-note').hidden = false;
+      const evidenceNote = document.getElementById('success-evidence-note');
+      evidenceNote.hidden = false;
+      if (evidenceStatus === 'uploaded') {
+        evidenceNote.textContent = 'Your payment image was attached to this pending request.';
+      } else if (evidenceStatus === 'failed') {
+        evidenceNote.textContent = 'The request was submitted, but the image could not be attached. You can retry from deposit history while the request is pending.';
+        evidenceNote.classList.add('is-error');
+      } else {
+        evidenceNote.textContent = 'No image was attached. You can add one later from deposit history while the request is pending.';
+      }
     } else {
       document.getElementById('success-title').textContent = 'Deposit status unavailable';
       document.getElementById('success-intro').textContent = 'We could not confirm a deposit request reference. Check your deposit history before submitting again.';
