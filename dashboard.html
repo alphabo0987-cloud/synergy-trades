@@ -36,7 +36,7 @@
     @media(max-width:520px){.topbar{height:60px;padding:0 16px;gap:18px}.dashboard{margin-top:14px;width:calc(100% - 24px)}.summary-card{height:178px;padding:25px 14px 15px}.stat-value{font-size:19px}.signal{margin-top:38px}.btc-card{height:145px}.trade-tabs{margin-left:0;margin-right:0}.empty-trades{height:100px}.bottom-nav{height:70px}.nav-item{font-size:12px}}
 
     .user-wallet-panel{width:calc(100% - 96px);max-width:1688px;margin:22px auto 30px;background:var(--panel,#fff);border:1px solid #d9e2e8;border-radius:10px;padding:20px;box-shadow:0 2px 8px rgba(18,55,75,.05)}
-    .user-wallet-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.user-wallet-heading h2{font-size:18px;font-weight:600;margin:0 0 5px}.user-wallet-heading p{font-size:12px;color:#7a8792;margin:0}.wallet-refresh{border:1px solid #42b7c8;background:transparent;color:#239bad;border-radius:6px;padding:8px 14px;font-size:12px}.user-wallet-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.user-wallet-card{border:1px solid #e1e8ed;border-radius:8px;padding:15px 12px;background:rgba(231,245,255,.42);min-width:0}.user-wallet-currency{font-size:11px;color:#73818c;font-weight:700;letter-spacing:.5px}.user-wallet-amount{font-size:20px;font-weight:600;margin-top:8px;overflow-wrap:anywhere;color:#172235}.wallet-loading,.wallet-data-status{font-size:12px;color:#7a8792}.wallet-data-status{margin:12px 0 0;min-height:14px}.user-wallet-empty{font-size:13px;color:#7a8792;grid-column:1/-1;padding:12px 0}
+    .user-wallet-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.user-wallet-heading h2{font-size:18px;font-weight:600;margin:0 0 5px}.user-wallet-heading p{font-size:12px;color:#7a8792;margin:0}.wallet-refresh{border:1px solid #42b7c8;background:transparent;color:#239bad;border-radius:6px;padding:8px 14px;font-size:12px}.user-wallet-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.user-wallet-card{border:1px solid #e1e8ed;border-radius:8px;padding:15px 12px;background:rgba(231,245,255,.42);min-width:0}.user-wallet-currency{font-size:11px;color:#73818c;font-weight:700;letter-spacing:.5px}.user-wallet-amount{font-size:20px;font-weight:600;margin-top:8px;overflow-wrap:anywhere;color:#172235}.wallet-loading,.wallet-data-status{font-size:12px;color:#7a8792}.wallet-data-status{margin:12px 0 0;min-height:14px}.user-wallet-empty{font-size:13px;color:#7a8792;grid-column:1/-1;padding:12px 0}
     body.dark-mode .user-wallet-panel{background:#1b293c;border-color:#344256;color:#e8eef5}body.dark-mode .user-wallet-card{background:#172235;border-color:#344256}body.dark-mode .user-wallet-amount{color:#eef4fa}
     @media(max-width:950px){.user-wallet-panel{width:min(680px,calc(100% - 30px))}.user-wallet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
     @media(max-width:520px){.user-wallet-panel{width:calc(100% - 24px);padding:15px}.user-wallet-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.user-wallet-amount{font-size:18px}}
@@ -794,7 +794,7 @@
       const moneyText = (amount, currency) => `${safeText(currency)} ${Number(amount || 0).toLocaleString('en-US',{minimumFractionDigits:currency === 'USDT' ? 2 : 2,maximumFractionDigits:currency === 'USDT' ? 8 : 2})}`;
 
       function renderUserWallets() {
-        const order = ['USD','USDT','EUR','GBP','NGN'];
+        const order = ['USD','USDT','EUR','GBP'];
         if (!currentWallets.length) {
           walletGrid.innerHTML = '<p class="user-wallet-empty">No wallets were found for this account yet.</p>';
           if (holdingWalletGrid) holdingWalletGrid.innerHTML = '<p class="user-wallet-empty">No wallets were found for this account yet.</p>';
@@ -861,7 +861,7 @@
         try {
           const [depositResult, fiatResponse, usdtResponse] = await Promise.all([
             synergySupabase.from('deposits').select('amount,currency').eq('user_id', authenticatedUser.id).eq('status', 'confirmed'),
-            fetch('https://api.frankfurter.dev/v2/rates?base=USD&quotes=NGN,EUR,GBP'),
+            fetch('https://api.frankfurter.dev/v2/rates?base=USD&quotes=EUR,GBP'),
             fetch('https://coins.llama.fi/prices/current/coingecko:tether')
           ]);
           if (depositResult.error) throw new Error(`Deposit data: ${depositResult.error.message}`);
@@ -870,7 +870,7 @@
           const [fiatData, usdtData] = await Promise.all([fiatResponse.json(), usdtResponse.json()]);
           const rates = Object.fromEntries((Array.isArray(fiatData) ? fiatData : []).map(item => [String(item.quote || '').toUpperCase(), Number(item.rate)]));
           const usdtPrice = usdtData && usdtData.coins && usdtData.coins['coingecko:tether'] && Number(usdtData.coins['coingecko:tether'].price);
-          if (!Number.isFinite(Number(rates.NGN)) || !Number.isFinite(Number(rates.EUR)) || !Number.isFinite(Number(rates.GBP)) || !Number.isFinite(usdtPrice) || usdtPrice <= 0) {
+          if (!Number.isFinite(Number(rates.EUR)) || !Number.isFinite(Number(rates.GBP)) || !Number.isFinite(usdtPrice) || usdtPrice <= 0) {
             throw new Error('One or more required currency prices were not returned. Summary values are withheld rather than estimated.');
           }
           const toUsd = (amount, currency) => {
