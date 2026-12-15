@@ -88,9 +88,16 @@
   </style>
   <style>
   .ico{width:140px;height:140px;fill:none;stroke:#1fc94a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-  .ico .soft{fill:#d3f4dc;stroke:none}
-  .ico .bg{fill:#e6f3fc}
-  .card{border:1px solid rgba(255,255,255,.55);border-radius:4px;box-shadow:0 0 0 1px rgba(200,225,245,.35)}
+  .ico .soft{fill:rgba(31,201,74,.16);stroke:none}
+  .ico .bg{fill:#050814}
+  .card{border:1px solid rgba(255,255,255,.12);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  body.light-mode .ico .soft{fill:#d3f4dc}
+  body.light-mode .ico .bg{fill:#e6f3fc}
+  body.light-mode #trusted, body.light-mode #testimonials{background:#e6f3fc !important;color:#111827 !important}
+  body.light-mode #trusted h2, body.light-mode #trusted h3, body.light-mode #testimonials h2{color:#111827 !important}
+  body.light-mode #trusted p, body.light-mode #testimonials > div > div > p{color:#4b5563 !important}
+  body.light-mode #trusted .card, body.light-mode #testimonials .testi-card{background:#fff !important;border-color:#dbeafe !important;color:#111827 !important;box-shadow:0 4px 14px rgba(15,23,42,.06) !important}
+  body.light-mode #testimonials .testi-card p{color:#374151 !important}
 
   /* ---- Reveal animations ---- */
   .rv-head{opacity:0;transform:translateY(-14px);transition:opacity 1s ease,transform 1s cubic-bezier(.22,.75,.25,1)}
@@ -758,11 +765,11 @@
 
 
 
-<section id="trusted" class="bg-[#e6f3fc] text-gray-900 py-16 md:py-20">
+<section id="trusted" class="bg-black text-white py-16 md:py-20">
   <div class="max-w-[980px] mx-auto px-4">
     <div class="text-center mb-14">
-      <h2 class="rv-head text-3xl font-light mb-3 tracking-tight">Trusted worldwide</h2>
-      <p class="rv-head text-sm text-gray-600" style="transition-delay:.15s">
+      <h2 class="rv-head text-3xl font-light mb-3 tracking-tight text-white">Trusted worldwide</h2>
+      <p class="rv-head text-sm text-gray-300" style="transition-delay:.15s">
         Discover why millions of investors from over 100 countries joined Synergy
       </p>
     </div>
@@ -770,7 +777,7 @@
     <div class="grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-8 items-stretch">
 
       <!-- Social -->
-      <div class="rv-item card bg-white/85 backdrop-blur-sm rounded-xl p-4 pb-5 shadow-sm hover:shadow-md transition-shadow duration-300" style="--i:0">
+      <div class="rv-item card bg-[#060913] rounded-xl p-4 pb-5" style="--i:0">
         <div class="h-[225px] flex items-start justify-center pt-8">
           <svg class="ico" viewBox="520 185 140 140">
             <circle cx="587" cy="251" r="37" stroke-dasharray="150 8 32 8 34.5"/>
@@ -785,12 +792,12 @@
             <path d="M594 288l1 6"/><circle cx="597" cy="306" r="12"/>
           </svg>
         </div>
-        <h3 class="text-[19px] font-normal mb-1">Social</h3>
-        <p class="text-[11px] text-gray-600 leading-[17px]">More than 25 million users globally</p>
+        <h3 class="text-[19px] font-normal mb-1 text-white">Social</h3>
+        <p class="text-[11px] text-gray-400 leading-[17px]">More than 25 million users globally</p>
       </div>
 
       <!-- Reliable -->
-      <div class="rv-item card bg-white/85 backdrop-blur-sm rounded-xl p-4 pb-5 shadow-sm hover:shadow-md transition-shadow duration-300" style="--i:1">
+      <div class="rv-item card bg-[#060913] rounded-xl p-4 pb-5" style="--i:1">
         <div class="h-[225px] flex items-start justify-center pt-5">
           <svg class="ico" viewBox="760 188 140 140">
             <path d="M806 205l-26 63 35 25"/>
@@ -806,12 +813,12 @@
             <path d="M820 298l8 4 13-9"/>
           </svg>
         </div>
-        <h3 class="text-[19px] font-normal mb-1">Reliable</h3>
-        <p class="text-[11px] text-gray-600 leading-[17px]">Regulated by bodies around the world</p>
+        <h3 class="text-[19px] font-normal mb-1 text-white">Reliable</h3>
+        <p class="text-[11px] text-gray-400 leading-[17px]">Regulated by bodies around the world</p>
       </div>
 
       <!-- Secured -->
-      <div class="rv-item card bg-white/85 backdrop-blur-sm rounded-xl p-4 pb-5 shadow-sm hover:shadow-md transition-shadow duration-300" style="--i:2">
+      <div class="rv-item card bg-[#060913] rounded-xl p-4 pb-5" style="--i:2">
         <div class="h-[225px] flex items-start justify-center pt-6">
           <svg class="ico" viewBox="1005 185 140 140">
             <circle class="soft" cx="1119.3" cy="207.0" r="14.0"/>
@@ -830,12 +837,12 @@
             <circle cx="1125.5" cy="228.9" r="0.7" style="fill:#1fc94a"/>
           </svg>
         </div>
-        <h3 class="text-[19px] font-normal mb-1">Secured</h3>
-        <p class="text-[11px] text-gray-600 leading-[17px]">Utilising top-tier security practices</p>
+        <h3 class="text-[19px] font-normal mb-1 text-white">Secured</h3>
+        <p class="text-[11px] text-gray-400 leading-[17px]">Utilising top-tier security practices</p>
       </div>
 
       <!-- Global -->
-      <div class="rv-item card bg-white/85 backdrop-blur-sm rounded-xl p-4 pb-5 shadow-sm hover:shadow-md transition-shadow duration-300" style="--i:3">
+      <div class="rv-item card bg-[#060913] rounded-xl p-4 pb-5" style="--i:3">
         <div class="h-[225px] flex items-start justify-center pt-9">
           <svg class="ico" viewBox="1237 178 140 140">
             <circle cx="1306" cy="245" r="47"/>
@@ -847,8 +854,8 @@
             <path d="M1351 212l7-3 3 9"/>
           </svg>
         </div>
-        <h3 class="text-[19px] font-normal mb-1">Global</h3>
-        <p class="text-[11px] text-gray-600 leading-[17px]">Providing services around the world</p>
+        <h3 class="text-[19px] font-normal mb-1 text-white">Global</h3>
+        <p class="text-[11px] text-gray-400 leading-[17px]">Providing services around the world</p>
       </div>
 
     </div>
@@ -1014,68 +1021,68 @@
   </div>
 </section>
 
-<!-- ========== 4. TESTIMONIALS (light blue) ========== -->
-<section id="testimonials" class="bg-[#e6f3fc] text-gray-900 py-16 md:py-24">
+<!-- ========== 4. TESTIMONIALS (dark) ========== -->
+<section id="testimonials" class="bg-black text-white py-16 md:py-24">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="text-center mb-12">
-      <h2 class="text-2xl sm:text-3xl font-light mb-3">Built for today's ambitious earners</h2>
-      <p class="text-xs text-gray-600">Thousands of Forex traders use Synergy every day to help change their financial outlook.</p>
+      <h2 class="text-2xl sm:text-3xl font-light mb-3 text-white">Built for today's ambitious earners</h2>
+      <p class="text-xs text-gray-400">Thousands of Forex traders use Synergy every day to help change their financial outlook.</p>
     </div>
 
     <!-- Sample testimonials: replace with real ones -->
     <div class="columns-1 sm:columns-2 lg:columns-3 gap-5 [&>*]:mb-5 [&>*]:break-inside-avoid">
 
-      <div class="bg-white rounded-xl border border-sky-100/80 shadow-sm hover:shadow-md transition-shadow p-5">
-        <div class="text-cyan-500 text-sm mb-2.5">★★★★☆</div>
-        <p class="text-xs text-gray-700 leading-relaxed mb-4">I've been using Synergy for about six months now and it has transformed my approach to trading. Automation lets me focus on strategy.</p>
+      <div class="testi-card bg-[#0b101d] rounded-xl border border-white/10 shadow-lg p-5">
+        <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
+        <p class="text-xs text-gray-300 leading-relaxed mb-4">I've been using Synergy for about six months now and it has transformed my approach to trading. Automation lets me focus on strategy.</p>
         <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium">Sample User</div><div class="text-[11px] text-gray-400">Verified user</div></div>
-          <img src="https://randomuser.me/api/portraits/men/11.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-sky-100">
+          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[11px] text-gray-400">Verified user</div></div>
+          <img src="https://randomuser.me/api/portraits/men/11.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
         </div>
       </div>
 
-      <div class="bg-white rounded-xl border border-sky-100/80 shadow-sm hover:shadow-md transition-shadow p-5">
-        <div class="text-cyan-500 text-sm mb-2.5">★★★★☆</div>
-        <p class="text-xs text-gray-700 leading-relaxed mb-4">Copy trading let me follow experienced investors while I learned. The interface is clean and easy to use.</p>
+      <div class="testi-card bg-[#0b101d] rounded-xl border border-white/10 shadow-lg p-5">
+        <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
+        <p class="text-xs text-gray-300 leading-relaxed mb-4">Copy trading let me follow experienced investors while I learned. The interface is clean and easy to use.</p>
         <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium">Sample User</div><div class="text-[11px] text-gray-400">Investor</div></div>
-          <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-sky-100">
+          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[11px] text-gray-400">Investor</div></div>
+          <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
         </div>
       </div>
 
-      <div class="bg-white rounded-xl border border-sky-100/80 shadow-sm hover:shadow-md transition-shadow p-5">
-        <div class="text-cyan-500 text-sm mb-2.5">★★★★★</div>
-        <p class="text-xs text-gray-700 leading-relaxed mb-4">The best part is diversification. I can copy multiple traders at once and my portfolio feels balanced.</p>
+      <div class="testi-card bg-[#0b101d] rounded-xl border border-white/10 shadow-lg p-5">
+        <div class="text-cyan-400 text-sm mb-2.5">★★★★★</div>
+        <p class="text-xs text-gray-300 leading-relaxed mb-4">The best part is diversification. I can copy multiple traders at once and my portfolio feels balanced.</p>
         <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium">Sample User</div><div class="text-[11px] text-gray-400">User</div></div>
-          <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-sky-100">
+          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[11px] text-gray-400">User</div></div>
+          <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
         </div>
       </div>
 
-      <div class="bg-white rounded-xl border border-sky-100/80 shadow-sm hover:shadow-md transition-shadow p-5">
-        <div class="text-cyan-500 text-sm mb-2.5">★★★★☆</div>
-        <p class="text-xs text-gray-700 leading-relaxed mb-4">Risk management tools are amazing. I can set limits and sleep well knowing my positions are protected.</p>
+      <div class="testi-card bg-[#0b101d] rounded-xl border border-white/10 shadow-lg p-5">
+        <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
+        <p class="text-xs text-gray-300 leading-relaxed mb-4">Risk management tools are amazing. I can set limits and sleep well knowing my positions are protected.</p>
         <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium">Sample User</div><div class="text-[11px] text-gray-400">User</div></div>
-          <img src="https://randomuser.me/api/portraits/women/50.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-sky-100">
+          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[11px] text-gray-400">User</div></div>
+          <img src="https://randomuser.me/api/portraits/women/50.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
         </div>
       </div>
 
-      <div class="bg-white rounded-xl border border-sky-100/80 shadow-sm hover:shadow-md transition-shadow p-5">
-        <div class="text-cyan-500 text-sm mb-2.5">★★★★☆</div>
-        <p class="text-xs text-gray-700 leading-relaxed mb-4">This platform helped me start earning. Watching professionals trade has taught me valuable strategies.</p>
+      <div class="testi-card bg-[#0b101d] rounded-xl border border-white/10 shadow-lg p-5">
+        <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
+        <p class="text-xs text-gray-300 leading-relaxed mb-4">This platform helped me start earning. Watching professionals trade has taught me valuable strategies.</p>
         <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium">Sample User</div><div class="text-[11px] text-gray-400">User</div></div>
-          <img src="https://randomuser.me/api/portraits/men/62.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-sky-100">
+          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[11px] text-gray-400">User</div></div>
+          <img src="https://randomuser.me/api/portraits/men/62.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
         </div>
       </div>
 
-      <div class="bg-white rounded-xl border border-sky-100/80 shadow-sm hover:shadow-md transition-shadow p-5">
-        <div class="text-cyan-500 text-sm mb-2.5">★★★★☆</div>
-        <p class="text-xs text-gray-700 leading-relaxed mb-4">Love how easy it is to use this platform. The interface is clean and I can track my copied trades in real time.</p>
+      <div class="testi-card bg-[#0b101d] rounded-xl border border-white/10 shadow-lg p-5">
+        <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
+        <p class="text-xs text-gray-300 leading-relaxed mb-4">Love how easy it is to use this platform. The interface is clean and I can track my copied trades in real time.</p>
         <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium">Sample User</div><div class="text-[11px] text-gray-400">User</div></div>
-          <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-sky-100">
+          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[11px] text-gray-400">User</div></div>
+          <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
         </div>
       </div>
 
