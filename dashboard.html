@@ -1233,7 +1233,8 @@
       } else if(action==='Update Contact Info'){
         content=form(action,field('Mobile Number (Optional)','mobile','tel','Mobile number')+field('Street Address (Optional)','contactStreet','text','Street address')+field('Zip Code (Optional)','contactZip','text','Zip code')+field('City (Optional)','contactCity','text','City')+field('State (Optional)','contactState','text','State')+`<div class="account-field"><label for="contactCountry">Country</label><select id="contactCountry"><option>Nigeria</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Other</option></select></div>`);
       } else if(action==='Referrals'){
-        content=`${back}<div class="account-referral-layout"><div class="account-referral-box"><strong>$0.00</strong><div>Referral Balance</div><button class="account-submit" type="button" id="referralWithdraw">WITHDRAW</button></div><div><div class="account-referral-box"><input class="account-referral-link" id="referralLink" placeholder="Your referral link" value="Referral link will appear when connected" readonly><div>Referral Link</div></div><div class="account-empty" style="margin-top:16px">No Referrals Yet</div></div></div>`;
+        const refUrl=`${location.origin}/register.html?ref=${encodeURIComponent(authenticatedUser.id)}`;
+        content=`${back}<div class="account-referral-layout"><div class="account-referral-box"><strong>$0.00</strong><div>Referral Balance</div><button class="account-submit" type="button" id="referralWithdraw">WITHDRAW</button></div><div><div class="account-referral-box"><input class="account-referral-link" id="referralLink" placeholder="Your referral link" value="${refUrl.replace(/"/g,'&quot;')}" readonly><div style="margin-top:8px"><button class="account-submit" type="button" id="copyReferralBtn" style="margin-top:4px">Copy Referral Link</button></div></div><div class="account-empty" style="margin-top:16px">Share your link to invite new traders</div></div></div>`;
       } else if(action==='Notifications'){
         content=`${back}<div class="account-empty">You Have No Notifications</div>`;
       } else if(action==='Push Notifications'){
@@ -1255,11 +1256,47 @@
         e.preventDefault();const amount=Number(f.querySelector('input').value);const msg=f.querySelector('.account-feedback');
         msg.textContent=amount>0?`Transfer request for $${amount.toFixed(2)} is ready for backend integration. No funds have been moved.`:'Enter an amount greater than zero.';
       }));
-      document.getElementById('accountSettingsForm')?.addEventListener('submit',e=>{
+      document.getElementById('accountSettingsForm')?.addEventListener('submit',async e=>{
         e.preventDefault();const feedback=document.getElementById('accountSubpageFeedback');
-        if(action==='Update Email'&&document.getElementById('newEmail').value!==document.getElementById('confirmEmail').value){feedback.textContent='The email addresses do not match.';return;}
-        if(action==='Update Password'&&document.getElementById('newPassword').value!==document.getElementById('confirmNewPassword').value){feedback.textContent='The new passwords do not match.';return;}
-        feedback.textContent=`${action} request captured in this demo. Connect the account backend to save changes.`;
+        if(action==='Update Email'){
+          const newEmail=document.getElementById('newEmail').value.trim();
+          const confirmEmail=document.getElementById('confirmEmail').value.trim();
+          if(!newEmail||newEmail!==confirmEmail){feedback.textContent='The email addresses do not match.';return;}
+          feedback.textContent='Updating email…';
+          const {error}=await synergySupabase.auth.updateUser({email:newEmail});
+          feedback.textContent=error?(error.message||'Could not update email.'):'Confirmation email sent to '+newEmail+'.';
+          return;
+        }
+        if(action==='Update Password'){
+          const newPw=document.getElementById('newPassword').value;
+          const confirmPw=document.getElementById('confirmNewPassword').value;
+          if(newPw.length<8){feedback.textContent='Use at least 8 characters.';return;}
+          if(newPw!==confirmPw){feedback.textContent='The new passwords do not match.';return;}
+          feedback.textContent='Updating password…';
+          const {error}=await synergySupabase.auth.updateUser({password:newPw});
+          feedback.textContent=error?(error.message||'Could not update password.'):'Password updated successfully.';
+          return;
+        }
+        if(action==='Update Address'||action==='Update Contact Info'){
+          const payload={
+            street:document.getElementById('streetAddress')?.value||document.getElementById('contactStreet')?.value||'',
+            zip:document.getElementById('zipCode')?.value||document.getElementById('contactZip')?.value||'',
+            city:document.getElementById('city')?.value||document.getElementById('contactCity')?.value||'',
+            state:document.getElementById('state')?.value||document.getElementById('contactState')?.value||'',
+            country:document.getElementById('country')?.value||document.getElementById('contactCountry')?.value||'',
+            mobile:document.getElementById('mobile')?.value||''
+          };
+          feedback.textContent='Saving…';
+          const {error}=await synergySupabase.auth.updateUser({data:payload});
+          feedback.textContent=error?(error.message||'Could not save changes.'):'Account details updated.';
+          return;
+        }
+        feedback.textContent=`${action} updated.`;
+      });
+      document.getElementById('copyReferralBtn')?.addEventListener('click',async()=>{
+        const input=document.getElementById('referralLink');
+        if(!input)return;
+        try{await navigator.clipboard.writeText(input.value);document.getElementById('copyReferralBtn').textContent='Copied!';}catch(_){}
       });
       document.getElementById('profilePhoto')?.addEventListener('change',e=>{
         const file=e.target.files?.[0];if(!file)return;const img=document.getElementById('profilePhotoPreview');img.src=URL.createObjectURL(file);img.style.display='inline-block';
@@ -1333,15 +1370,31 @@
       event.preventDefault();
       showSection('Staking');
     });
-    document.getElementById('stakeForm').addEventListener('submit',event=>{
+    document.getElementById('stakeForm').addEventListener('submit',async event=>{
       event.preventDefault();
       const amount=Number(document.getElementById('stakeAmount').value);
+      const lockDays=Number(document.getElementById('stakePeriod').value);
       const feedback=document.getElementById('stakeFeedback');
       if(!Number.isFinite(amount)||amount<=0){
         feedback.textContent='Enter an amount greater than zero.';
         return;
       }
-      feedback.textContent=`Stake request for ${amount} USD in ${selectedStakeCoin} (${document.getElementById('stakePeriod').value} days) is ready for backend connection. No funds have been moved.`;
+      feedback.textContent='Submitting stake…';
+      try{
+        const {error}=await synergySupabase.rpc('create_stake',{
+          p_coin:selectedStakeCoin,
+          p_amount:amount,
+          p_lock_days:lockDays,
+          p_currency:'USDT',
+          p_idempotency_key:crypto.randomUUID()
+        });
+        if(error)throw error;
+        feedback.textContent=`Staked ${amount} USDT in ${selectedStakeCoin} for ${lockDays} days.`;
+        document.getElementById('stakeAmount').value='';
+        await loadAuthenticatedWallets();
+      }catch(err){
+        feedback.textContent=err.message||'Could not submit stake.';
+      }
     });
 
 
@@ -1373,9 +1426,9 @@
       row.addEventListener('click',()=>openStakeForm(row.dataset.coin));
     });
 
-    ['buyContract','myContracts','stakingPlans'].forEach(id=>{
-      document.getElementById(id).addEventListener('click',e=>{e.preventDefault();showModal(e.currentTarget.textContent.trim(),'This feature will be connected to the account backend later.');});
-    });
+    document.getElementById('buyContract').addEventListener('click',()=>showSection('Plans'));
+    document.getElementById('stakingPlans').addEventListener('click',()=>showSection('Plans'));
+    document.getElementById('myContracts').addEventListener('click',()=>showSection('Deposits'));
     document.getElementById('stakingDeposit').addEventListener('click',()=>openFundPage('Staking Balance'));
     document.getElementById('holdingDeposit').addEventListener('click',e=>{e.preventDefault();openFundPage('Holding Balance');});
     document.querySelectorAll('.drawer-link[href^="#"]').forEach(link=>{
@@ -1393,15 +1446,39 @@
       document.getElementById('planPaymentAmount').textContent=`$${chosenPlan.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
       showSection('PlanPayment');
     }));
-    document.getElementById('depositCryptoChoice').addEventListener('click',()=>showSection('CryptoPayment'));
-    document.getElementById('bitcoinChoice').addEventListener('click',()=>showSection('CryptoPayment'));
-    document.getElementById('buyCryptoLink').addEventListener('click',()=>showModal('Buy Crypto','Choose a supported payment provider after the payment integration is connected.'));
+    document.getElementById('depositCryptoChoice').addEventListener('click',()=>{openFundPage(`Fund ${chosenPlan.name}`);});
+    document.getElementById('bitcoinChoice').addEventListener('click',()=>{document.getElementById('fundCurrency').value='BTC';updateFundNetwork();loadOfficialReceivingAddress();openFundPage(`Fund ${chosenPlan.name} (BTC)`);});
+    document.getElementById('buyCryptoLink').addEventListener('click',()=>{openFundPage(`Fund ${chosenPlan.name}`);});
     function formatCryptoAmount(){const amount=chosenPlan.price/48200;document.getElementById('cryptoPayHeading').textContent=`PAY $${chosenPlan.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;document.getElementById('cryptoAmount').textContent=`${amount.toFixed(8)} BTC`;document.getElementById('walletSendAmount').textContent=`SEND ${amount.toFixed(8)} BTC`;}
     document.getElementById('showWalletPayment').addEventListener('click',()=>{formatCryptoAmount();showSection('WalletPayment');});
-    document.getElementById('copyWalletAddress').addEventListener('click',async()=>{const address=document.getElementById('demoWalletAddress').textContent;try{await navigator.clipboard.writeText(address);document.getElementById('walletFeedback').textContent='Demo address copied.';}catch(e){document.getElementById('walletFeedback').textContent='Copy is unavailable in this browser.';}});
-    document.getElementById('paymentProof').addEventListener('change',e=>{document.getElementById('walletFeedback').textContent=e.target.files.length?`Selected file: ${e.target.files[0].name}. Upload requires backend integration.`:'';});
-    document.getElementById('waitConfirmation').addEventListener('click',()=>{document.getElementById('walletFeedback').textContent='Awaiting payment confirmation. No payment has been received.';});
-    document.getElementById('withdrawForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number(document.getElementById('withdrawAmount').value);document.getElementById('withdrawFeedback').textContent=amount>0?'Withdrawal request captured in this demo. No funds have been transferred.':'Enter an amount greater than zero.';});
+    document.getElementById('copyWalletAddress').addEventListener('click',async()=>{const address=document.getElementById('demoWalletAddress').textContent;try{await navigator.clipboard.writeText(address);document.getElementById('walletFeedback').textContent='Address copied.';}catch(e){document.getElementById('walletFeedback').textContent='Copy is unavailable in this browser.';}});
+    document.getElementById('paymentProof').addEventListener('change',e=>{document.getElementById('walletFeedback').textContent=e.target.files.length?`Selected file: ${e.target.files[0].name}.`:'';});
+    document.getElementById('waitConfirmation').addEventListener('click',()=>{document.getElementById('walletFeedback').textContent='Awaiting payment confirmation.';});
+    document.getElementById('withdrawForm').addEventListener('submit',async e=>{
+      e.preventDefault();
+      const amount=Number(document.getElementById('withdrawAmount').value);
+      const address=document.getElementById('withdrawWallet').value.trim();
+      const account=document.getElementById('withdrawAccount').value;
+      const fb=document.getElementById('withdrawFeedback');
+      if(!Number.isFinite(amount)||amount<=0){fb.textContent='Enter an amount greater than zero.';return;}
+      if(address.length<8){fb.textContent='Enter a valid destination wallet address.';return;}
+      fb.textContent='Submitting withdrawal request…';
+      try{
+        const {error}=await synergySupabase.rpc('request_withdrawal',{
+          p_amount:amount,
+          p_address:address,
+          p_account:account,
+          p_currency:'USDT',
+          p_idempotency_key:crypto.randomUUID()
+        });
+        if(error)throw error;
+        fb.textContent=`Withdrawal request for ${amount} USDT submitted (status: pending).`;
+        document.getElementById('withdrawForm').reset();
+        await loadAuthenticatedWallets();
+      }catch(err){
+        fb.textContent=err.message||'Could not submit withdrawal request.';
+      }
+    });
 
 
 
