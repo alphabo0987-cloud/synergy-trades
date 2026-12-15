@@ -234,6 +234,16 @@
     body.dark-mode .account-field input,body.dark-mode .account-field select,body.dark-mode .account-field textarea,body.dark-mode .account-referral-link{background:#172235;color:#eef4fa;border-color:#344256}
     @media(max-width:700px){.account-balance-grid,.account-referral-layout,.account-form-grid,.verification-grid{grid-template-columns:1fr}.account-wide{grid-column:auto}.account-form-card{padding:20px 13px}.account-subpage{width:calc(100% - 24px)}}
 
+    /* Tradeables: dashboard market asset list matching the trading route layout */
+    .tradeables-page{width:min(1280px,calc(100% - 56px));margin:24px auto 100px;padding:0 16px}
+    .tradeables-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:18px}.tradeables-heading h1{margin:0;font-size:28px;font-weight:550;color:var(--ink)}.tradeables-heading p{margin:5px 0 0;font-size:13px;color:#81909a}
+    .tradeables-controls{display:grid;grid-template-columns:minmax(150px,.55fr) minmax(190px,.8fr);gap:8px;margin-bottom:8px}
+    .tradeables-controls select,.tradeables-search{width:100%;height:42px;border:1px solid #d6e0e7;border-radius:6px;background:var(--panel,#fff);color:#687782;padding:0 10px;font:13px Arial;outline:none}
+    .tradeables-search{margin:0 0 10px;border-radius:6px}
+    .tradeables-list{display:flex;flex-direction:column;gap:5px}.tradeables-row{min-height:62px;width:100%;border:1px solid #dce4e8;border-radius:7px;background:#fff;display:grid;grid-template-columns:38px minmax(0,1fr) minmax(165px,.34fr) 38px;align-items:center;gap:12px;padding:8px 12px;text-align:left;color:#68727a}.tradeables-row:hover{background:#eaf2f5}.tradeables-row .market-logo{width:34px;height:34px}.tradeables-status{font-size:11px;color:#81909a;text-align:center;padding:14px 8px}
+    body.dark-mode .tradeables-page{color:#eef4fa}body.dark-mode .tradeables-row{background:#1b293c;border-color:#344256;color:#d3dce5}body.dark-mode .tradeables-row:hover{background:#263a50}body.dark-mode .tradeables-controls select,body.dark-mode .tradeables-search{background:#172235;border-color:#344256;color:#d3dce5}
+    @media(max-width:700px){.tradeables-page{width:calc(100% - 20px);margin-top:16px;padding:0}.tradeables-heading{align-items:flex-start}.tradeables-heading h1{font-size:24px}.tradeables-heading p{font-size:11px}.tradeables-controls{grid-template-columns:1fr}.tradeables-row{grid-template-columns:34px minmax(0,1fr) minmax(105px,.5fr) 32px;gap:8px;padding:7px 8px}.tradeables-row .market-logo{width:30px;height:30px}.tradeables-row .market-name{font-size:11px}.tradeables-row .market-ticker{font-size:9px}.tradeables-row .market-price,.tradeables-row .market-change{font-size:10px}}
+
     /* Holding: searchable crypto asset market and coin chart views */
     .holding-market{width:min(900px,calc(100% - 48px));margin:18px auto 100px}
     .holding-subtabs{display:flex;justify-content:center;gap:34px;margin:18px auto 24px;border-bottom:1px solid rgba(75,145,170,.22);max-width:900px}
@@ -591,6 +601,19 @@
     </div>
   </section>
 
+  <section class="section-page" id="tradeablesPage" aria-label="Tradeables">
+    <div class="tradeables-page">
+      <div class="tradeables-heading"><div><h1>Tradeables</h1><p>Explore crypto, forex, and equity quotes.</p></div></div>
+      <div class="tradeables-controls">
+        <select id="tradeablesCategory" aria-label="Filter tradeables"><option value="all">ALL ASSETS</option><option value="watchlist">WATCHLIST</option><option value="coin">COINS</option><option value="stable">STABLECOINS</option></select>
+        <select id="tradeablesSort" aria-label="Sort tradeables"><option value="default">DEFAULT · MARKET CAP</option><option value="price">PRICE: HIGH TO LOW</option><option value="gain">24H GAINERS</option><option value="loss">24H LOSERS</option></select>
+      </div>
+      <input class="tradeables-search" id="tradeablesSearch" type="search" placeholder="Search" aria-label="Search tradeables">
+      <div class="tradeables-list" id="tradeablesAssetRows"></div>
+      <p class="tradeables-status" id="tradeablesStatus" aria-live="polite">Loading market prices…</p>
+    </div>
+  </section>
+
   <section class="section-page" id="holdingPage">
     <div id="myHoldingsView">
       <div class="holding-dashboard">
@@ -853,7 +876,7 @@
       <a class="drawer-link" href="#" id="themeToggle"><svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 9 9 0 1 0 20.2 15.1z"/></svg><svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="themeLabel">Dark</span></a>
       <a class="drawer-link" href="dashboard.html"><svg viewBox="0 0 24 24"><path d="M3 11.2 12 3l9 8.2v9.3h-6v-6h-6v6H3z"/></svg><span>Home</span></a>
       <a class="drawer-link" href="#plans" data-menu-section="Plans"><svg viewBox="0 0 24 24"><path d="M21 5.5 18.5 3 3 18.5 5.5 21 21 5.5zM7 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><span>Plans</span></a>
-      <a class="drawer-link" href="trading.html"><svg viewBox="0 0 24 24"><path d="M3 14h4v7H3zm7-7h4v14h-4zm7-5h4v19h-4z"/></svg><span>Trading</span></a>
+      <a class="drawer-link" href="#tradeables" data-menu-section="Tradeables"><svg viewBox="0 0 24 24"><path d="M3 14h4v7H3zm7-7h4v14h-4zm7-5h4v19h-4z"/></svg><span>Trading</span></a>
       <a class="drawer-link" href="#mining"><svg viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v6H3V4a1 1 0 0 1 1-1zm-1 9h18v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm4-6v2h3V6zm0 9v2h3v-2z"/></svg><span>Mining</span></a>
       <a class="drawer-link" href="#holding"><svg viewBox="0 0 24 24"><path d="M3 6.5A3.5 3.5 0 0 1 6.5 3h11A3.5 3.5 0 0 1 21 6.5v11a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17.5zm2 2v2h14v-2zm2 5a2 2 0 1 0 0 4h3v-4z"/></svg><span>Holding</span></a>
       <a class="drawer-link" href="#staking"><svg viewBox="0 0 24 24"><path d="M3 6.5A3.5 3.5 0 0 1 6.5 3h11A3.5 3.5 0 0 1 21 6.5v11a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17.5zm2 2v2h14v-2zm2 5a2 2 0 1 0 0 4h3v-4z"/></svg><span>Staking</span></a>
@@ -934,7 +957,7 @@
       backdrop.addEventListener('click',closeDrawer);
       document.querySelector('.drawer-link[href="dashboard.html"]').addEventListener('click',e=>{e.preventDefault();showSection('Trading');});
       document.querySelectorAll('.nav-item').forEach(item=>item.addEventListener('click',()=>{
-        if(item.dataset.section==='Trading'){window.location.href='trading.html';return;}
+        if(item.dataset.section==='Trading'){showSection('Tradeables');return;}
         showSection(item.dataset.section);
       }));
       document.querySelectorAll('.drawer-link[href^="#"]').forEach(link=>{
@@ -1519,8 +1542,9 @@
     function showSection(section){
       const key=section.toLowerCase();
       document.querySelectorAll('.section-page').forEach(page=>page.classList.toggle('active',page.id.toLowerCase()===key+'page'));
-      document.querySelectorAll('.nav-item').forEach(nav=>nav.classList.toggle('active',nav.dataset.section.toLowerCase()===key));
+      document.querySelectorAll('.nav-item').forEach(nav=>nav.classList.toggle('active',key==='tradeables'?nav.dataset.section==='Trading':nav.dataset.section.toLowerCase()===key));
       closeDrawer();
+      if(section==='Tradeables'){renderTradeables();if(!Object.keys(marketData).length)refreshMarketData();}
       window.scrollTo({top:0,behavior:'instant'});
     }
     let selectedStakeCoin='LINK';
@@ -1775,6 +1799,25 @@
         marketStatus.textContent='Live prices could not be loaded. Check your internet connection and try again.';
       }
       renderMarketAssets();
+      renderTradeables();
+      const tradeablesStatus=document.getElementById('tradeablesStatus');
+      if(tradeablesStatus)tradeablesStatus.textContent=marketStatus.textContent;
+    }
+    function renderTradeables(){
+      const rows=document.getElementById('tradeablesAssetRows');
+      if(!rows)return;
+      const query=document.getElementById('tradeablesSearch').value.trim().toLowerCase();
+      const category=document.getElementById('tradeablesCategory').value;
+      const sort=document.getElementById('tradeablesSort').value;
+      let items=marketCoins.filter(c=>(category==='all'||(category==='watchlist'?watchlistIds.has(c.id):c.type===category))&&(!query||c.name.toLowerCase().includes(query)||c.ticker.toLowerCase().includes(query)));
+      if(sort==='price')items.sort((a,b)=>(marketData[b.id]?.current_price||0)-(marketData[a.id]?.current_price||0));
+      if(sort==='gain')items.sort((a,b)=>(marketData[b.id]?.price_change_percentage_24h||0)-(marketData[a.id]?.price_change_percentage_24h||0));
+      if(sort==='loss')items.sort((a,b)=>(marketData[a.id]?.price_change_percentage_24h||0)-(marketData[b.id]?.price_change_percentage_24h||0));
+      rows.innerHTML=items.map(c=>{
+        const d=marketData[c.id]||{};const p24=d.price_change_percentage_24h;const p7=d.price_change_percentage_7d_in_currency;
+        const logo=d.image||`https://cdn.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/128/color/${c.ticker.toLowerCase()}.png`;
+        return `<button type="button" class="tradeables-row" data-tradeable-coin="${c.id}"><span class="market-coin"><img class="market-logo" src="${logo}" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/128/color/generic.png'"><span><span class="market-name">${c.name}</span><span class="market-ticker">${c.ticker} crypto</span></span></span><span class="market-price">${money(d.current_price)}</span><span class="market-change ${Number.isFinite(p24)?(p24>=0?'positive':'negative'):''}">${percent(p24)}</span><span class="market-change ${Number.isFinite(p7)?(p7>=0?'positive':'negative'):''}">${percent(p7)}</span></button>`;
+      }).join('')||'<p class="market-status">No matching assets found.</p>';
     }
     function showHoldingSubview(which){
       const holdings=which==='holdings';
@@ -1789,11 +1832,20 @@
     document.getElementById('marketSearch').addEventListener('input',renderMarketAssets);
     document.getElementById('marketCategory').addEventListener('change',renderMarketAssets);
     document.getElementById('marketSort').addEventListener('change',renderMarketAssets);
+    document.getElementById('tradeablesSearch').addEventListener('input',renderTradeables);
+    document.getElementById('tradeablesCategory').addEventListener('change',renderTradeables);
+    document.getElementById('tradeablesSort').addEventListener('change',renderTradeables);
+    document.getElementById('tradeablesAssetRows').addEventListener('click',event=>{
+      const row=event.target.closest('[data-tradeable-coin]');if(!row)return;
+      const coin=marketCoins.find(c=>c.id===row.dataset.tradeableCoin);if(coin)openMarketCoin(coin,'tradeables');
+    });
     marketRows.addEventListener('click',event=>{
       const row=event.target.closest('[data-market-coin]');if(!row)return;
       const coin=marketCoins.find(c=>c.id===row.dataset.marketCoin);if(coin)openMarketCoin(coin);
     });
-    function openMarketCoin(coin){
+    let detailOrigin='holding';
+    function openMarketCoin(coin,origin='holding'){
+      detailOrigin=origin;
       activeMarketCoin=coin;activeChartRange='1D';
       const data=marketData[coin.id]||{};
       const logo=document.querySelector(`[data-market-coin="${coin.id}"] .market-logo`);
@@ -1807,7 +1859,7 @@
       const moveEl=document.getElementById('detailAssetMove');moveEl.textContent=Number.isFinite(move)?`${percent(move)} · 24 hours`:'Price change unavailable';moveEl.style.color=Number.isFinite(move)?(move>=0?'#159b42':'#e34c59'):'#7a8792';
       document.querySelectorAll('.chart-range').forEach(b=>b.classList.toggle('active',b.dataset.range==='1D'));
       showOnlyPage('holdingAssetDetailPage');
-      document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.section==='Holding'));
+      document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active',origin==='tradeables'?n.dataset.section==='Trading':n.dataset.section==='Holding'));
       renderTradingViewChart();
     }
     function renderTradingViewChart(){
@@ -1830,7 +1882,7 @@
       starBtn.textContent=starred?'★':'☆';starBtn.style.color=starred?'#f59e0b':'#94a3b8';
       renderMarketAssets();
     });
-    document.getElementById('assetDetailBack').addEventListener('click',()=>{showSection('Holding');showHoldingSubview('assets');});
+    document.getElementById('assetDetailBack').addEventListener('click',()=>{if(detailOrigin==='tradeables'){showSection('Tradeables');renderTradeables();}else{showSection('Holding');showHoldingSubview('assets');}});
 
 
     // My Traders: edit image paths and verified performance figures in this array.
