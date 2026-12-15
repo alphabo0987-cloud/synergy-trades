@@ -327,7 +327,9 @@
   body.light-mode footer { background:#eaf0f7 !important; color:#172033 !important; border-color:#cbd5e1 !important; }
   body.light-mode footer .text-white,
   body.light-mode footer .text-gray-200,
-  body.light-mode footer .text-gray-300 { color:#334155 !important; }
+  body.light-mode footer .text-gray-300,
+  body.light-mode footer .text-gray-400 { color:#334155 !important; }
+  body.light-mode footer .border-white\/10 { border-color:#cbd5e1 !important; }
   body.light-mode .site-drawer {
     --drawer-bg:#fff; --drawer-text:#172033; --drawer-muted:#64748b;
     box-shadow:12px 0 40px rgba(15,23,42,.18);
@@ -1078,31 +1080,29 @@
   </div>
 </section>
 <!-- ========== FOOTER ========== -->
-<footer id="footer" class="bg-navy-900 border-t border-white/5 py-10 md:py-12">
+<footer id="footer" class="bg-navy-900 border-t border-white/10 pt-12 pb-20 md:py-14">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-xs">
 
-      <!-- Contact -->
+      <!-- Brand & Contact -->
       <div class="col-span-2 md:col-span-1 space-y-3">
-        <div class="flex items-center gap-2">
+        <a href="#top" class="inline-block text-base font-semibold tracking-wide text-white">Synergy</a>
+        <p class="text-gray-400 leading-relaxed max-w-[220px]">
+          Multi-asset trading, copy trading, and digital asset solutions.
+        </p>
+        <div class="flex items-center gap-2 pt-1">
           <svg class="h-3.5 w-3.5 text-accent shrink-0" fill="currentColor" viewBox="0 0 20 20">
             <path d="M2.5 5.5A1.5 1.5 0 014 4h12a1.5 1.5 0 011.5 1.5v.3l-7.5 4.6-7.5-4.6v-.3z"/>
             <path d="M2.5 8.1V14.5A1.5 1.5 0 004 16h12a1.5 1.5 0 001.5-1.5V8.1l-7.1 4.4a.8.8 0 01-.8 0L2.5 8.1z"/>
           </svg>
-          <a href="mailto:synergytrades01@gmail.com" class="text-gray-200 hover:text-white transition">synergytrades01@gmail.com</a>
-        </div>
-        <div class="flex items-center gap-2 text-gray-300">
-          <svg class="h-3.5 w-3.5 text-accent shrink-0" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5">
-            <circle cx="10" cy="10" r="7.5"/><path d="M12.3 8.2a2.8 2.8 0 100 3.6"/>
-          </svg>
-          <span>Synergy. All Rights Reserved.</span>
+          <a href="mailto:synergytrades01@gmail.com" class="text-gray-300 hover:text-white transition">synergytrades01@gmail.com</a>
         </div>
       </div>
 
       <!-- Top Instruments -->
       <div>
-        <h4 class="text-sm font-semibold text-white mb-3">Top Instruments</h4>
-        <ul class="space-y-1.5 text-gray-300">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-3.5">Top Instruments</h4>
+        <ul class="space-y-2 text-gray-400">
           <li><a href="tesla.html" class="hover:text-white transition">Tesla</a></li>
           <li><a href="apple.html" class="hover:text-white transition">Apple</a></li>
           <li><a href="nvidia.html" class="hover:text-white transition">Nvidia</a></li>
@@ -1112,8 +1112,8 @@
 
       <!-- Learn More -->
       <div>
-        <h4 class="text-sm font-semibold text-white mb-3">Learn More</h4>
-        <ul class="space-y-1.5 text-gray-300">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-3.5">Learn More</h4>
+        <ul class="space-y-2 text-gray-400">
           <li><a href="about-us.html" class="hover:text-white transition">About Us</a></li>
           <li><a href="what-is-leverage.html" class="hover:text-white transition">What is Leverage</a></li>
           <li><a href="responsible-trading.html" class="hover:text-white transition">Responsible Trading</a></li>
@@ -1122,14 +1122,29 @@
 
       <!-- Privacy -->
       <div>
-        <h4 class="text-sm font-semibold text-white mb-3">Privacy</h4>
-        <ul class="space-y-1.5 text-gray-300">
+        <h4 class="text-xs font-semibold uppercase tracking-wider text-white mb-3.5">Privacy</h4>
+        <ul class="space-y-2 text-gray-400">
           <li><a href="cookie-policy.html" class="hover:text-white transition">Cookie Policy</a></li>
           <li><a href="privacy-policy.html" class="hover:text-white transition">Privacy Policy</a></li>
           <li><a href="terms-and-conditions.html" class="hover:text-white transition">Terms &amp; Conditions</a></li>
         </ul>
       </div>
 
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="border-t border-white/10 mt-10 pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-gray-400">
+      <div class="flex items-center gap-2">
+        <svg class="h-3.5 w-3.5 text-accent shrink-0" fill="none" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.5">
+          <circle cx="10" cy="10" r="7.5"/><path d="M12.3 8.2a2.8 2.8 0 100 3.6"/>
+        </svg>
+        <span>Synergy. All Rights Reserved.</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="contact.html" class="hover:text-white transition">Contact</a>
+        <a href="faqs.html" class="hover:text-white transition">FAQs</a>
+        <a href="plans.html" class="hover:text-white transition">Plans</a>
+      </div>
     </div>
   </div>
 </footer>
