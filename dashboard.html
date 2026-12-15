@@ -100,11 +100,12 @@
     .stake-feedback{font-size:13.5px;color:#64727c;margin:12px 0 0;min-height:15px;text-align:center}
     @media(max-width:700px){.stake-form-wrap{margin:28px auto 0;padding:25px 18px}.staking-row-button{min-height:42px}}
     .holding-dashboard{width:calc(100% - 90px);max-width:1694px;margin:15px auto 0;display:grid;grid-template-columns:minmax(300px,34%) minmax(0,1fr);gap:12px;align-items:start}
-    .holding-summary-card{height:188px;border-radius:10px;background:linear-gradient(145deg,#090d45,#08083b);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
-    .holding-summary-card .portfolio-value{font-size:60.8px;font-weight:400}.holding-summary-card .portfolio-caption{font-size:18px;margin-top:4px}
-    .holding-info{height:86px;background:#fff;display:grid;grid-template-columns:120px 1fr 1fr;align-items:center;padding:0 24px;margin-bottom:10px}
-    .holding-flag{font-size:47.3px}.holding-balance{font-size:18px;line-height:1.5;color:#666}.holding-deposit{color:#36abc0;text-align:center;text-decoration:none;font-size:18px}
-    .holding-empty{height:118px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#666;font-size:18px}
+    .holding-summary-card{height:128px;border-radius:10px;background:linear-gradient(145deg,#090d45,#08083b);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .holding-summary-card:before{content:"";position:absolute;left:24px;right:24px;bottom:18px;height:28px;background:linear-gradient(145deg,transparent 0 8%,rgba(231,68,98,.75) 9% 10%,transparent 11% 18%,rgba(17,184,137,.75) 19% 20%,transparent 21% 30%,rgba(231,68,98,.75) 31% 32%,transparent 33% 42%,rgba(17,184,137,.75) 43% 44%,transparent 45%);opacity:.65}
+    .holding-summary-card .portfolio-value{font-size:38px;font-weight:400;position:relative}.holding-subtext{font-size:13px;margin-top:4px;position:relative}
+    .holding-info{height:68px;background:#fff;display:grid;grid-template-columns:74px 1fr 1fr;align-items:center;padding:0 20px;margin-bottom:10px}
+    .holding-flag{font-size:44px;line-height:1}.holding-balance{font-size:15px;line-height:1.4;color:#666}.holding-deposit{color:#36abc0;text-align:center;text-decoration:none;font-size:15px}
+    .holding-empty{height:118px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#666;font-size:15px;text-transform:uppercase}
     .holding-empty a{color:#35afc4;text-decoration:none;margin:0 4px}
     body.dark-mode .mining-asset,body.dark-mode .staking-row,body.dark-mode .holding-info,body.dark-mode .holding-empty{background:#1b293c;color:#d3dce5}
     body.dark-mode .staking-coin{color:#eef4fa}
@@ -245,15 +246,15 @@
     @media(max-width:700px){.tradeables-page{width:calc(100% - 20px);margin-top:16px;padding:0}.tradeables-heading{align-items:flex-start}.tradeables-heading h1{font-size:24px}.tradeables-heading p{font-size:11px}.tradeables-controls{grid-template-columns:1fr}.tradeables-row{grid-template-columns:34px minmax(0,1fr) minmax(105px,.5fr) 32px;gap:8px;padding:7px 8px}.tradeables-row .market-logo{width:30px;height:30px}.tradeables-row .market-name{font-size:11px}.tradeables-row .market-ticker{font-size:9px}.tradeables-row .market-price,.tradeables-row .market-change{font-size:10px}}
 
     /* Holding: searchable crypto asset market and coin chart views */
-    .holding-market{width:min(900px,calc(100% - 48px));margin:18px auto 100px}
-    .holding-subtabs{display:flex;justify-content:center;gap:34px;margin:18px auto 24px;border-bottom:1px solid rgba(75,145,170,.22);max-width:900px}
+    .holding-market{width:min(900px,calc(100% - 48px));margin:14px auto 100px}
+    .holding-subtabs{display:flex;justify-content:center;gap:34px;margin:18px auto 18px;border-bottom:1px solid rgba(75,145,170,.22);max-width:900px}
     .holding-subtab{border:0;background:transparent;padding:12px 18px 14px;color:#78858e;font-size:14.6px;border-bottom:2px solid transparent}
     .holding-subtab.active{color:#35aabd;border-bottom-color:#35aabd;font-weight:600}
     .market-controls{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:0 0 10px}
     .market-controls select,.market-search{width:100%;height:34px;border:1px solid #d6e0e7;border-radius:4px;background:transparent;color:#687782;padding:0 9px;font:13.5px Arial;outline:none}
     .market-search{height:42px;margin-bottom:20px}
     .market-list{display:flex;flex-direction:column;gap:4px}
-    .market-row{width:100%;min-height:78px;border:0;border-radius:8px;background:#fff;display:grid;grid-template-columns:minmax(185px,1.35fr) minmax(95px,.8fr) minmax(85px,.7fr) minmax(85px,.7fr);align-items:center;gap:8px;padding:10px 14px;text-align:left;color:#68727a;transition:background .15s}
+    .market-row{width:100%;min-height:62px;border:1px solid #dfe7ec;border-radius:7px;background:#fff;display:grid;grid-template-columns:minmax(185px,1.35fr) minmax(95px,.8fr) minmax(85px,.7fr) minmax(85px,.7fr);align-items:center;gap:8px;padding:7px 12px;text-align:left;color:#68727a;transition:background .15s}
     .market-row:hover{background:#dce8e8}
     .market-coin{display:flex;align-items:center;gap:48px;min-width:0}
     .market-logo{width:34px;height:34px;object-fit:contain;flex:none}
@@ -263,7 +264,7 @@
     .market-labels{display:grid;grid-template-columns:minmax(185px,1.35fr) minmax(95px,.8fr) minmax(85px,.7fr) minmax(85px,.7fr);gap:8px;padding:0 14px 7px;color:#84939e;font-size:10.1px;text-transform:uppercase}
     .market-labels span:not(:first-child){text-align:center}
     .market-status{font-size:12.4px;color:#81909a;text-align:center;padding:16px 8px}
-    .holding-asset-detail{width:min(900px,calc(100% - 40px));margin:22px auto 100px}
+    .holding-asset-detail{width:min(900px,calc(100% - 40px));margin:16px auto 100px}
     .asset-detail-back{border:0;background:transparent;color:#35aabd;padding:8px 0 16px;font-size:14.6px}
     .asset-chart-card{background:#fff;border:1px solid #d8e0e5;min-height:330px;padding:16px 14px 10px}
     .asset-detail-heading{display:flex;align-items:center;gap:12px;margin-bottom:8px}
@@ -358,21 +359,6 @@
     button,a,input,select,textarea{min-width:0}
     .stat-value,.user-wallet-amount,.holding-balance,.market-price,.market-change,.history-description,.payment-address{overflow-wrap:anywhere}
 
-    .holding-wallet-panel{
-      width:calc(100% - 96px);
-      max-width:1688px;
-      margin:18px auto 30px;
-    }
-
-    @media(min-width:951px){
-      .holding-wallet-panel{width:calc(100% - 64px);max-width:1320px}
-    }
-    @media(max-width:950px){
-      .holding-wallet-panel{width:min(680px,calc(100% - 30px))}
-    }
-    @media(max-width:650px){
-      .holding-wallet-panel{width:calc(100% - 24px)}
-    }
 
     @media(min-width:951px){
       .dashboard{align-items:start}
@@ -630,31 +616,12 @@
   <section class="section-page" id="holdingPage">
     <div id="myHoldingsView">
       <div class="holding-dashboard">
-        <div class="holding-summary-card"><div class="portfolio-value" id="holdingPortfolioValue">—</div><div class="portfolio-caption">TOTAL PORTFOLIO VALUE (USD)</div></div>
+        <div class="holding-summary-card"><div class="portfolio-value" id="holdingPortfolioValue">$0.00</div><div class="holding-subtext">portfolio value</div></div>
         <div>
-          <div class="holding-info"><div class="holding-flag">💼</div><div class="holding-balance" id="holdingWalletSummary">Loading wallet balances…</div><a href="#" class="holding-deposit" id="holdingDeposit">DEPOSIT</a></div>
-          <div class="holding-empty" id="holdingEmptyState">Your wallet balances will appear here when loaded.</div>
+          <div class="holding-info"><div class="holding-flag" aria-label="US Dollar">🇺🇸</div><div class="holding-balance" id="holdingWalletSummary"><strong>$0.00</strong><br>USD · Holding Balance</div><a href="#" class="holding-deposit" id="holdingDeposit">DEPOSIT</a></div>
+          <div class="holding-empty" id="holdingEmptyState">YOU ARE NOT CURRENTLY HOLDING ANY ASSETS, <a href="#" id="holdingBuyAssets">CLICK HERE TO BUY ASSETS</a></div>
         </div>
       </div>
-      <div class="user-wallet-panel holding-wallet-panel" aria-label="Holding wallet balances">
-        <div class="user-wallet-heading"><div><h2>My Currency Wallets</h2><p>Balances held in your Synergy account</p></div><button type="button" id="refreshHoldingWallets" class="wallet-refresh">Refresh</button></div>
-        <div id="holdingWalletGrid" class="user-wallet-grid"><p class="wallet-loading">Loading your wallets…</p></div>
-        <p id="holdingWalletStatus" class="wallet-data-status" aria-live="polite"></p>
-      </div>
-    </div>
-    <div class="holding-subtabs" aria-label="Holding views">
-      <button type="button" class="holding-subtab active" id="myHoldingsTab">▣ &nbsp; My Holdings</button>
-      <button type="button" class="holding-subtab" id="assetsListTab">▥ &nbsp; Assets List</button>
-    </div>
-    <div class="holding-market" id="holdingMarketView" hidden>
-      <div class="market-controls">
-        <select id="marketCategory" aria-label="Filter asset category"><option value="all">DEFAULT · All assets</option><option value="watchlist">★ Watchlist</option><option value="coin">Coins</option><option value="stable">Stablecoins</option></select>
-        <select id="marketSort" aria-label="Sort assets"><option value="default">DEFAULT · Market cap</option><option value="price">Price: high to low</option><option value="gain">24h gainers</option><option value="loss">24h losers</option></select>
-      </div>
-      <input class="market-search" id="marketSearch" type="search" placeholder="Search" aria-label="Search crypto assets">
-      <div class="market-labels"><span>Asset</span><span>Price (USD)</span><span>24H</span><span>7D</span></div>
-      <div class="market-list" id="marketAssetRows"></div>
-      <p class="market-status" id="marketStatus" aria-live="polite">Loading market prices…</p>
     </div>
   </section>
 
@@ -1040,13 +1007,25 @@
         }).join('');
         walletGrid.innerHTML = cards;
         if (holdingWalletGrid) holdingWalletGrid.innerHTML = cards;
-        const total = document.getElementById('summaryTotal')?.textContent || '—';
+        const holdingUsd=sorted.reduce((sum,w)=>{const code=String(w.currency_code||'').toUpperCase();if(code!=='USD'&&code!=='USDT')return sum;const row=currentBalances.get(String(w.id));const b=row?(row.balance??row.available_balance??row.total_balance??0):0;return sum+Number(b||0);},0);
         const holdingTotal = document.getElementById('holdingPortfolioValue');
-        if (holdingTotal) holdingTotal.textContent = total;
+        if (holdingTotal) holdingTotal.textContent=usdFormatter.format(holdingUsd);
         const summary = document.getElementById('holdingWalletSummary');
-        if (summary) summary.textContent = sorted.map(w => { const row=currentBalances.get(String(w.id)); const b=row ? (row.balance ?? row.available_balance ?? row.total_balance ?? 0) : 0; return `${safeText(w.currency_code)} ${Number(b).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:w.currency_code==='USDT'?8:2})}`; }).join(' · ');
+        const hasHolding=sorted.some(w => Number(currentBalances.get(String(w.id))?.balance ?? currentBalances.get(String(w.id))?.available_balance ?? currentBalances.get(String(w.id))?.total_balance ?? 0) > 0);
+        if (summary) {
+          if (hasHolding) {
+            const holdingUsd=sorted.reduce((sum,w)=>{const code=String(w.currency_code||'').toUpperCase();if(code!=='USD'&&code!=='USDT')return sum;const row=currentBalances.get(String(w.id));const b=row?(row.balance??row.available_balance??row.total_balance??0):0;return sum+Number(b||0);},0);
+            summary.innerHTML=`<strong>${usdFormatter.format(holdingUsd)}</strong><br>USD · Holding Balance`;
+          } else {
+            summary.innerHTML='<strong>$0.00</strong><br>USD · Holding Balance';
+          }
+        }
         const empty = document.getElementById('holdingEmptyState');
-        if (empty) empty.textContent = sorted.some(w => Number(currentBalances.get(String(w.id))?.balance ?? currentBalances.get(String(w.id))?.available_balance ?? currentBalances.get(String(w.id))?.total_balance ?? 0) > 0) ? 'Your current wallet holdings are shown above.' : 'No funded wallets yet. Use Deposit to add funds.';
+        if (empty) {
+          if (hasHolding) empty.textContent='Your current wallet holdings are shown above.';
+          else empty.innerHTML='YOU ARE NOT CURRENTLY HOLDING ANY ASSETS, <a href="#" id="holdingBuyAssets">CLICK HERE TO BUY ASSETS</a>';
+          document.getElementById('holdingBuyAssets')?.addEventListener('click',event=>{event.preventDefault();showSection('Tradeables');});
+        }
       }
 
       function renderUserTransactions() {
@@ -1080,7 +1059,7 @@
           summaryDeposit.textContent = 'Unavailable';
           summaryTotal.textContent = 'Unavailable';
           const holdingPortfolioValue = document.getElementById('holdingPortfolioValue');
-          if (holdingPortfolioValue) holdingPortfolioValue.textContent = 'Unavailable';
+          if (holdingPortfolioValue) holdingPortfolioValue.textContent = '$0.00';
           summaryNativeBalances.textContent = 'Native wallet balances unavailable';
           summaryDataStatus.textContent = 'Wallet balances could not be verified. Please refresh and try again.';
           summaryDataStatus.classList.add('is-error');
@@ -1132,7 +1111,7 @@
           }, 0);
           summaryTotal.textContent = usdFormatter.format(totalWalletUsd);
           const holdingPortfolioValue = document.getElementById('holdingPortfolioValue');
-          if (holdingPortfolioValue) holdingPortfolioValue.textContent = summaryTotal.textContent;
+          if (holdingPortfolioValue) holdingPortfolioValue.textContent = usdFormatter.format(totalWalletUsd);
 
           // Show positive balances in their original currencies so very small USD totals remain understandable.
           const nativeBalanceParts = currentWallets.map(wallet => {
@@ -1229,7 +1208,6 @@
         if (holdingWalletStatus) holdingWalletStatus.textContent = walletStatus.textContent;
       }
 
-      document.getElementById('refreshHoldingWallets')?.addEventListener('click', () => { loadUserWalletData().then(loadUserFinancialSummary).then(loadUserDepositRequests).catch(error => { console.error(error); holdingWalletStatus.textContent='Could not refresh wallet data.'; }); });
       document.getElementById('refreshWalletData').addEventListener('click', () => {
         loadUserWalletData().then(loadUserFinancialSummary).catch(error => { console.error('Wallet refresh failed:', error); walletStatus.textContent = 'Could not refresh wallet data.'; });
       });
@@ -1723,6 +1701,7 @@
     document.getElementById('myContracts').addEventListener('click',()=>showSection('Deposits'));
     document.getElementById('stakingDeposit').addEventListener('click',()=>openFundPage('Staking Balance'));
     document.getElementById('holdingDeposit').addEventListener('click',e=>{e.preventDefault();openFundPage('Holding Balance');});
+    document.getElementById('holdingBuyAssets')?.addEventListener('click',e=>{e.preventDefault();showSection('Tradeables');});
     document.querySelectorAll('.drawer-link[data-menu-section]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();if(link.dataset.menuSection==='CopyTrading'){openMyTraders();closeDrawer();}else{showSection(link.dataset.menuSection);}}));
     document.getElementById('depositAdd').addEventListener('click',()=>openFundPage('Deposit Balance'));
     let chosenPlan={name:'Trading plan',price:0};
@@ -1890,9 +1869,13 @@
     }
     function percent(value){return Number.isFinite(value)?(value>=0?'+':'')+value.toFixed(2)+'%':'—';}
     function renderMarketAssets(){
-      const query=document.getElementById('marketSearch').value.trim().toLowerCase();
-      const category=document.getElementById('marketCategory').value;
-      const sort=document.getElementById('marketSort').value;
+      if(!marketRows)return;
+      const search=document.getElementById('marketSearch');
+      const categorySelect=document.getElementById('marketCategory');
+      const sortSelect=document.getElementById('marketSort');
+      const query=search?.value.trim().toLowerCase()||'';
+      const category=categorySelect?.value||'all';
+      const sort=sortSelect?.value||'default';
       let items=marketCoins.filter(c=>(category==='all'||(category==='watchlist'?watchlistIds.has(c.id):c.type===category))&&(!query||c.name.toLowerCase().includes(query)||c.ticker.toLowerCase().includes(query)));
       if(sort==='price') items.sort((a,b)=>(marketData[b.id]?.current_price||0)-(marketData[a.id]?.current_price||0));
       if(sort==='gain') items.sort((a,b)=>(marketData[b.id]?.price_change_percentage_24h||0)-(marketData[a.id]?.price_change_percentage_24h||0));
@@ -1938,19 +1921,6 @@
         return `<button type="button" class="tradeables-row" data-tradeable-coin="${c.id}"><span class="market-coin"><img class="market-logo" src="${logo}" alt="" loading="lazy" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/cryptocurrency-icons@0.18.1/128/color/generic.png'"><span><span class="market-name">${c.name}</span><span class="market-ticker">${c.ticker} crypto</span></span></span><span class="market-price">${money(d.current_price)}</span><span class="market-change ${Number.isFinite(p24)?(p24>=0?'positive':'negative'):''}">${percent(p24)}</span><span class="market-change ${Number.isFinite(p7)?(p7>=0?'positive':'negative'):''}">${percent(p7)}</span></button>`;
       }).join('')||'<p class="market-status">No matching assets found.</p>';
     }
-    function showHoldingSubview(which){
-      const holdings=which==='holdings';
-      document.getElementById('myHoldingsView').hidden=!holdings;
-      document.getElementById('holdingMarketView').hidden=holdings;
-      document.getElementById('myHoldingsTab').classList.toggle('active',holdings);
-      document.getElementById('assetsListTab').classList.toggle('active',!holdings);
-      if(!holdings){renderMarketAssets();if(!Object.keys(marketData).length)refreshMarketData();}
-    }
-    document.getElementById('myHoldingsTab').addEventListener('click',()=>showHoldingSubview('holdings'));
-    document.getElementById('assetsListTab').addEventListener('click',()=>showHoldingSubview('assets'));
-    document.getElementById('marketSearch').addEventListener('input',renderMarketAssets);
-    document.getElementById('marketCategory').addEventListener('change',renderMarketAssets);
-    document.getElementById('marketSort').addEventListener('change',renderMarketAssets);
     document.getElementById('tradeablesSearch').addEventListener('input',renderTradeables);
     document.getElementById('tradeablesCategory').addEventListener('change',renderTradeables);
     document.getElementById('tradeablesSort').addEventListener('change',renderTradeables);
@@ -1958,7 +1928,7 @@
       const row=event.target.closest('[data-tradeable-coin]');if(!row)return;
       const coin=marketCoins.find(c=>c.id===row.dataset.tradeableCoin);if(coin)openMarketCoin(coin,'tradeables');
     });
-    marketRows.addEventListener('click',event=>{
+    marketRows?.addEventListener('click',event=>{
       const row=event.target.closest('[data-market-coin]');if(!row)return;
       const coin=marketCoins.find(c=>c.id===row.dataset.marketCoin);if(coin)openMarketCoin(coin);
     });
@@ -2001,7 +1971,7 @@
       starBtn.textContent=starred?'★':'☆';starBtn.style.color=starred?'#f59e0b':'#94a3b8';
       renderMarketAssets();
     });
-    document.getElementById('assetDetailBack').addEventListener('click',()=>{if(detailOrigin==='tradeables'){showSection('Tradeables');renderTradeables();}else{showSection('Holding');showHoldingSubview('assets');}});
+    document.getElementById('assetDetailBack')?.addEventListener('click',()=>{if(detailOrigin==='tradeables'){showSection('Tradeables');renderTradeables();}else{showSection('Holding');}});
 
 
     // My Traders: edit image paths and verified performance figures in this array.
