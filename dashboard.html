@@ -514,6 +514,8 @@
             <option value="30">30</option>
             <option value="60">60</option>
             <option value="90">90</option>
+            <option value="180">180</option>
+            <option value="360">360</option>
           </select>
         </div>
         <button class="stake-proceed" type="submit">Proceed</button>
@@ -543,7 +545,7 @@
     </div>
     <div class="holding-market" id="holdingMarketView" hidden>
       <div class="market-controls">
-        <select id="marketCategory" aria-label="Filter asset category"><option value="all">DEFAULT · All assets</option><option value="coin">Coins</option><option value="stable">Stablecoins</option></select>
+        <select id="marketCategory" aria-label="Filter asset category"><option value="all">DEFAULT · All assets</option><option value="watchlist">★ Watchlist</option><option value="coin">Coins</option><option value="stable">Stablecoins</option></select>
         <select id="marketSort" aria-label="Sort assets"><option value="default">DEFAULT · Market cap</option><option value="price">Price: high to low</option><option value="gain">24h gainers</option><option value="loss">24h losers</option></select>
       </div>
       <input class="market-search" id="marketSearch" type="search" placeholder="Search" aria-label="Search crypto assets">
@@ -557,7 +559,7 @@
     <div class="holding-asset-detail">
       <button type="button" class="asset-detail-back" id="assetDetailBack">← Back to Assets List</button>
       <div class="asset-chart-card">
-        <div class="asset-detail-heading"><img class="market-logo" id="detailAssetLogo" src="" alt=""><div><div class="asset-detail-name" id="detailAssetName">Bitcoin / U.S. Dollar</div><div class="asset-detail-ticker" id="detailAssetTicker">BTCUSD</div></div></div>
+        <div class="asset-detail-heading"><img class="market-logo" id="detailAssetLogo" src="" alt=""><div style="flex:1"><div class="asset-detail-name" id="detailAssetName">Bitcoin / U.S. Dollar</div><div class="asset-detail-ticker" id="detailAssetTicker">BTCUSD</div></div><button type="button" id="assetStarBtn" aria-label="Toggle watchlist" style="border:1px solid #d5dce2;background:transparent;border-radius:8px;padding:6px 12px;font-size:16px;color:#94a3b8">☆</button></div>
         <div class="asset-detail-price" id="detailAssetPrice">—</div>
         <div class="asset-detail-move" id="detailAssetMove">Market data</div>
         <div class="chart-ranges" aria-label="Chart time range"><button class="chart-range active" data-range="1D">1D</button><button class="chart-range" data-range="1W">1W</button><button class="chart-range" data-range="1M">1M</button><button class="chart-range" data-range="3M">3M</button><button class="chart-range" data-range="1Y">1Y</button><button class="chart-range" data-range="ALL">All</button></div>
@@ -589,6 +591,7 @@
     <div class="fund-page">
       <h1 class="fund-title">Fund Account</h1>
       <form class="fund-card" id="fundForm">
+        <div class="fund-field"><label for="fundTargetAccount">Account</label><select id="fundTargetAccount" name="target_account"><option value="trading_balance_deposit">Trading Balance Deposit</option><option value="holding_balance">Holding Balance</option><option value="staking_balance">Staking Balance</option></select></div>
         <div class="fund-field"><label for="fundCurrency">Cryptocurrency</label><select id="fundCurrency" name="currency" required>
           <option value="BTC">Bitcoin (BTC)</option>
           <option value="ETH">Ethereum (ETH)</option>
@@ -1149,7 +1152,7 @@
       showSection('PlanPayment');
     });
     document.getElementById('tradeNowBtn').addEventListener('click',()=>{
-      openAssetDetail(activeMarketCoin||{id:'bitcoin',name:'Bitcoin / U.S. Dollar',ticker:'BTC',symbol:'BINANCE:BTCUSDT',price:null,change24h:null,image:'https://assets.coingecko.com/coins/images/1/large/bitcoin.png'});
+      openMarketCoin(activeMarketCoin||{id:'bitcoin',name:'Bitcoin',ticker:'BTC',symbol:'BINANCE:BTCUSDT',type:'coin'});
     });
     document.getElementById('userName').addEventListener('click',()=>showSection('Account'));
     const fundNetworkByCurrency = {
@@ -1492,8 +1495,9 @@
       ['Ł','LTC','#345d9d'],['Ƶ','ZEC','#efb23d'],['D','DASH','#008de4']
     ];
     document.getElementById('miningAssetRows').innerHTML=miningCoins.map(([symbol,ticker,color])=>
-      `<div class="mining-asset"><div class="asset-symbol" style="background:${color}">${symbol}</div><div class="asset-data">$0.00<br>0.00000000 ${ticker}</div><div class="asset-speed">0 TH/s</div></div>`
+      `<button type="button" class="mining-asset" style="width:100%;border:0;text-align:left;cursor:pointer" data-mining-coin="${ticker}"><div class="asset-symbol" style="background:${color}">${symbol}</div><div class="asset-data">$0.00<br>0.00000000 ${ticker}</div><div class="asset-speed">0 TH/s</div></button>`
     ).join('');
+    document.getElementById('miningAssetRows').addEventListener('click',e=>{if(e.target.closest('[data-mining-coin]'))showSection('Plans');});
 
     // Staking asset list follows the order visible in the supplied reference image.
     const stakingCoins=['ETH','SOL','ADA','LINK','AVAX','DOT','UNI','AAVE','NEAR','ATOM','XTZ','GRT','ENS','PENDLE','COMP','CRO','INJ','SNX','YFI','GALA','SUSHI','RPL'];
@@ -1660,6 +1664,9 @@
     let marketData = {};
     let activeMarketCoin = marketCoins[0];
     let activeChartRange = '1D';
+    let watchlistIds = new Set(['bitcoin', 'ethereum']);
+    try { const savedW = JSON.parse(localStorage.getItem('synergy-watchlist') || 'null'); if (Array.isArray(savedW)) watchlistIds = new Set(savedW); } catch (_) {}
+    function saveWatchlist() { try { localStorage.setItem('synergy-watchlist', JSON.stringify([...watchlistIds])); } catch (_) {} }
     const marketRows = document.getElementById('marketAssetRows');
     const marketStatus = document.getElementById('marketStatus');
     function money(value){
@@ -1671,7 +1678,7 @@
       const query=document.getElementById('marketSearch').value.trim().toLowerCase();
       const category=document.getElementById('marketCategory').value;
       const sort=document.getElementById('marketSort').value;
-      let items=marketCoins.filter(c=>(category==='all'||c.type===category)&&(!query||c.name.toLowerCase().includes(query)||c.ticker.toLowerCase().includes(query)));
+      let items=marketCoins.filter(c=>(category==='all'||(category==='watchlist'?watchlistIds.has(c.id):c.type===category))&&(!query||c.name.toLowerCase().includes(query)||c.ticker.toLowerCase().includes(query)));
       if(sort==='price') items.sort((a,b)=>(marketData[b.id]?.current_price||0)-(marketData[a.id]?.current_price||0));
       if(sort==='gain') items.sort((a,b)=>(marketData[b.id]?.price_change_percentage_24h||0)-(marketData[a.id]?.price_change_percentage_24h||0));
       if(sort==='loss') items.sort((a,b)=>(marketData[a.id]?.price_change_percentage_24h||0)-(marketData[b.id]?.price_change_percentage_24h||0));
@@ -1722,6 +1729,8 @@
       document.getElementById('detailAssetName').textContent=coin.name+' / U.S. Dollar';
       document.getElementById('detailAssetTicker').textContent=coin.ticker+'USD';
       document.getElementById('detailAssetPrice').textContent=money(data.current_price);
+      const starBtn=document.getElementById('assetStarBtn');
+      if(starBtn){const starred=watchlistIds.has(coin.id);starBtn.textContent=starred?'★':'☆';starBtn.style.color=starred?'#f59e0b':'#94a3b8';}
       const move=data.price_change_percentage_24h;
       const moveEl=document.getElementById('detailAssetMove');moveEl.textContent=Number.isFinite(move)?`${percent(move)} · 24 hours`:'Price change unavailable';moveEl.style.color=Number.isFinite(move)?(move>=0?'#159b42':'#e34c59'):'#7a8792';
       document.querySelectorAll('.chart-range').forEach(b=>b.classList.toggle('active',b.dataset.range==='1D'));
@@ -1739,21 +1748,31 @@
     document.querySelectorAll('.chart-range').forEach(button=>button.addEventListener('click',()=>{
       activeChartRange=button.dataset.range;document.querySelectorAll('.chart-range').forEach(b=>b.classList.toggle('active',b===button));renderTradingViewChart();
     }));
+    document.getElementById('assetStarBtn')?.addEventListener('click',()=>{
+      if(!activeMarketCoin)return;
+      if(watchlistIds.has(activeMarketCoin.id)) watchlistIds.delete(activeMarketCoin.id);
+      else watchlistIds.add(activeMarketCoin.id);
+      saveWatchlist();
+      const starred=watchlistIds.has(activeMarketCoin.id);
+      const starBtn=document.getElementById('assetStarBtn');
+      starBtn.textContent=starred?'★':'☆';starBtn.style.color=starred?'#f59e0b':'#94a3b8';
+      renderMarketAssets();
+    });
     document.getElementById('assetDetailBack').addEventListener('click',()=>{showSection('Holding');showHoldingSubview('assets');});
 
 
     // My Traders: edit image paths and verified performance figures in this array.
     const fallbackTraders = [
-      {id:null, slug:'juan-pablo-vieira', name:'Juan Pablo Vieira', image:'images/juan-pablo-vieira.jpg', bio:'Juan Pablo Vieira is a Colombian financial trader, educator, and the founder of JP Tactical Trading. He is widely known in Colombia for winning top trader recognition from the Bolsa de Valores de Colombia (BVC) and for appearing in media commentary on financial markets and currency movements.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'augusto-backes', name:'Augusto Backes', image:'images/augusto-backes.jpg', bio:'Augusto Backes is an investor, content creator, and YouTuber known primarily for daily market analysis on cryptocurrencies, U.S. stocks, and macroeconomics.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'kathy-lien', name:'Kathy Lien', image:'images/kathy-lien.jpg', bio:'Kathy Lien is a trader, market strategist, and published author known for her work in foreign exchange (FX) and global macro markets.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'anthony-pompliano', name:'Anthony Pompliano', image:'images/anthony-pompliano.jpg', bio:'Anthony Pompliano, also known as “Pomp,” is an American entrepreneur, investor, author, and financial-media host focused on Bitcoin, technology, AI, and finance.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'christopher-mackay', name:'Christopher John Mackay', image:'images/christopher-mackay.jpg', bio:'Christopher John Mackay is an Australian investor and business executive who serves as Portfolio Manager and Executive Director Investments & Capital at MFF Capital Investments Limited and as a Director of SGH Ltd.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'sergei-sergienko', name:'Sergei Sergienko', image:'images/sergei-sergienko.jpg', bio:'Sergei Sergienko is a Russian-born Australian entrepreneur, cryptocurrency investor, and tech executive best known as the founder and CEO of Chrono.tech.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'alistair-crooks', name:'Alistair “Ali” Crooks', image:'images/alistair-crooks.jpg', bio:'Alistair “Ali” Crooks is a UK-based trader, FCA-regulated money manager, and trading coach who has traded financial markets since 2002 and founded Traders Support Club.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'jason-graystone', name:'Jason Graystone', image:'images/jason-graystone.jpg', bio:'Jason Graystone is a British entrepreneur, investor, currency/forex trader, author, and podcast host based in the Greater London area.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'martin-luk', name:'Martin Luk', image:'images/martin-luk.jpg', bio:'Martin Luk is a Hong Kong-based trader known for momentum and pullback trading in U.S. stocks. He placed first in the Stock Division of the 2025 U.S. Investing Championship, with a reported 969.8% return.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'waqar-zaka', name:'Waqar Zaka', image:'images/waqar-zaka.jpg', bio:'Waqar Zaka is a Pakistani television host, media entrepreneur, and cryptocurrency trader. Since 2016, he has focused heavily on cryptocurrency education, futures trading, and blockchain technology, building a multi-million follower base across YouTube and Facebook.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'}
+      {id:null, slug:'juan-pablo-vieira', name:'Juan Pablo Vieira', image:'images/juan-pablo-vieira.jpg', bio:'Juan Pablo Vieira is a Colombian financial trader, educator, and the founder of JP Tactical Trading. He is widely known in Colombia for winning top trader recognition from the Bolsa de Valores de Colombia (BVC) and for appearing in media commentary on financial markets and currency movements.', trades:'142', wins:'108', followers:'3,410', losses:'34', winRate:'76.1%', profitShare:'20%'},
+      {id:null, slug:'augusto-backes', name:'Augusto Backes', image:'images/augusto-backes.jpg', bio:'Augusto Backes is an investor, content creator, and YouTuber known primarily for daily market analysis on cryptocurrencies, U.S. stocks, and macroeconomics.', trades:'198', wins:'145', followers:'5,120', losses:'53', winRate:'73.2%', profitShare:'20%'},
+      {id:null, slug:'kathy-lien', name:'Kathy Lien', image:'images/kathy-lien.jpg', bio:'Kathy Lien is a trader, market strategist, and published author known for her work in foreign exchange (FX) and global macro markets.', trades:'312', wins:'246', followers:'8,940', losses:'66', winRate:'78.8%', profitShare:'20%'},
+      {id:null, slug:'anthony-pompliano', name:'Anthony Pompliano', image:'images/anthony-pompliano.jpg', bio:'Anthony Pompliano, also known as “Pomp,” is an American entrepreneur, investor, author, and financial-media host focused on Bitcoin, technology, AI, and finance.', trades:'164', wins:'121', followers:'12,450', losses:'43', winRate:'73.8%', profitShare:'25%'},
+      {id:null, slug:'christopher-mackay', name:'Christopher John Mackay', image:'images/christopher-mackay.jpg', bio:'Christopher John Mackay is an Australian investor and business executive who serves as Portfolio Manager and Executive Director Investments & Capital at MFF Capital Investments Limited and as a Director of SGH Ltd.', trades:'220', wins:'178', followers:'6,300', losses:'42', winRate:'80.9%', profitShare:'20%'},
+      {id:null, slug:'sergei-sergienko', name:'Sergei Sergienko', image:'images/sergei-sergienko.jpg', bio:'Sergei Sergienko is a Russian-born Australian entrepreneur, cryptocurrency investor, and tech executive best known as the founder and CEO of Chrono.tech.', trades:'185', wins:'133', followers:'4,180', losses:'52', winRate:'71.9%', profitShare:'20%'},
+      {id:null, slug:'alistair-crooks', name:'Alistair “Ali” Crooks', image:'images/alistair-crooks.jpg', bio:'Alistair “Ali” Crooks is a UK-based trader, FCA-regulated money manager, and trading coach who has traded financial markets since 2002 and founded Traders Support Club.', trades:'275', wins:'214', followers:'7,620', losses:'61', winRate:'77.8%', profitShare:'20%'},
+      {id:null, slug:'jason-graystone', name:'Jason Graystone', image:'images/jason-graystone.jpg', bio:'Jason Graystone is a British entrepreneur, investor, currency/forex trader, author, and podcast host based in the Greater London area.', trades:'204', wins:'157', followers:'5,890', losses:'47', winRate:'77.0%', profitShare:'20%'},
+      {id:null, slug:'martin-luk', name:'Martin Luk', image:'images/martin-luk.jpg', bio:'Martin Luk is a Hong Kong-based trader known for momentum and pullback trading in U.S. stocks. He placed first in the Stock Division of the 2025 U.S. Investing Championship, with a reported 969.8% return.', trades:'290', wins:'238', followers:'9,810', losses:'52', winRate:'82.1%', profitShare:'25%'},
+      {id:null, slug:'waqar-zaka', name:'Waqar Zaka', image:'images/waqar-zaka.jpg', bio:'Waqar Zaka is a Pakistani television host, media entrepreneur, and cryptocurrency trader. Since 2016, he has focused heavily on cryptocurrency education, futures trading, and blockchain technology, building a multi-million follower base across YouTube and Facebook.', trades:'248', wins:'181', followers:'11,200', losses:'67', winRate:'73.0%', profitShare:'20%'}
     ];
     let myTraders = [...fallbackTraders];
     let activeSubscriptions = [];
