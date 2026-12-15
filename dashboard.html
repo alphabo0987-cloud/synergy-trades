@@ -269,7 +269,8 @@
     .payment-wrap h1{font-size:34px;font-weight:400;margin:8px 0}.payment-sub{color:#65727a;margin:0 0 32px}.payment-choice{display:block;width:100%;padding:27px 16px;margin:10px 0;border:0;border-radius:10px;background:#f0f4f6;color:#36aabd;font-size:16px}.payment-choice small{display:block;color:#89939a;margin-top:7px}.payment-card{background:#fff;border:1px solid #e1e5e8;padding:28px 22px;margin:20px auto;max-width:540px}.payment-address{overflow-wrap:anywhere;margin:28px 0 14px;font-size:15px}.payment-qr{width:132px;height:132px;margin:12px auto;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0/12px 12px;border:9px solid white;outline:1px solid #ddd}.payment-feedback{min-height:20px;color:#399eae;font-size:13px}
     .withdraw-card{width:min(520px,100%);margin:0 auto;background:#fff;padding:28px;border-radius:8px;box-shadow:0 2px 8px #0001}.withdraw-card label{display:block;font-size:13px;color:#687781;margin:16px 0 7px}.withdraw-card input,.withdraw-card select{width:100%;height:46px;border:1px solid #d5dde2;border-radius:5px;padding:0 12px;font:inherit;background:white}.withdraw-info{color:#75818a;font-size:12px;line-height:1.5;margin:15px 0}
     .copy-page-list{display:grid;gap:14px}.copy-profile-row{background:#fff;border-radius:10px;display:grid;grid-template-columns:112px minmax(140px,1fr) repeat(3,minmax(90px,.6fr));gap:18px;align-items:center;padding:16px}.copy-profile-row img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid #111}.copy-profile-name{font-size:18px;color:#222}.copy-stat{text-align:center;border-left:1px solid #e5e8ea;padding:8px}.copy-stat strong{display:block;font-size:22px;font-weight:400}.copy-stat small{color:#75818a}.copy-action{grid-column:1/-1;width:100%;height:38px;border:0;background:#3ab0c1;color:#fff}
-    body.dark-mode .menu-page{color:#eef4fa}body.dark-mode .plan-card,body.dark-mode .menu-notice,body.dark-mode .history-row,body.dark-mode .payment-wrap,body.dark-mode .payment-card,body.dark-mode .withdraw-card,body.dark-mode .copy-profile-row{background:#1b293c;color:#e5edf5}body.dark-mode .plan-card h3,body.dark-mode .copy-profile-name{color:#e5edf5}body.dark-mode .plan-features li{border-color:#304052}body.dark-mode .withdraw-card input,body.dark-mode .withdraw-card select{background:#101827;color:#eef4fa;border-color:#344256}
+    body.dark-mode .menu-page{color:#eef4fa}body.dark-mode .plan-card,body.dark-mode .menu-notice,body.dark-mode .history-row,body.dark-mode .payment-wrap,body.dark-mode .payment-card,body.dark-mode .withdraw-card,body.dark-mode .copy-profile-row{background:#1b293c;color:#e5edf5}body.dark-mode .plan-card h3,body.dark-mode .copy-profile-name{color:#e5edf5}body.dark-mode .plan-features li{border-color:#304052}body.dark-mode .withdraw-card input,body.dark-mode .withdraw-card select,body.dark-mode #paymentCurrency{background:#101827;color:#eef4fa;border-color:#344256}
+    body.dark-mode .payment-choice{background:#172235;color:#5fd4e6;border:1px solid #344256}body.dark-mode .payment-choice small{color:#94a3b8}body.dark-mode .payment-sub{color:#94a3b8}
     @media(max-width:850px){.plan-grid{grid-template-columns:1fr 1fr}.copy-profile-row{grid-template-columns:80px 1fr 1fr}.copy-profile-row img{width:72px;height:72px}.copy-stat{border-left:0}.menu-page-title{font-size:28px}}
     @media(max-width:560px){.menu-page{width:calc(100% - 22px);margin-top:14px}.plan-grid,.plan-secondary{grid-template-columns:1fr}.plan-card{padding:22px}.history-row{grid-template-columns:58px 1fr auto;padding:10px}.history-date strong{font-size:23px}.history-description{font-size:12px}.copy-profile-row{grid-template-columns:68px 1fr;gap:10px}.copy-stat{grid-column:auto;text-align:left}.copy-action{grid-column:1/-1}.payment-wrap{padding:24px 14px}}
 
@@ -395,8 +396,8 @@
 <body style="visibility:hidden">
   <header class="topbar">
     <button class="menu-btn" id="menuOpen" aria-label="Open menu">☰</button>
-    <a class="brand" href="#">Synergy</a>
-    <button class="user-name" id="userName" type="button" aria-label="Open account">Mark</button>
+    <a class="brand" href="index.html">Synergy</a>
+    <button class="user-name" id="userName" type="button" aria-label="Open account">Account</button>
   </header>
 
   <section class="section-page active" id="tradingPage"><main class="dashboard">
@@ -682,7 +683,7 @@
   <aside class="drawer" id="drawer" aria-label="Dashboard menu">
     <div class="drawer-profile">
       <div class="drawer-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/></svg></div>
-      <span class="drawer-user" id="drawerUserName">Mark Thomas</span>
+      <span class="drawer-user" id="drawerUserName">Loading account…</span>
       <button class="drawer-close" id="menuClose" aria-label="Close menu" style="position:absolute;right:12px;top:8px;color:#fff;text-shadow:0 1px 4px #333">×</button>
     </div>
     <div class="drawer-language"><label for="languageSelect">SELECT LANGUAGE</label><select id="languageSelect" aria-label="Select language"><option>English</option><option>French</option><option>Spanish</option></select></div>
@@ -1022,8 +1023,8 @@
     function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('show');}
     document.getElementById('menuOpen').addEventListener('click',openDrawer);
     document.querySelector('.drawer-link[href="dashboard.html"]').addEventListener('click',e=>{e.preventDefault();showSection('Trading');});
-    (function(){try{if(localStorage.getItem('synergy-dashboard-theme')==='dark'){document.body.classList.add('dark-mode');document.getElementById('themeLabel').textContent='Light';}}catch(_){}})();
-    document.getElementById('themeToggle').addEventListener('click',e=>{e.preventDefault();document.body.classList.toggle('dark-mode');const dark=document.body.classList.contains('dark-mode');document.getElementById('themeLabel').textContent=dark?'Light':'Dark';try{localStorage.setItem('synergy-dashboard-theme',dark?'dark':'light');}catch(_){}});
+    (function(){try{const saved=localStorage.getItem('synergy-theme')||localStorage.getItem('synergy-dashboard-theme');if(saved==='dark'){document.body.classList.add('dark-mode');document.getElementById('themeLabel').textContent='Light';}}catch(_){}})();
+    document.getElementById('themeToggle').addEventListener('click',e=>{e.preventDefault();document.body.classList.toggle('dark-mode');const dark=document.body.classList.contains('dark-mode');document.getElementById('themeLabel').textContent=dark?'Light':'Dark';try{localStorage.setItem('synergy-theme',dark?'dark':'light');localStorage.setItem('synergy-dashboard-theme',dark?'dark':'light');}catch(_){}if(typeof activeMarketCoin!=='undefined'&&activeMarketCoin&&document.getElementById('holdingAssetDetailPage')?.classList.contains('active'))renderTradingViewChart();});
     document.getElementById('menuClose').addEventListener('click',closeDrawer);
     backdrop.addEventListener('click',closeDrawer);
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeModal();}});
@@ -1467,7 +1468,8 @@
     function renderTradingViewChart(){
       const ranges={'1D':{interval:'60',range:'1D'},'1W':{interval:'240',range:'7D'},'1M':{interval:'D',range:'1M'},'3M':{interval:'D',range:'3M'},'1Y':{interval:'W',range:'12M'},'ALL':{interval:'W',range:'ALL'}};
       const config=ranges[activeChartRange]||ranges['1D'];
-      const src=`https://www.tradingview.com/widgetembed/?frameElementId=tradingview_${Date.now()}&symbol=${encodeURIComponent(activeMarketCoin.symbol)}&interval=${config.interval}&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=f1f3f6&studies=[]&theme=light&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&range=${config.range}`;
+      const tvTheme=document.body.classList.contains('dark-mode')?'dark':'light';
+      const src=`https://www.tradingview.com/widgetembed/?frameElementId=tradingview_${Date.now()}&symbol=${encodeURIComponent(activeMarketCoin.symbol)}&interval=${config.interval}&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=${tvTheme==='dark'?'1b293c':'f1f3f6'}&studies=[]&theme=${tvTheme}&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&range=${config.range}`;
       document.getElementById('assetTvChart').innerHTML=`<iframe title="${activeMarketCoin.name} price chart" src="${src}" loading="lazy" allowtransparency="true" allowfullscreen></iframe>`;
     }
     document.querySelectorAll('.chart-range').forEach(button=>button.addEventListener('click',()=>{

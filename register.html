@@ -230,12 +230,22 @@
     const registrationButton = document.getElementById('register-btn');
     const registrationError = document.getElementById('register-error');
     const registrationSuccess = document.getElementById('register-success');
+    const dobInput = document.getElementById('dob');
+    const maxDobDate = new Date();
+    maxDobDate.setFullYear(maxDobDate.getFullYear() - 18);
+    dobInput.max = maxDobDate.toISOString().split('T')[0];
 
     registrationForm.addEventListener('submit', async function(event) {
       event.preventDefault();
 
       registrationError.classList.add('hidden');
       registrationSuccess.classList.add('hidden');
+
+      if (!dobInput.value || dobInput.value > dobInput.max) {
+        registrationError.textContent = 'You must be at least 18 years old to register.';
+        registrationError.classList.remove('hidden');
+        return;
+      }
 
       const email = document.getElementById('email').value.trim();
       const password = document.getElementById('password').value;

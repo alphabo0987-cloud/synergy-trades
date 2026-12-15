@@ -71,8 +71,10 @@
     <!-- TradingView Widget BEGIN -->
     <div class="tradingview-widget-container">
       <div class="tradingview-widget-container__widget"></div>
-      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js" async>
-      {
+      <div id="tv-widget-mount"></div>
+      <script>
+        (function(){
+          var cfg = {
         "symbols": [
           ["Apple", "NASDAQ:AAPL|1D"]
         ],
@@ -105,7 +107,15 @@
           "60m|1W",
           "all|1M"
         ]
-      }
+      };
+          try { if (localStorage.getItem('synergy-theme') === 'dark') cfg.colorTheme = 'dark'; } catch (_) {}
+          var s = document.createElement('script');
+          s.type = 'text/javascript';
+          s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js';
+          s.async = true;
+          s.text = JSON.stringify(cfg);
+          document.getElementById('tv-widget-mount').appendChild(s);
+        })();
       </script>
     </div>
     <!-- TradingView Widget END -->
