@@ -46,6 +46,8 @@
     .copy-content h2 { margin:0 0 12px; color:#f8fafc; font-size:14.6px; line-height:1.4; font-weight:400; }
     .copy-content p { margin:0 0 14px; color:#d1d5db; }
     .copy-content p:last-child { margin-bottom:0; }
+    .copy-status { padding:14px; border:1px solid #f59e0b; border-radius:8px; background:rgba(120,53,15,.2); }
+    .copy-status strong { color:#fbbf24; }
     .copy-footer-inner { width:min(980px,calc(100% - 48px)); }
     body.light-mode { background:#f4f7fb; color:#172033; }
     body.light-mode nav.fixed { background:rgba(238,243,249,.96); border-color:#cbd5e1; }
@@ -54,6 +56,8 @@
     body.light-mode .copy-content { background:#fff; }
     body.light-mode .copy-content h1, body.light-mode .copy-content h2 { color:#0f172a; }
     body.light-mode .copy-content p { color:#475569; }
+    body.light-mode .copy-status { background:#fffbeb; }
+    body.light-mode .copy-status strong { color:#92400e; }
     body.light-mode footer { background:#eaf0f7; border-color:#cbd5e1; color:#334155; }
     body.light-mode [data-theme-toggle] .moon-icon { display:none; }
     body.light-mode [data-theme-toggle] .sun-icon { display:block; }
@@ -150,28 +154,20 @@
     <h1 class="copy-title">Copy Trading</h1>
     <article class="copy-content">
       <section>
-        <p>It's all in the name: copy trading lets you follow positions opened or closed by another trader. Choose a trader and set the amount you want to allocate. When they trade, your account can mirror eligible actions in real time, based on your settings and the amount allocated.</p>
-        <p>Copy trading is a service for people who want to follow another trader's approach without placing every order themselves. You can review available trader information, choose who to follow, and manage your copy allocation from your account.</p>
-        <p>We offer access to multiple markets, including digital assets. Traders may use different strategies and instruments, so take time to learn how a strategy works before connecting it to your account. Copying someone does not remove the need to monitor your positions.</p>
-        <p>Automated trade copying has developed over many years, from systems that followed trading signals to tools that connect investor accounts with selected strategies. Modern copy services can make it easier to follow a trader, but they cannot remove market risk or ensure that your results will match theirs.</p>
-        <p>Before you begin, learn how the copying process works and what happens when the selected trader opens or closes a position. Understand the available allocation controls, any minimum balance requirements, and whether open positions remain in your account after you stop copying.</p>
-        <p>Copying is not a substitute for making informed decisions about your finances. Keep track of your account, consider diversifying your investments, and be prepared for periods of loss as well as gain.</p>
-        <p>Choose an allocation that suits your circumstances and make sure you understand the available controls. Market prices can change between accounts, and copied orders may execute at different prices or may not be filled in the same way.</p>
-        <p>Copy trading involves risk. You may lose some or all of the money allocated, and past performance is not a guarantee of future results. Only allocate funds you can afford to lose, and review your account and the relevant product terms regularly.</p>
-        <p>Once copying is set up, you can follow activity in your account and decide whether the approach continues to suit you. Stay informed and be ready to review your settings as market conditions change.</p>
+        <p class="copy-status" role="status"><strong>Copy trading is not live yet.</strong> Synergy is not connected to a crypto exchange and does not place or mirror real orders. Copy actions in the dashboard are disabled, and no wallet funds will be allocated.</p>
+        <p>In general, copy trading means linking your account to a trader's strategy so that selected trades can be mirrored. This requires a supported broker or exchange connection and clear risk controls. It does not guarantee that your results will match the trader's.</p>
+        <p>Synergy's copy-trading integration is still being planned. A supported provider and launch region have not been selected, so you cannot currently connect an exchange or copy live trades here.</p>
       </section>
 
       <section>
-        <h2>WHO ARE THE EXPERTS</h2>
-        <p>Traders have their own methods, experience, and appetite for risk. Review the information available for each trader, including the instruments they trade, their strategy, and their performance over time. Performance history can be incomplete or change quickly, so it should not be the only factor in your decision.</p>
+        <h2>HOW COPY TRADING GENERALLY WORKS</h2>
+        <p>When a live service is available, a user connects an eligible trading account, chooses a strategy, and sets an allocation and risk limits. The service then attempts to place corresponding orders when the selected trader trades. Prices, fees, available balance, network delays, and partial fills can make the user's results different.</p>
+        <p>Copying involves risk. You can lose some or all of the amount committed, and past performance does not predict future results. Do not connect an account or provide API credentials until Synergy announces a supported provider and explains its security and order-handling rules.</p>
       </section>
 
       <section>
-        <h2>HOW DOES THIS WORK</h2>
-        <p>To start, select a trader, decide how much to allocate, and confirm the copy settings in your account. Once enabled, eligible trades can be mirrored automatically in proportion to your allocation. Your results may differ because of execution prices, available balance, market conditions, and the settings applied to your account.</p>
-        <p>You remain responsible for your own account. Check your open positions and available balance, and use the controls provided to change your allocation or stop copying. Stopping a copy may not automatically close all existing positions; review your account carefully and decide how to manage any positions that remain open.</p>
-        <p>Understand minimum balances, fees, and product rules before copying; never treat copied trades as guaranteed income.</p>
-        <p>When a trader closes a position, the corresponding copied position may also close according to your settings and execution conditions. You can review and adjust your allocation at any time using the controls available in your account.</p>
+        <h2>WHAT TO EXPECT BEFORE LAUNCH</h2>
+        <p>There is no live copy-trading setup flow yet. Do not deposit funds or share exchange API keys for copy trading. When the feature is ready, Synergy will explain how to connect an account safely, set limits, stop copying, and handle open positions.</p>
       </section>
 
     </article>

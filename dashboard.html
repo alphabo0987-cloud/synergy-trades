@@ -906,23 +906,6 @@
     <div class="modal"><h3 id="modalTitle">Dashboard</h3><p id="modalText"></p><button class="modal-close" id="modalClose">Close</button></div>
   </div>
 
-  <div class="modal-backdrop" id="copyModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
-    <div class="modal">
-      <h3 id="copyModalTitle">Copy Trader</h3>
-      <p id="copyModalSubtitle" style="margin:0 0 14px"></p>
-      <form id="copyAllocationForm">
-        <div class="fund-field"><label for="copyCurrency">Wallet Currency</label><select id="copyCurrency"><option value="USDT">USDT</option><option value="USD">USD</option></select></div>
-        <div class="fund-field"><label for="copyAmount">Allocation Amount</label><input id="copyAmount" type="number" min="1" step="any" placeholder="Enter amount to allocate" required></div>
-        <div class="fund-field"><label for="copyStopLoss">Stop Loss % (optional)</label><input id="copyStopLoss" type="number" min="1" max="100" step="1" placeholder="e.g. 25"></div>
-        <p id="copyModalFeedback" class="fund-feedback" aria-live="polite" style="margin:4px 0 10px"></p>
-        <div style="display:flex;gap:8px">
-          <button type="submit" id="copyConfirmBtn" class="modal-close" style="flex:1;margin-top:0">Start Copying</button>
-          <button type="button" id="copyCancelBtn" class="modal-close" style="margin-top:0;background:#64748b">Cancel</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
 
     // Synergy Supabase configuration — use the same public publishable key as admin.html.
@@ -1529,9 +1512,9 @@
       } else if(action==='Update Password'){
         content=form(action,field('Password','currentPassword','password','Current password')+field('New Password','newPassword','password','New password')+field('Confirm New Password','confirmNewPassword','password','Confirm new password'),'Update Password');
       } else if(action==='Update Address'){
-        content=form(action,field('Street Address (Optional)','streetAddress','text','Street address')+field('Zip Code (Optional)','zipCode','text','Zip code')+field('City (Optional)','city','text','City')+field('State (Optional)','state','text','State')+`<div class="account-field"><label for="country">Country</label><select id="country"><option>Nigeria</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Other</option></select></div>`);
+        content=form(action,field('Street Address (Optional)','streetAddress','text','Street address')+field('Zip Code (Optional)','zipCode','text','Zip code')+field('City (Optional)','city','text','City')+field('State (Optional)','state','text','State')+`<div class="account-field"><label for="country">Country</label><select id="country"><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Other</option></select></div>`);
       } else if(action==='Update Contact Info'){
-        content=form(action,field('Mobile Number (Optional)','mobile','tel','Mobile number')+field('Street Address (Optional)','contactStreet','text','Street address')+field('Zip Code (Optional)','contactZip','text','Zip code')+field('City (Optional)','contactCity','text','City')+field('State (Optional)','contactState','text','State')+`<div class="account-field"><label for="contactCountry">Country</label><select id="contactCountry"><option>Nigeria</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Other</option></select></div>`);
+        content=form(action,field('Mobile Number (Optional)','mobile','tel','Mobile number')+field('Street Address (Optional)','contactStreet','text','Street address')+field('Zip Code (Optional)','contactZip','text','Zip code')+field('City (Optional)','contactCity','text','City')+field('State (Optional)','contactState','text','State')+`<div class="account-field"><label for="contactCountry">Country</label><select id="contactCountry"><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Other</option></select></div>`);
       } else if(action==='Referrals'){
         const refUrl=`${location.origin}/register.html?ref=${encodeURIComponent(authenticatedUser.id)}`;
         content=`${back}<div class="account-referral-layout"><div class="account-referral-box"><strong>$0.00</strong><div>Referral Balance</div><button class="account-submit" type="button" id="referralWithdraw">WITHDRAW</button></div><div><div class="account-referral-box"><input class="account-referral-link" id="referralLink" placeholder="Your referral link" value="${refUrl.replace(/"/g,'&quot;')}" readonly><div style="margin-top:8px"><button class="account-submit" type="button" id="copyReferralBtn" style="margin-top:4px">Copy Referral Link</button></div></div><div class="account-empty" style="margin-top:16px">Share your link to invite new traders</div></div></div>`;
@@ -1617,7 +1600,7 @@
         const firstVal=parts[0]||'';const lastVal=parts.slice(1).join(' ');
         html=`<div class="verification-grid">${card(`<h2>Verify Your Identity</h2><p style="text-align:center">Please verify your identity by uploading a valid government issued id card.</p><form data-verification-form="identity">${file('select front','identityFront')}${file('select back','identityBack')}<button class="account-submit" type="submit">Upload</button><button class="verification-outline" type="button" data-verification-skip>SKIP</button><p class="verification-form-feedback" data-feedback></p></form>`)}${card(`<form data-verification-form="identity-details"><div class="account-field"><label for="verifyFirst">First Name</label><input id="verifyFirst" placeholder="First name" value="${firstVal.replace(/"/g,'&quot;')}"></div><div class="account-field"><label for="verifyLast">Last Name</label><input id="verifyLast" placeholder="Last name" value="${lastVal.replace(/"/g,'&quot;')}"></div><button class="account-submit" type="submit">Update</button><p class="verification-form-feedback" data-feedback></p></form>${logout}`)}</div>`;
       }else{
-        html=`<h1 class="account-subpage-title">Address Verification</h1><p class="verification-subtitle">please upload your utility bill for address verification</p><div class="verification-grid">${card(`<form data-verification-form="address-proof">${file('select bill','addressBill')}<button class="account-submit" type="submit">Submit</button><button class="verification-outline" type="button" data-verification-skip>SKIP</button><div class="verification-row-actions"><button class="verification-outline" type="button" data-verification-logout>LOGOUT</button></div><p class="verification-form-feedback" data-feedback></p></form>`)}${card(`<form data-verification-form="address-details"><div class="account-form-grid"><div class="account-field"><label for="verifyMobile">Mobile Number (Optional)</label><input id="verifyMobile" type="tel" placeholder="Mobile number"></div><div class="account-field"><label for="verifyStreet">Street Address</label><input id="verifyStreet" placeholder="Street address"></div><div class="account-field"><label for="verifyZip">Zip Code</label><input id="verifyZip" placeholder="Postal / ZIP code"></div><div class="account-field"><label for="verifyCity">City</label><input id="verifyCity" placeholder="City"></div><div class="account-field"><label for="verifyState">State</label><input id="verifyState" placeholder="State / Province"></div><div class="account-field"><label for="verifyCountry">Country</label><select id="verifyCountry"><option>Nigeria</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Other</option></select></div></div><button class="account-submit" type="submit">Submit</button><p class="verification-form-feedback" data-feedback></p></form>`)}</div>`;
+        html=`<h1 class="account-subpage-title">Address Verification</h1><p class="verification-subtitle">please upload your utility bill for address verification</p><div class="verification-grid">${card(`<form data-verification-form="address-proof">${file('select bill','addressBill')}<button class="account-submit" type="submit">Submit</button><button class="verification-outline" type="button" data-verification-skip>SKIP</button><div class="verification-row-actions"><button class="verification-outline" type="button" data-verification-logout>LOGOUT</button></div><p class="verification-form-feedback" data-feedback></p></form>`)}${card(`<form data-verification-form="address-details"><div class="account-form-grid"><div class="account-field"><label for="verifyMobile">Mobile Number (Optional)</label><input id="verifyMobile" type="tel" placeholder="Mobile number"></div><div class="account-field"><label for="verifyStreet">Street Address</label><input id="verifyStreet" placeholder="Street address"></div><div class="account-field"><label for="verifyZip">Zip Code</label><input id="verifyZip" placeholder="Postal / ZIP code"></div><div class="account-field"><label for="verifyCity">City</label><input id="verifyCity" placeholder="City"></div><div class="account-field"><label for="verifyState">State</label><input id="verifyState" placeholder="State / Province"></div><div class="account-field"><label for="verifyCountry">Country</label><select id="verifyCountry"><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Other</option></select></div></div><button class="account-submit" type="submit">Submit</button><p class="verification-form-feedback" data-feedback></p></form>`)}</div>`;
       }
       root.innerHTML=`${back}${html}`;
       document.getElementById('verificationBack')?.addEventListener('click',()=>openAccountSubpage('Account Verifications'));
@@ -2037,8 +2020,6 @@
     let myTraders = [...fallbackTraders];
     let activeSubscriptions = [];
     let userCopiedTrades = [];
-    let selectedCopyTrader = null;
-
     function renderCopyTradingLists() {
       document.getElementById('copyTradingList').innerHTML=myTraders.map((trader,index)=>`<article class="copy-profile-row"><img src="${trader.image}" alt="${trader.name}" onerror="this.style.visibility='hidden'"><div class="copy-profile-name">${trader.name}<br><small style="color:#7b8790">Trader</small></div><div class="copy-stat"><strong>${trader.winRate||'—'}</strong><small>Win Rate</small></div><div class="copy-stat"><strong>${trader.followers||'—'}</strong><small>Followers</small></div><div class="copy-stat"><strong>${trader.profitShare||'20%'}</strong><small>Profit Share</small></div><button class="copy-action" data-copy-index="${index}">▣ &nbsp; Copy</button></article>`).join('');
     }
@@ -2063,52 +2044,13 @@
       const myTradersBtn = document.getElementById('myTraders');
       if (myTradersBtn) myTradersBtn.textContent = `MY TRADERS (${activeCount})`;
     }
-    const copyModalBackdrop = document.getElementById('copyModalBackdrop');
     function openCopyModal(trader) {
       if (!trader) return;
-      if (!trader.id) {
-        showModal('Copy Trading Setup Required', `Run the Supabase copy_trading migration first so ${trader.name} has a live trader record.`);
-        return;
-      }
-      selectedCopyTrader = trader;
-      document.getElementById('copyModalTitle').textContent = `Copy ${trader.name}`;
-      document.getElementById('copyModalSubtitle').textContent = `Profit share: ${trader.profitShare || '20%'}. Mirrored trades execute proportionally to your allocation.`;
-      document.getElementById('copyAmount').value = '';
-      document.getElementById('copyStopLoss').value = '';
-      document.getElementById('copyModalFeedback').textContent = '';
-      copyModalBackdrop.classList.add('show');
+      showModal(
+        'Copy Trading Is Not Live',
+        `Synergy is not connected to a crypto exchange and cannot place or mirror real trades for ${trader.name}. New allocations are disabled, and no wallet funds were moved.`
+      );
     }
-    document.getElementById('copyCancelBtn').addEventListener('click', () => copyModalBackdrop.classList.remove('show'));
-    copyModalBackdrop.addEventListener('click', e => { if (e.target === copyModalBackdrop) copyModalBackdrop.classList.remove('show'); });
-    document.getElementById('copyAllocationForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      if (!selectedCopyTrader?.id) return;
-      const btn = document.getElementById('copyConfirmBtn');
-      const fb = document.getElementById('copyModalFeedback');
-      const amount = Number(document.getElementById('copyAmount').value);
-      const currency = document.getElementById('copyCurrency').value;
-      const slRaw = document.getElementById('copyStopLoss').value.trim();
-      const stopLoss = slRaw ? Number(slRaw) : null;
-      if (!Number.isFinite(amount) || amount <= 0) { fb.textContent = 'Enter a valid allocation amount.'; return; }
-      btn.disabled = true; btn.textContent = 'Starting…'; fb.textContent = '';
-      try {
-        const { data, error } = await synergySupabase.rpc('start_copy_trading', {
-          p_trader_id: selectedCopyTrader.id,
-          p_amount: amount,
-          p_currency: currency,
-          p_stop_loss_pct: stopLoss,
-          p_idempotency_key: crypto.randomUUID()
-        });
-        if (error) throw error;
-        copyModalBackdrop.classList.remove('show');
-        showModal('Copy Trading Active', `Allocated ${amount} ${currency} to ${selectedCopyTrader.name}.`);
-        await Promise.all([loadCopyTradingData(), loadAuthenticatedWallets()]);
-      } catch (err) {
-        fb.textContent = err.message || 'Could not start copy trading.';
-      } finally {
-        btn.disabled = false; btn.textContent = 'Start Copying';
-      }
-    });
     document.getElementById('activeCopySubs').addEventListener('click', async e => {
       const btn = e.target.closest('[data-stop-sub]');
       if (!btn) return;
