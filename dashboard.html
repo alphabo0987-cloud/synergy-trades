@@ -413,7 +413,55 @@
       .account-options{grid-template-columns:1fr}.account-option{min-height:52px}
     }
 
+    body.dark-mode{--page:#000;--top:#0b1118;background:var(--page)}
+    body.dark-mode .topbar{background:#0b1118;box-shadow:none}
+    body.dark-mode .bottom-nav{background:rgba(0,0,0,.98);border-top-color:rgba(66,183,200,.12)}
+    body.dark-mode .empty-trades{background:#0b1118;color:#9aa8b7}
+    body.dark-mode .trade-tab{color:#777f88}
+    body.dark-mode .trade-tab.active{color:#d1d5db;border-bottom-color:#24a8bb}
+    body.dark-mode .trade-tab .hourglass{filter:grayscale(1) brightness(1.5)}
+    body.dark-mode .btc-card{background:#000;border-color:#626262;box-shadow:none}
+    .summary-chart-art{position:absolute;inset:0;width:100%;height:100%;opacity:.42;pointer-events:none}
+    .summary-card #summaryDataStatus:not(.is-error){position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .summary-card #summaryDataStatus.is-error{position:absolute!important;left:8px;right:8px;bottom:4px;margin:0!important;z-index:2;background:rgba(4,8,18,.84);color:#fecaca!important;border-radius:4px;padding:3px 5px}
+    .summary-native-balances{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    body.dark-mode .drawer{width:min(375px,88vw);background:#000;color:#f8fafc}
+    body.dark-mode .drawer-profile{height:194px;padding:0 40px 28px;background:linear-gradient(12deg,transparent 0 47%,rgba(218,91,65,.95) 47.5% 61%,transparent 61.5%),linear-gradient(52deg,transparent 0 55%,rgba(201,151,98,.94) 55.5% 68%,transparent 68.5%),linear-gradient(132deg,transparent 0 35%,#85170e 35.5% 100%),linear-gradient(133deg,#dfe1e2 0 25%,#f2f1ed 25.5% 41%,#8d1b11 41.5% 100%)}
+    body.dark-mode .drawer-avatar{top:22px;left:40px;width:80px;height:80px;background:#edf0f3;color:#b9c0c8;border:0}
+    body.dark-mode .drawer-avatar svg{width:62px;height:62px}
+    body.dark-mode .drawer-user{font-size:18px;font-weight:400;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+    body.dark-mode .drawer-language{padding:20px 20px 29px;font-size:24px;line-height:1.2;letter-spacing:0;color:#b7cde3}
+    body.dark-mode .drawer-language select{display:none}
+    body.dark-mode .drawer-links{padding:2px 0 24px}
+    body.dark-mode .drawer-link{height:60px;gap:20px;padding:0 40px;color:#f8fafc;font-size:18px;font-weight:400}
+    body.dark-mode .drawer-link:hover{background:#111;color:#fff}
+    body.dark-mode .drawer-link svg{width:28px;height:28px}
+    .drawer-link .sun-icon{display:none}
+    body.dark-mode .drawer-link .moon-icon,body.dark-mode .drawer-link .sun-icon{width:28px;height:28px}
+    body.dark-mode .drawer-link .moon-icon{display:none}
+    body.dark-mode .drawer-link .sun-icon{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+    body.dark-mode .drawer-close{border:0;background:transparent;color:#fff;font-size:28px;line-height:1;padding:4px 8px}
+    @media(min-width:1181px){
+      .topbar{gap:60px}
+      .dashboard{width:min(1404px,calc(100% - 64px));grid-template-columns:minmax(360px,453px) minmax(0,1fr);gap:69px;min-height:calc(100vh - 167px);margin-top:14px}
+      .trades-area{width:100%;max-width:837px}
+      .summary-card{height:210px}
+      .signal{margin-top:54px}
+      .quick-actions{margin:20px 2px 15px}
+      .outline-btn{height:57px}
+      #tradeNowBtn{display:none}
+      .btc-card{height:155px}
+      .trade-tabs{height:48px;margin:0 10px 14px}
+      .empty-trades{height:108px}
+      .bottom-nav{height:68px}
+      .nav-item{justify-content:space-between;gap:0;padding:18px 2px 0;font-size:15px}
+    }
+    @media(max-width:520px){
+      body.dark-mode .drawer{width:100vw}
+    }
+
   </style>
+  <link rel="stylesheet" href="synergy-design.css">
 </head>
 <body style="visibility:hidden">
   <header class="topbar">
@@ -425,6 +473,25 @@
   <section class="section-page active" id="tradingPage"><main class="dashboard">
     <section class="left-column" aria-label="Account overview">
       <div class="summary-card">
+        <svg class="summary-chart-art" viewBox="0 0 453 210" preserveAspectRatio="none" aria-hidden="true">
+          <g stroke="#4b6a99" stroke-opacity=".22" stroke-width="1"><path d="M0 52.5h453M0 105h453M0 157.5h453M56.5 0v210M113 0v210M169.5 0v210M226 0v210M282.5 0v210M339 0v210M395.5 0v210"/></g>
+          <g stroke-width="2" fill="none">
+            <path stroke="#e74462" d="M14 31v34m24-46v39m24 7v45m24-56v37m24-13v40m24-71v44m24-30v49m24-62v46m24-28v57m24-72v38m24-45v54m24-37v65m24-72v48m24-59v39m24-26v56m24-68v42m24-34v52m24-69v46m24-28v51m24-49v37m24-18v43m24-56v35m24-71v47m24-32v59m24-53v41m24-39v50"/>
+            <path stroke="#11b889" d="M27 50v29m49-41v36m73 45v35m49-50v36m74-48v33m49-43v39m73-30v44m49-63v38m73-49v41m49-32v37m73-47v36m49-59v43m73-31v36"/>
+          </g>
+          <g>
+            <rect x="11" y="41" width="6" height="13" fill="#e74462"/><rect x="24" y="56" width="6" height="12" fill="#11b889"/>
+            <rect x="35" y="37" width="6" height="16" fill="#e74462"/><rect x="59" y="77" width="6" height="14" fill="#e74462"/>
+            <rect x="72" y="57" width="6" height="13" fill="#11b889"/><rect x="96" y="68" width="6" height="14" fill="#e74462"/>
+            <rect x="120" y="85" width="6" height="17" fill="#11b889"/><rect x="144" y="57" width="6" height="15" fill="#e74462"/>
+            <rect x="168" y="81" width="6" height="14" fill="#11b889"/><rect x="192" y="63" width="6" height="16" fill="#e74462"/>
+            <rect x="216" y="77" width="6" height="17" fill="#11b889"/><rect x="240" y="54" width="6" height="16" fill="#e74462"/>
+            <rect x="264" y="71" width="6" height="19" fill="#11b889"/><rect x="288" y="46" width="6" height="16" fill="#e74462"/>
+            <rect x="312" y="65" width="6" height="15" fill="#11b889"/><rect x="336" y="44" width="6" height="18" fill="#e74462"/>
+            <rect x="360" y="59" width="6" height="17" fill="#11b889"/><rect x="384" y="36" width="6" height="18" fill="#e74462"/>
+            <rect x="408" y="58" width="6" height="15" fill="#11b889"/><rect x="432" y="41" width="6" height="17" fill="#e74462"/>
+          </g>
+        </svg>
         <div class="stats">
           <div><div class="stat-value" id="summaryDeposit">—</div><div class="stat-label">DEPOSIT</div></div>
           <div><div class="stat-value" id="summaryProfit">—</div><div class="stat-label">PROFIT</div></div>
@@ -452,7 +519,7 @@
             "height": "100%",
             "locale": "en",
             "dateRange": "1D",
-            "colorTheme": "light",
+            "colorTheme": "dark",
             "isTransparent": false,
             "autosize": true,
             "largeChartUrl": ""
@@ -472,7 +539,7 @@
       <div class="active-copy-subs" id="activeCopySubs"></div>
     </section>
   </main>
-    <section class="user-wallet-panel" aria-label="Your wallets">
+    <section class="user-wallet-panel" aria-label="Your wallets" hidden>
       <div class="user-wallet-heading"><div><h2>My Wallets</h2><p>Live balances from your Synergy wallets</p></div><button type="button" id="refreshWalletData" class="wallet-refresh">Refresh</button></div>
       <div id="userWalletGrid" class="user-wallet-grid"><p class="wallet-loading">Loading your wallets…</p></div>
       <p id="walletDataStatus" class="wallet-data-status" aria-live="polite"></p>
@@ -733,7 +800,7 @@
     </div>
   </section>
   <section class="section-page" id="copyTradingPage" aria-label="Copy Trading">
-    <div class="menu-page"><h1 class="menu-page-title">Copy Trading</h1><div class="copy-page-list" id="copyTradingList"></div><p style="text-align:center;margin-top:20px;font-size:12px"><a href="copy-trading-agreement.html" style="color:#36abc0">Read Copy Trading Agreement</a></p></div>
+    <div class="menu-page"><h1 class="menu-page-title">Copy Trading</h1><div class="copy-page-list" id="copyTradingList"></div></div>
   </section>
   <section class="section-page" id="planPaymentPage" aria-label="Plan payment">
     <div class="payment-wrap"><div id="planPaymentHeading" style="font-size:13px;color:#69757d;text-transform:uppercase">PURCHASE TRADING BALANCE TOTAL</div><h1 id="planPaymentAmount">$0.00</h1><p class="payment-sub">SELECT DEPOSIT METHOD</p><button class="payment-choice" id="depositCryptoChoice">Deposit Crypto<small>deposit supported crypto currencies</small></button><button class="payment-choice" id="bitcoinChoice">Bitcoin<small>Deposit via Bitcoin</small></button><a href="buy-crypto.html" class="payment-choice" id="buyCryptoLink" style="background:transparent;text-decoration:none">BUY CRYPTO</a></div>
@@ -783,11 +850,10 @@
     </div>
     <div class="drawer-language"><label for="languageSelect">SELECT LANGUAGE</label><select id="languageSelect" aria-label="Select language"><option>English</option><option>French</option><option>Spanish</option></select></div>
     <nav class="drawer-links">
-      <a class="drawer-link" href="#" id="themeToggle"><svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 9 9 0 1 0 20.2 15.1z"/></svg><span id="themeLabel">Dark</span></a>
+      <a class="drawer-link" href="#" id="themeToggle"><svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 9 9 0 1 0 20.2 15.1z"/></svg><svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="themeLabel">Dark</span></a>
       <a class="drawer-link" href="dashboard.html"><svg viewBox="0 0 24 24"><path d="M3 11.2 12 3l9 8.2v9.3h-6v-6h-6v6H3z"/></svg><span>Home</span></a>
-      <a class="drawer-link" href="#fund"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zm3 4v2h12V8zm0 5v3h7v-3z"/></svg><span>Fund Account</span></a>
       <a class="drawer-link" href="#plans" data-menu-section="Plans"><svg viewBox="0 0 24 24"><path d="M21 5.5 18.5 3 3 18.5 5.5 21 21 5.5zM7 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><span>Plans</span></a>
-      <a class="drawer-link" href="#trading"><svg viewBox="0 0 24 24"><path d="M3 14h4v7H3zm7-7h4v14h-4zm7-5h4v19h-4z"/></svg><span>Trading</span></a>
+      <a class="drawer-link" href="trading.html"><svg viewBox="0 0 24 24"><path d="M3 14h4v7H3zm7-7h4v14h-4zm7-5h4v19h-4z"/></svg><span>Trading</span></a>
       <a class="drawer-link" href="#mining"><svg viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v6H3V4a1 1 0 0 1 1-1zm-1 9h18v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm4-6v2h3V6zm0 9v2h3v-2z"/></svg><span>Mining</span></a>
       <a class="drawer-link" href="#holding"><svg viewBox="0 0 24 24"><path d="M3 6.5A3.5 3.5 0 0 1 6.5 3h11A3.5 3.5 0 0 1 21 6.5v11a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17.5zm2 2v2h14v-2zm2 5a2 2 0 1 0 0 4h3v-4z"/></svg><span>Holding</span></a>
       <a class="drawer-link" href="#staking"><svg viewBox="0 0 24 24"><path d="M3 6.5A3.5 3.5 0 0 1 6.5 3h11A3.5 3.5 0 0 1 21 6.5v11a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17.5zm2 2v2h14v-2zm2 5a2 2 0 1 0 0 4h3v-4z"/></svg><span>Staking</span></a>
@@ -858,6 +924,25 @@
       document.getElementById('drawerUserName').textContent = authenticatedName;
       const accountPersonName = document.getElementById('accountPersonName');
       if (accountPersonName) accountPersonName.textContent = authenticatedName;
+
+      const drawer = document.getElementById('drawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      function openDrawer(){drawer.classList.add('open');backdrop.classList.add('show');}
+      function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('show');}
+      document.getElementById('menuOpen').addEventListener('click',openDrawer);
+      document.getElementById('menuClose').addEventListener('click',closeDrawer);
+      backdrop.addEventListener('click',closeDrawer);
+      document.querySelector('.drawer-link[href="dashboard.html"]').addEventListener('click',e=>{e.preventDefault();showSection('Trading');});
+      document.querySelectorAll('.nav-item').forEach(item=>item.addEventListener('click',()=>{
+        if(item.dataset.section==='Trading'){window.location.href='trading.html';return;}
+        showSection(item.dataset.section);
+      }));
+      document.querySelectorAll('.drawer-link[href^="#"]').forEach(link=>{
+        const target=link.getAttribute('href').slice(1);
+        if(['mining','staking','holding','account','fund'].includes(target)){
+          link.addEventListener('click',e=>{e.preventDefault();showSection(target);});
+        }
+      });
 
       // Supabase persists the session in this browser; refreshing keeps the user signed in.
       document.body.style.visibility = 'visible';
@@ -957,6 +1042,7 @@
       const usdFormatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
       async function loadUserFinancialSummary() {
+        summaryDataStatus.classList.remove('is-error');
         if (!walletDataReady) {
           summaryDeposit.textContent = 'Unavailable';
           summaryTotal.textContent = 'Unavailable';
@@ -964,6 +1050,7 @@
           if (holdingPortfolioValue) holdingPortfolioValue.textContent = 'Unavailable';
           summaryNativeBalances.textContent = 'Native wallet balances unavailable';
           summaryDataStatus.textContent = 'Wallet balances could not be verified. Please refresh and try again.';
+          summaryDataStatus.classList.add('is-error');
           return;
         }
         summaryDataStatus.textContent = 'Loading verified deposits and reference exchange rates…';
@@ -1035,6 +1122,7 @@
           summaryNativeBalances.textContent = 'Native wallet balances unavailable';
           summaryProfit.textContent = '—';
           summaryDataStatus.textContent = `${error.message || 'Financial summary could not be loaded.'} Profit is not yet connected.`;
+          summaryDataStatus.classList.add('is-error');
         }
       }
 
@@ -1129,16 +1217,8 @@
       await loadUserFinancialSummary();
       await loadUserDepositRequests();
 
-    const drawer = document.getElementById('drawer');
-    const backdrop = document.getElementById('drawerBackdrop');
-    function openDrawer(){drawer.classList.add('open');backdrop.classList.add('show');}
-    function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('show');}
-    document.getElementById('menuOpen').addEventListener('click',openDrawer);
-    document.querySelector('.drawer-link[href="dashboard.html"]').addEventListener('click',e=>{e.preventDefault();showSection('Trading');});
-    (function(){try{const saved=localStorage.getItem('synergy-theme')||localStorage.getItem('synergy-dashboard-theme');if(saved==='dark'){document.body.classList.add('dark-mode');document.getElementById('themeLabel').textContent='Light';}}catch(_){}})();
+    (function(){let saved=null;try{saved=localStorage.getItem('synergy-theme')||localStorage.getItem('synergy-dashboard-theme');}catch(_){}const dark=saved!=='light';document.body.classList.toggle('dark-mode',dark);document.getElementById('themeLabel').textContent=dark?'Light':'Dark';})();
     document.getElementById('themeToggle').addEventListener('click',e=>{e.preventDefault();document.body.classList.toggle('dark-mode');const dark=document.body.classList.contains('dark-mode');document.getElementById('themeLabel').textContent=dark?'Light':'Dark';try{localStorage.setItem('synergy-theme',dark?'dark':'light');localStorage.setItem('synergy-dashboard-theme',dark?'dark':'light');}catch(_){}if(typeof activeMarketCoin!=='undefined'&&activeMarketCoin&&document.getElementById('holdingAssetDetailPage')?.classList.contains('active'))renderTradingViewChart();});
-    document.getElementById('menuClose').addEventListener('click',closeDrawer);
-    backdrop.addEventListener('click',closeDrawer);
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeModal();}});
 
     const modalBackdrop=document.getElementById('modalBackdrop');
@@ -1443,8 +1523,6 @@
       closeDrawer();
       window.scrollTo({top:0,behavior:'instant'});
     }
-    document.querySelectorAll('.nav-item').forEach(item=>item.addEventListener('click',()=>showSection(item.dataset.section)));
-
     let selectedStakeCoin='LINK';
     function openStakeForm(ticker){
       selectedStakeCoin=ticker;
@@ -1523,12 +1601,6 @@
     document.getElementById('myContracts').addEventListener('click',()=>showSection('Deposits'));
     document.getElementById('stakingDeposit').addEventListener('click',()=>openFundPage('Staking Balance'));
     document.getElementById('holdingDeposit').addEventListener('click',e=>{e.preventDefault();openFundPage('Holding Balance');});
-    document.querySelectorAll('.drawer-link[href^="#"]').forEach(link=>{
-      const target=link.getAttribute('href').slice(1);
-      if(['trading','mining','staking','holding','account','fund'].includes(target)){
-        link.addEventListener('click',e=>{e.preventDefault();showSection(target);});
-      }
-    });
     document.querySelectorAll('.drawer-link[data-menu-section]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();if(link.dataset.menuSection==='CopyTrading'){openMyTraders();closeDrawer();}else{showSection(link.dataset.menuSection);}}));
     document.getElementById('depositAdd').addEventListener('click',()=>openFundPage('Deposit Balance'));
     let chosenPlan={name:'Trading plan',price:0};

@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: "Outfit", system-ui, -apple-system, sans-serif; background:#0a0e1a; color:#e2e8f0; }
+    body { min-height:100vh; display:flex; flex-direction:column; font-family:"Outfit",system-ui,-apple-system,sans-serif; background:#000; color:#e2e8f0; }
     .drawer-backdrop { position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.62); opacity:0; visibility:hidden; transition:opacity .28s ease, visibility .28s ease; }
     .drawer-backdrop.is-visible { opacity:1; visibility:visible; }
     .site-drawer { --drawer-bg:#0f172a; --drawer-text:#f8fafc; --drawer-muted:#94a3b8; position:fixed; z-index:1001; inset:0 auto 0 0; width:min(350px,88vw); padding:24px; overflow-y:auto; background:var(--drawer-bg); color:var(--drawer-text); transform:translateX(-105%); transition:transform .32s cubic-bezier(.2,.75,.25,1); box-shadow:12px 0 40px rgba(0,0,0,.28); }
@@ -38,12 +38,23 @@
     .drawer-links a { display:block; color:inherit; text-decoration:none; padding:11px 12px; border-radius:7px; font-size:14px; transition:background .2s,color .2s; }
     .drawer-links a:hover { background:rgba(148,163,184,.16); color:#38bdf8; }
     body.menu-open { overflow:hidden; }
-    .prose-page { max-width:820px; margin:0 auto; padding:100px 20px 80px; }
-    .prose-page h1 { font-size:clamp(1.75rem,3vw,2.25rem); font-weight:400; margin-bottom:1.25rem; color:#fff; }
-    .prose-page h2 { font-size:1.15rem; font-weight:600; margin:1.75rem 0 .6rem; color:#e2e8f0; }
-    .prose-page p, .prose-page li { font-size:15px; line-height:1.65; color:#94a3b8; margin-bottom:.9rem; }
-    .prose-page ul { padding-left:1.25rem; margin-bottom:1rem; }
-    .prose-page a { color:#38bdf8; }
+    nav.fixed { background:#01001f; }
+    @media (min-width:768px) { nav.fixed [data-theme-toggle] { display:none !important; } }
+    .prose-page { width:min(804px,calc(100% - 32px)); margin:0 auto; padding:66px 0 44px; }
+    .prose-page h1 { font-size:30px; line-height:1.2; font-weight:400; margin:0 0 11px; color:#fff; }
+    .bitcoin-panel { background:#0b1017; padding:16px; color:#f1f5f9; font-size:14px; line-height:1.4; }
+    .bitcoin-panel section + section { margin-top:15px; }
+    .bitcoin-panel h2 { font-size:15px;font-weight:500; line-height:1.4; font-weight:400; margin:0 0 4px; color:#f8fafc; }
+    .bitcoin-panel p { margin:0 0 9px; color:#f1f5f9; }
+    .bitcoin-panel section p:last-child { margin-bottom:0; }
+    .bitcoin-footer { background:#01001f; padding:34px 16px 36px; }
+    .bitcoin-footer-inner { width:min(780px,100%); margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:28px; }
+    .bitcoin-contact { display:grid; gap:13px; font-size:11px; color:#cbd5e1; }
+    .bitcoin-contact a,.bitcoin-footer a { color:inherit; text-decoration:none; }
+    .bitcoin-footer a:hover { color:#fff; }
+    .bitcoin-footer-links { width:380px; margin-right:12px; display:flex; justify-content:space-between; gap:24px; font-size:12px; color:#cbd5e1; }
+    .bitcoin-footer-links h2 { color:#f8fafc; font-size:13px; font-weight:400; margin:0 0 5px; }
+    .bitcoin-footer-links a { display:block; line-height:1.5; }
     .card { background:#0f172a; border:1px solid rgba(148,163,184,.15); border-radius:10px; padding:1.25rem 1.4rem; margin-bottom:1rem; }
     .faq-item { background:#0f172a; border:1px solid rgba(148,163,184,.15); border-radius:10px; margin-bottom:.6rem; overflow:hidden; }
     .faq-item summary { cursor:pointer; padding:14px 16px; font-size:15px; color:#e2e8f0; list-style:none; }
@@ -55,16 +66,45 @@
     body.light-mode nav.fixed { background:rgba(238,243,249,.95) !important; border-color:#cbd5e1 !important; }
     body.light-mode nav.fixed a, body.light-mode nav.fixed button { color:#1e293b !important; }
     body.light-mode .site-drawer { --drawer-bg:#fff; --drawer-text:#172033; --drawer-muted:#64748b; }
+    body.light-mode nav.fixed { background:rgba(238,243,249,.96) !important; }
     body.light-mode .prose-page h1 { color:#0f172a; }
-    body.light-mode .prose-page h2 { color:#1e293b; }
-    body.light-mode .prose-page p, body.light-mode .prose-page li { color:#475569; }
+    body.light-mode .bitcoin-panel { background:#fff; }
+    body.light-mode .bitcoin-panel h2 { color:#1e293b; }
+    body.light-mode .bitcoin-panel p { color:#475569; }
+    body.light-mode .bitcoin-footer { background:#eaf0f7; border-color:#cbd5e1; color:#334155; }
+    body.light-mode .bitcoin-footer-links h2 { color:#0f172a; }
     body.light-mode .card, body.light-mode .faq-item { background:#fff; border-color:#dbe4ef; }
     body.light-mode .faq-item summary { color:#0f172a; }
     body.light-mode footer { background:#eaf0f7 !important; border-color:#cbd5e1 !important; color:#334155 !important; }
     body.light-mode footer a:hover { color:#0f172a !important; }
     body.light-mode [data-theme-toggle] .moon-icon { display:none !important; }
     body.light-mode [data-theme-toggle] .sun-icon { display:block !important; }
+    @media (max-width:900px) {
+      .bitcoin-footer-inner { flex-direction:column; gap:26px; }
+      .bitcoin-footer-links { width:100%; margin-right:0; }
+    }
+    @media (max-width:640px) {
+      .prose-page { padding:64px 0 36px; }
+      .prose-page h1 { font-size:27px; }
+      .bitcoin-panel { padding:16px; font-size:13px; line-height:1.55; }
+      .bitcoin-panel h2 { font-size:12px; }
+      .bitcoin-panel section + section { margin-top:24px; }
+      .bitcoin-panel p { margin-bottom:12px; }
+      .bitcoin-footer-links { gap:12px; font-size:12px; }
+      .bitcoin-footer-links h2 { font-size:14px; }
+    }
+
+    html, body { overflow-x: hidden; max-width: 100%; }
+    @media (max-width: 900px) {
+      .bitcoin-footer-inner, .cookie-footer-inner, .mining-footer-inner, .crypto-footer-inner, .forex-footer-inner, .options-footer-inner, .stocks-footer-inner, .swing-footer-inner { flex-direction: column !important; gap: 24px !important; }
+      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { width: 100% !important; margin-right: 0 !important; flex-wrap: wrap !important; gap: 20px !important; font-size: 12px !important; }
+    }
+    @media (max-width: 480px) {
+      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px 16px !important; }
+      .prose-page, .cookie-main, .copy-main { width: calc(100% - 24px) !important; }
+    }
   </style>
+  <link rel="stylesheet" href="synergy-design.css">
 </head>
 <body>
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
@@ -86,7 +126,7 @@
       <a href="insurance.html" data-menu-link>Insurance</a>
       <a href="aml-policy.html" data-menu-link>AML Policy</a>
       <a href="live-trading.html" data-menu-link>Live Trading</a>
-      <a href="index.html#copy" data-menu-link>Copy Trading</a>
+      <a href="copy-trading.html" data-menu-link>Copy Trading</a>
       <a href="forex-trading.html" data-menu-link>Forex Trading</a>
       <a href="cookie-policy.html" data-menu-link>Cookie Policy</a>
       <a href="swing-trading.html" data-menu-link>Swing Trading</a>
@@ -125,16 +165,175 @@
     </div>
   </nav>
 
-  <main class="prose-page">
+  <main class="prose-page flex-1">
     <h1>Bitcoin Mining</h1>
-    <p>Bitcoin mining products allocate hash rate toward the Bitcoin network. Payouts depend on network conditions and the specific plan you select. Maintenance fees (where applicable) are typically settled from mining rewards.</p>
-    <p>Log in to the dashboard to view mining balances, hashrate, and available contracts.</p>
+    <article class="bitcoin-panel">
+      <section>
+        <p>Bitcoin is a public ledger maintained by a distributed network. Mining is the proof-of-work process that orders valid transactions into blocks and helps participants agree on the ledger's history. Miners use computing equipment to search for a valid block; other nodes check the result against Bitcoin's rules.</p>
+        <p>Mining is competitive and resource-intensive. A miner's chance of finding a block depends on its share of the network's total hash rate, but a block reward is never guaranteed for any individual machine or period.</p>
+      </section>
+
+      <section>
+        <h2>What Is Bitcoin Mining?</h2>
+        <p>Miners collect unconfirmed transactions, check that they follow protocol rules, and assemble them into a candidate block. They repeatedly vary data in the block and calculate hashes until one falls below the current target. This is a trial-and-error search, not a puzzle that can be solved by predicting the answer.</p>
+        <p>When a miner finds a valid result, it broadcasts the block. Other network nodes independently verify its proof and transactions before adding it to their copy of the chain. A proposed block that breaks the rules is rejected, even if a miner has spent substantial computing power on it.</p>
+      </section>
+
+      <section>
+        <h2>Why Is Mining Needed?</h2>
+        <p>Proof of work makes it costly to propose new blocks and helps coordinate the order of transactions without a central operator. Each accepted block refers to the previous one, linking the records into a chain. Changing older entries would require repeating the work and competing with the chain that the rest of the network accepts.</p>
+        <p>This design raises the cost of rewriting history, but does not make attacks impossible or remove every risk. Security also depends on independent nodes enforcing the protocol and on the distribution of mining power across participants.</p>
+      </section>
+
+      <section>
+        <h2>Block Rewards and Transaction Fees</h2>
+        <p>A miner who produces a valid block that becomes part of the accepted chain may receive a block subsidy and the fees attached to included transactions. The subsidy is set by Bitcoin's protocol and decreases at scheduled halving events. Fees vary with demand for block space.</p>
+        <p>Finding a block does not guarantee a predictable income. Solo miners may wait a long time between rewards, while pool participants share payouts according to the pool's rules, fees, and recorded work. Payout methods and minimum thresholds differ between pools.</p>
+      </section>
+
+      <section>
+        <h2>Hash Rate and Hashes</h2>
+        <p>A hash is the fixed-length output of a cryptographic function. Mining software changes candidate block data and runs it through the hash function repeatedly. Each attempt is independent: miners cannot know in advance which input will produce a result that meets the target.</p>
+        <p>Hash rate describes how many hash attempts hardware can perform per second. It is commonly measured in hashes, kilohashes, megahashes, gigahashes, terahashes, or petahashes per second. Bitcoin mining is now measured at very large scales, so consumer devices contribute only a tiny share of the total network rate.</p>
+        <p>A higher hash rate can increase the probability that a miner finds a block, all else being equal, but it also usually requires more hardware and electricity. Hash rate alone does not determine whether equipment is economical or how much a participant will earn.</p>
+      </section>
+
+      <section>
+        <h2>How a Mining Hash Is Built</h2>
+        <p>A candidate block contains a summary of its transactions and a reference to the previous block. Miners can vary fields such as the nonce and coinbase data, which changes the block header and produces a different hash to test against the target.</p>
+        <p>Bitcoin mining uses SHA-256 as part of this process. The miner is not decrypting information or solving a puzzle with a known answer; it is trying many possible inputs until one meets the target. More attempts improve the odds, but do not guarantee a timely result.</p>
+      </section>
+
+      <section>
+        <h2>Difficulty and Network Adjustments</h2>
+        <p>Bitcoin adjusts the proof-of-work target periodically so that blocks continue to arrive at an average interval over time as total mining power changes. If more machines join the network, difficulty rises; if hash rate falls, difficulty can later adjust downward.</p>
+        <p>This adjustment means a miner's expected share of rewards can change even when its own machine runs at the same speed. Mining estimates should account for changing difficulty, hardware uptime, pool fees, and the possibility that the network's conditions will differ from today's.</p>
+      </section>
+
+      <section>
+        <h2>Electricity and Other Mining Costs</h2>
+        <p>Electricity is a major ongoing expense because mining equipment runs continuously and converts much of its power into heat. The cost per kilowatt-hour, the miner's efficiency, cooling needs, local climate, and electricity contract all affect operating costs.</p>
+        <p>Hardware is only one part of a mining budget. Consider shipping, import duties, taxes, hosting, network connectivity, ventilation, repairs, replacement parts, pool fees, and the time needed to monitor equipment. Unplanned downtime or a failed component can reduce output while fixed costs continue.</p>
+        <p>Before operating equipment, calculate costs using realistic power rates and include a reserve for maintenance. A projected return that excludes cooling, fees, downtime, or hardware depreciation can substantially overstate the economics of a setup.</p>
+      </section>
+
+      <section>
+        <h2>Cooling and Site Requirements</h2>
+        <p>Mining machines release heat and need enough airflow to operate within their rated temperatures. Dust, humidity, blocked ventilation, or a hot room can shorten component life and cause throttling or shutdowns. Cooling can add further electricity and equipment costs.</p>
+        <p>Before installing equipment, consider the space, ventilation path, electrical supply, noise, and safe access for maintenance. Hosting may move these tasks to a facility, but it adds service fees and dependence on the host's contract, reliability, and operating practices.</p>
+      </section>
+
+      <section>
+        <h2>Bitcoin Mining Hardware Options</h2>
+        <p>Different kinds of computers have been used for mining over Bitcoin's history. CPUs and graphics cards were once common, but specialized application-specific integrated circuits (ASICs) now perform Bitcoin's SHA-256 calculations far more efficiently than general-purpose hardware.</p>
+        <p>Hardware specifications often list hash rate, power draw, efficiency, noise level, physical dimensions, and operating conditions. Compare these figures using independent sources where possible, and remember that real performance can differ from a manufacturer's estimate.</p>
+      </section>
+
+      <section>
+        <h2>CPUs, GPUs, and FPGAs</h2>
+        <p>Central processing units (CPUs) can perform Bitcoin hashes, but their rate is extremely low compared with modern ASIC miners. A desktop processor is not a practical way to compete for Bitcoin block rewards at current network scale.</p>
+        <p>Graphics processing units (GPUs) can perform many parallel calculations and remain useful for some other proof-of-work networks. For Bitcoin, however, their efficiency is far below purpose-built ASIC hardware, so buying GPUs specifically to mine Bitcoin is generally not competitive.</p>
+        <p>Field-programmable gate arrays (FPGAs) can be configured for specialized tasks and have appeared in earlier stages of mining hardware development. They offer more flexibility than fixed-function ASICs, but are generally outperformed by modern Bitcoin mining chips in hash rate per watt.</p>
+      </section>
+
+      <section>
+        <h2>ASIC Miners</h2>
+        <p>An ASIC is designed for a narrow task. Bitcoin mining ASICs are built to calculate SHA-256 hashes, and their high performance makes them the standard hardware for industrial and serious small-scale mining operations.</p>
+        <p>ASICs can be expensive, loud, and power-hungry. Models differ in efficiency, cooling requirements, firmware, warranty, and availability. Used hardware may have hidden wear or missing support, while a new model can lose value quickly as more efficient equipment enters the market.</p>
+        <p>Buyers should verify the manufacturer or seller, model specifications, delivery terms, warranty, and compatibility with their power supply and mining location. Be cautious of guaranteed earnings, pressure to pay by irreversible methods, or sellers who cannot demonstrate the equipment and its condition.</p>
+      </section>
+
+      <section>
+        <h2>Hardware Efficiency and Lifespan</h2>
+        <p>Mining efficiency is often expressed as energy used per unit of hash rate. Comparing this figure can help evaluate power consumption, but real operating costs also depend on electricity price, cooling, uptime, and whether the machine delivers its rated performance.</p>
+        <p>Hardware can lose value as newer models arrive or network difficulty rises. Consider its expected service life, warranty, repair options, firmware support, and resale value. A short payback estimate is especially uncertain when it assumes today's coin price and network conditions will persist.</p>
+      </section>
+
+      <section>
+        <h2>Choosing Mining Equipment</h2>
+        <p>Start by checking whether local rules, electrical capacity, noise limits, and heat management make mining feasible at all. A machine that is profitable in one location may be uneconomical or impractical somewhere with higher power costs or stricter operating limits.</p>
+        <p>Compare efficiency as well as advertised hash rate. Estimate total power use, including fans and cooling, and make sure circuits, wiring, and ventilation are appropriate for continuous operation. Seek qualified electrical advice rather than exceeding a circuit's rating.</p>
+        <p>Plan for maintenance and replacement. Fans, power supplies, and other components can fail, and mining hardware may become obsolete. Consider the total cost of ownership, not just the initial purchase price or a short-term estimate of coin revenue.</p>
+      </section>
+
+      <section>
+        <h2>Mining Software and Network Setup</h2>
+        <p>Mining software connects compatible hardware to a Bitcoin node or mining pool, submits work, and reports results. The software does not create an advantage that can overcome inefficient equipment or high operating costs.</p>
+        <p>Bitcoin Core is node software that validates and relays transactions and blocks; it is not itself a modern ASIC miner. A mining setup may use a node alongside separate device firmware or pool software. Use reputable sources, verify downloads, keep systems updated, and protect account credentials and wallet keys.</p>
+      </section>
+
+      <section>
+        <h2>Wallets and Payout Security</h2>
+        <p>Mining payouts are sent to a Bitcoin address. Confirm that the address belongs to a wallet you control or to a service you have carefully evaluated, and verify it before adding it to a pool or hosted-mining account. A mistaken address can make funds unrecoverable.</p>
+        <p>Keep wallet recovery information private and protected from loss. Do not share a seed phrase or private key with pool operators, hardware sellers, or support staff. Secure related accounts with unique passwords and available multi-factor authentication.</p>
+      </section>
+
+      <section>
+        <h2>Mining Pools</h2>
+        <p>A mining pool combines the work of many participants. When the pool finds a block, it distributes the reward according to its payout method and the work each participant contributed, less any applicable fees. Pool payouts can make income more regular than solo mining, but they do not guarantee a profit.</p>
+        <p>Pool rules differ. Review the fee, minimum payout, payout schedule, calculation method, server locations, downtime history, and account security before joining. A pool may also change its terms or become unavailable, so participants should understand how to redirect their equipment.</p>
+        <p>Mining pools can concentrate hash rate if a few operators attract a large share of participants. Some miners choose pools with decentralization and transparency in mind, alongside payout and reliability considerations.</p>
+      </section>
+
+      <section>
+        <h2>Pool Payout Methods</h2>
+        <p>Pools may use payout systems such as pay-per-share, full-pay-per-share, or pay-per-last-N-shares. The methods allocate block rewards and transaction fees differently, so the timing and size of payouts can vary even when a miner contributes similar work.</p>
+        <p>Read how a pool handles stale or rejected shares, block fees, minimum balances, withdrawal charges, and downtime. A frequent payout is not the same as a profitable operation; compare the total received with electricity, hardware, and service costs.</p>
+      </section>
+
+      <section>
+        <h2>Can Bitcoin Mining Be Profitable?</h2>
+        <p>Mining profitability depends on multiple variables: block subsidy and fees, total network hash rate, difficulty, bitcoin's market price, electricity rates, pool fees, hardware efficiency, uptime, and taxes. These inputs change, sometimes quickly, and no calculator can guarantee a future result.</p>
+        <p>Use conservative assumptions and test several scenarios, including lower coin prices, higher difficulty, equipment downtime, and rising power costs. Include the purchase price and expected resale value of the hardware. A calculation that shows a positive result today may turn negative after market or network conditions change.</p>
+        <p>Mining is not a low-risk way to acquire bitcoin. Participants can lose money if rewards are lower than costs, equipment becomes obsolete, a service fails, or coins lose value. Never rely on a projected reward to meet essential expenses or repay debt.</p>
+      </section>
+
+      <section>
+        <h2>Mining at Home</h2>
+        <p>Home mining gives an operator direct control over equipment, but it also brings noise, heat, electrical load, ventilation, and internet reliability considerations. A high-performance ASIC can be much louder and hotter than ordinary home electronics.</p>
+        <p>Check lease terms, building rules, insurance, local regulations, and utility conditions before setting up. Keep equipment in a properly ventilated area and avoid unsafe wiring or improvised cooling. Never leave a setup unattended if its electrical or thermal installation is uncertain.</p>
+        <p>For many households, electricity and equipment costs make home Bitcoin mining uneconomical. Some people still mine for learning or participation, but those goals should be separated from expectations of financial return.</p>
+      </section>
+
+      <section>
+        <h2>Energy Use and Environmental Considerations</h2>
+        <p>Bitcoin mining uses electricity, and its environmental impact depends partly on where and when that power is generated. The mix can include different sources, and the availability of low-cost electricity does not by itself establish that a project is sustainable.</p>
+        <p>Operators should understand local energy impacts, cooling requirements, noise, and the useful life and disposal of hardware. Estimates of network-wide energy use are difficult to translate into the footprint of any one miner, so compare sources and methods carefully.</p>
+      </section>
+
+      <section>
+        <h2>Cloud Mining and Hosted Contracts</h2>
+        <p>Cloud mining or hosted mining services advertise access to hash rate without requiring the customer to install machines. The customer may be buying a contract or service rather than owning hardware, so the exact rights, payout formula, fees, duration, and cancellation terms matter.</p>
+        <p>There are significant counterparty risks. A provider may fail, change terms, delay payouts, or cease operations, and advertised returns may not reflect actual costs. Verify the business, contract, custody arrangements, and independent evidence of operating equipment before sending money.</p>
+        <p>Be wary of guaranteed profits, referral schemes that depend on recruiting new customers, opaque fee schedules, and pressure to act quickly. A website, dashboard, or displayed balance is not proof that mining equipment exists or that funds can be withdrawn.</p>
+      </section>
+
+      <section>
+        <h2>Security, Taxes, and Record Keeping</h2>
+        <p>Protect wallet recovery phrases and private keys from disclosure, keep them offline where appropriate, and use strong account security for pools and hosted services. Malware, phishing, compromised devices, and mistaken addresses can lead to irreversible losses.</p>
+        <p>Mining rewards and equipment expenses may have tax or reporting implications that vary by location. Keep records of payouts, fees, electricity, hardware purchases, and sales, and consult a qualified local tax professional for advice specific to your situation.</p>
+      </section>
+
+      <section>
+        <h2>Before You Start</h2>
+        <p>Understand the protocol, estimate the full cost of operating equipment, and compare mining with other ways of acquiring or learning about Bitcoin. Check current rules and service terms, and do not assume past reward levels or profitability will continue.</p>
+        <p>Mining can support the operation of Bitcoin's proof-of-work network, but it involves technical, financial, and operational risks. Any decision to participate should be based on independent research and a realistic ability to absorb losses.</p>
+      </section>
+    </article>
   </main>
 
-  <footer class="bg-navy-900 border-t border-white/5 py-10">
-    <div class="max-w-5xl mx-auto px-4 text-xs text-gray-400 text-center">
-      <p>Synergy. All Rights Reserved.</p>
-      <p class="mt-2"><a href="tel:+13463030674" class="hover:text-white">+1 (346) 303-0674</a> · <a href="mailto:synergyechotrades@gmail.com" class="hover:text-white">synergyechotrades@gmail.com</a></p>
+  <footer class="bitcoin-footer border-t border-white/10">
+    <div class="bitcoin-footer-inner">
+      <div class="bitcoin-contact">
+        <a href="tel:+13463030674">☎ +1 (346) 303-0674</a>
+        <a href="mailto:synergyechotrades@gmail.com">✉ synergyechotrades@gmail.com</a>
+        <span>© Synergy. All Rights Reserved.</span>
+      </div>
+      <div class="bitcoin-footer-links">
+        <div><h2>Top Instruments</h2><a href="tesla.html">Tesla</a><a href="apple.html">Apple</a><a href="nvidia.html">Nvidia</a><a href="microsoft.html">Microsoft</a></div>
+        <div><h2>Learn More</h2><a href="about-us.html">About Us</a><a href="what-is-leverage.html">What Is Leverage</a><a href="responsible-trading.html">Responsible Trading</a></div>
+        <div><h2>Privacy</h2><a href="cookie-policy.html">Cookie Policy</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a></div>
+      </div>
     </div>
   </footer>
   <script>

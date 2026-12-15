@@ -22,86 +22,218 @@
       }
     }
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    body.dark-mode { background:#0a0e1a !important; color:#e2e8f0 !important; }
-    body.dark-mode h1, body.dark-mode h2, body.dark-mode h3 { color:#f8fafc !important; }
-    body.dark-mode p, body.dark-mode label, body.dark-mode li, body.dark-mode .text-gray-600, body.dark-mode .text-gray-700, body.dark-mode .text-gray-500, body.dark-mode .text-slate-500 { color:#cbd5e1 !important; }
-    body.dark-mode .bg-white, body.dark-mode .bg-white\/95 { background:#0f172a !important; border-color:#1e293b !important; box-shadow:0 16px 40px rgba(0,0,0,.4) !important; }
-    body.dark-mode input, body.dark-mode select, body.dark-mode textarea { background:#1e293b !important; color:#f8fafc !important; border-color:#334155 !important; }
-    body.dark-mode .text-gray-800, body.dark-mode .text-gray-900, body.dark-mode .text-slate-900 { color:#f8fafc !important; }
-    body.dark-mode #theme-toggle .moon-icon { display:none !important; }
-    body.dark-mode #theme-toggle .sun-icon { display:block !important; }
+    body { font-family:"Outfit",system-ui,sans-serif; background:#000; color:#fff; }
+    .drawer-backdrop { position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.62); opacity:0; visibility:hidden; transition:opacity .28s ease,visibility .28s ease; }
+    .drawer-backdrop.is-visible { opacity:1; visibility:visible; }
+    .site-drawer { --drawer-bg:#050505; --drawer-text:#f8fafc; position:fixed; z-index:1001; inset:0 auto 0 0; width:min(300px,88vw); padding:22px 18px; overflow-y:auto; background:var(--drawer-bg); color:var(--drawer-text); transform:translateX(-105%); transition:transform .32s cubic-bezier(.2,.75,.25,1); box-shadow:12px 0 40px rgba(0,0,0,.35); }
+    .site-drawer.is-open { transform:translateX(0); }
+    .drawer-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+    .drawer-brand { color:inherit; font-size:18px; font-weight:600; text-decoration:none; }
+    .drawer-close { border:0; background:transparent; color:inherit; font-size:30px; line-height:1; cursor:pointer; padding:2px 8px; }
+    .drawer-links { display:flex; flex-direction:column; gap:2px; }
+    .drawer-links a { display:block; color:inherit; text-decoration:none; min-height:32px; padding:7px 8px; border-radius:6px; font-size:12px; }
+    .drawer-links a:hover { background:rgba(148,163,184,.16); color:#38bdf8; }
+    .theme-toggle { display:grid; place-items:center; width:34px; height:34px; padding:0; border:1px solid rgba(148,163,184,.35); border-radius:50%; color:inherit; background:rgba(148,163,184,.1); cursor:pointer; margin:0 0 8px 8px; }
+    .theme-toggle svg { width:17px; height:17px; }
+    .theme-toggle .sun-icon { display:none; }
+    header #theme-toggle { display:none !important; }
+    header .flex.items-center.justify-between { min-height:44px; }
+    nav.fixed { background:#01001f; }
+    .cookie-main { width:min(834px,calc(100% - 32px)); margin:0 auto; padding:70px 0 45px; }
+    .cookie-main h1 { font-size:30px; line-height:1.2; font-weight:400; margin:0 0 11px; color:#fff; }
+    .cookie-panel { background:#0b1017; padding:16px; color:#d1d5db; font-size:14px; line-height:1.5; }
+    .cookie-panel p { margin:0 0 14px; }
+    .cookie-panel .cookie-uses p { margin-bottom:14px; }
+    .cookie-panel section { margin-top:43px; }
+    .cookie-panel h2 { color:#f8fafc; font-size:15px;font-weight:500; line-height:1.4; font-weight:400; margin:0 0 14px; text-transform:uppercase; }
+    .cookie-panel a { color:inherit; }
+    .cookie-footer { background:#01001f; padding:36px 16px 40px; }
+    .cookie-footer-inner { width:min(818px,100%); margin:0 auto; display:flex; justify-content:space-between; align-items:flex-start; gap:28px; }
+    .cookie-contact { display:grid; gap:14px; font-size:11px; color:#cbd5e1; }
+    .cookie-contact a,.cookie-footer a { color:inherit; text-decoration:none; }
+    .cookie-footer a:hover { color:#fff; }
+    .cookie-links { display:flex; gap:53px; margin-right:30px; font-size:10px; color:#cbd5e1; }
+    .cookie-links h2 { color:#f8fafc; font-size:13px; font-weight:400; margin:0 0 5px; }
+    .cookie-links a { display:block; line-height:1.5; }
+    body.dark-mode { background:#000 !important; color:#fff !important; }
+    body.dark-mode h1, body.dark-mode h2 { color:#f8fafc !important; }
+    body.dark-mode .cookie-panel { background:#0b1017 !important; }
+    body.dark-mode .cookie-panel p { color:#d1d5db !important; }
+    body.dark-mode .theme-toggle .moon-icon { display:none !important; }
+    body.dark-mode .theme-toggle .sun-icon { display:block !important; }
+    body.light-mode { background:#f4f7fb !important; color:#172033 !important; }
+    body.light-mode nav.fixed { background:rgba(238,243,249,.96) !important; border-color:#cbd5e1 !important; }
+    body.light-mode nav.fixed a, body.light-mode nav.fixed button { color:#1e293b !important; }
+    body.light-mode header.fixed { background:rgba(238,243,249,.96) !important; }
+    body.light-mode header.fixed a, body.light-mode header.fixed button { color:#1e293b !important; }
+    body.light-mode .site-drawer { --drawer-bg:#fff; --drawer-text:#172033; }
+    body.light-mode .cookie-main h1 { color:#0f172a; }
+    body.light-mode .cookie-panel { background:#fff; color:#475569; }
+    body.light-mode .cookie-panel h2 { color:#1e293b; }
+    body.light-mode .cookie-panel p { color:#475569; }
+    body.light-mode .cookie-footer { background:#eaf0f7; border-color:#cbd5e1; color:#334155; }
+    body.light-mode .cookie-links h2 { color:#0f172a; }
+    body.light-mode [data-theme-toggle] .moon-icon { display:none !important; }
+    body.light-mode [data-theme-toggle] .sun-icon { display:block !important; }
+    body.menu-open { overflow:hidden; }
+    @media (max-width:640px) {
+      .cookie-main { padding-top:64px; padding-bottom:36px; }
+      .cookie-main h1 { font-size:27px; }
+      .cookie-panel { padding:16px; font-size:13px; line-height:1.55; }
+      .cookie-panel section { margin-top:30px; }
+      .cookie-panel h2 { font-size:12px; }
+      .cookie-footer-inner { flex-direction:column; gap:26px; }
+      .cookie-links { width:100%; justify-content:space-between; gap:12px; margin-right:0; }
+    }
+
+    html, body { overflow-x: hidden; max-width: 100%; }
+    @media (max-width: 900px) {
+      .bitcoin-footer-inner, .cookie-footer-inner, .mining-footer-inner, .crypto-footer-inner, .forex-footer-inner, .options-footer-inner, .stocks-footer-inner, .swing-footer-inner { flex-direction: column !important; gap: 24px !important; }
+      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { width: 100% !important; margin-right: 0 !important; flex-wrap: wrap !important; gap: 20px !important; font-size: 12px !important; }
+    }
+    @media (max-width: 480px) {
+      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px 16px !important; }
+      .prose-page, .cookie-main, .copy-main { width: calc(100% - 24px) !important; }
+    }
   </style>
+  <link rel="stylesheet" href="synergy-design.css">
 </head>
-<body class="bg-sky-50 min-h-screen flex flex-col">
-  <header class="bg-navy-900 text-white">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
-      <a href="index.html" class="font-semibold text-lg tracking-wide">Synergy</a>
-      <nav class="flex items-center gap-3 sm:gap-6 text-xs sm:text-sm">
-        <a href="index.html" class="hover:text-sky-300 transition">Home</a>
+<body class="min-h-screen flex flex-col">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="site-drawer" id="site-drawer" aria-label="Main navigation" aria-hidden="true">
+    <div class="drawer-top">
+      <a href="index.html" class="drawer-brand">Synergy</a>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <nav class="drawer-links" aria-label="Main menu">
+      <button type="button" id="drawer-theme-toggle" data-theme-toggle class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42 1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+      <a href="index.html" data-menu-link>Home</a>
+      <a href="faqs.html" data-menu-link>FAQs</a>
+      <a href="plans.html" data-menu-link>Plans</a>
+      <a href="index.html#testimonials" data-menu-link>Reviews</a>
+      <a href="login.html" data-menu-link>Sign In</a>
+      <a href="register.html" data-menu-link>Sign Up</a>
+      <a href="buy-crypto.html" data-menu-link>Buy Crypto</a>
+      <a href="contact.html" data-menu-link>Contact</a>
+      <a href="about-us.html" data-menu-link>About Us</a>
+      <a href="insurance.html" data-menu-link>Insurance</a>
+      <a href="aml-policy.html" data-menu-link>AML Policy</a>
+      <a href="live-trading.html" data-menu-link>Live Trading</a>
+      <a href="copy-trading.html" data-menu-link>Copy Trading</a>
+      <a href="forex-trading.html" data-menu-link>Forex Trading</a>
+      <a href="cookie-policy.html" aria-current="page" data-menu-link>Cookie Policy</a>
+      <a href="swing-trading.html" data-menu-link>Swing Trading</a>
+      <a href="crypto-mining.html" data-menu-link>Crypto Mining</a>
+      <a href="stocks-trading.html" data-menu-link>Stocks Trading</a>
+      <a href="crypto-trading.html" data-menu-link>Crypto Trading</a>
+      <a href="bitcoin-mining.html" data-menu-link>Bitcoin Mining</a>
+      <a href="privacy-policy.html" data-menu-link>Privacy Policy</a>
+      <a href="dogecoin-mining.html" data-menu-link>Dogecoin Mining</a>
+      <a href="options-trading.html" data-menu-link>Options Trading</a>
+      <a href="terms-and-conditions.html" data-menu-link>Terms of Service</a>
+    </nav>
+  </aside>
+
+  <header class="fixed top-0 left-0 right-0 z-50 bg-[#01001f] text-white h-11">
+    <div class="w-full h-full px-5 sm:px-7 lg:px-10 flex items-center justify-between">
+      <a href="index.html" class="text-sm font-medium">Synergy</a>
+      <nav class="flex items-center gap-5 sm:gap-8 text-xs">
         <a href="contact.html" class="hover:text-sky-300 transition">Contact</a>
         <a href="register.html" class="hover:text-sky-300 transition">Register</a>
         <a href="login.html" class="hover:text-sky-300 transition">Login</a>
         <button type="button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme" style="display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9999px;border:1px solid rgba(148,163,184,.35);background:rgba(148,163,184,.12);color:inherit;cursor:pointer;padding:0;flex:none"><svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg><svg class="sun-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+        <button type="button" class="p-1 rounded hover:bg-white/10" data-menu-toggle aria-controls="site-drawer" aria-expanded="false" aria-label="Open navigation menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
       </nav>
     </div>
   </header>
 
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-    <h1 class="text-3xl md:text-4xl font-semibold text-gray-900 mb-8">Cookie Policy</h1>
-    
-    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 md:p-10 space-y-6 text-gray-700 leading-relaxed text-[15px]">
-      <p>
-        Synergy uses cookies for the following purposes:
-      </p>
-      <ul class="list-disc pl-5 space-y-1">
-        <li>To optimise your trading experience by remembering preferences, location, language, browser settings and similar details</li>
-        <li>To authenticate your identity for security reasons</li>
-        <li>To maintain the website and certain platform functions</li>
-        <li>To analyse and track how our services are used</li>
-        <li>To adjust the platform according to your trading patterns and applicable regulatory requirements</li>
-      </ul>
+  <main class="cookie-main flex-1">
+    <h1>Cookie Policy</h1>
+    <article class="cookie-panel">
+      <div class="cookie-uses">
+        <p>Synergy uses cookies to optimise your trading experience, including remembering your preferences, location, preferred language, browser and other details.</p>
+        <p>Cookies may help authenticate your identity for security purposes.</p>
+        <p>They help maintain our website and make certain functions available.</p>
+        <p>We use cookies to analyse and track how our services are used.</p>
+        <p>Cookie information may help us adapt the platform to your trading habits and applicable regulatory requirements.</p>
+      </div>
 
-      <h2 class="text-xl font-semibold text-gray-900 pt-4">What Are Cookies?</h2>
-      <p>
-        Cookies are small pieces of data that a website sends to your device and stores there. They are non-executable and cannot install malware. Cookies allow a site to recognise returning visitors and to store basic information that is checked and updated on each visit. Further background can be found at <a href="https://www.allaboutcookies.org/" class="text-blue-600 hover:underline" target="_blank" rel="noopener">www.allaboutcookies.org</a>.
-      </p>
+      <section>
+        <h2>What Are Cookies</h2>
+        <p>Cookies are small pieces of data that a website sends to your device and stores there. They are non-executable and cannot install malware. Cookies allow websites to recognise returning visitors and include basic information that can be checked and updated when you visit. For more information, see <a href="https://www.allaboutcookies.org/" target="_blank" rel="noopener">www.allaboutcookies.org</a>.</p>
+      </section>
 
-      <h2 class="text-xl font-semibold text-gray-900 pt-4">Managing Cookies</h2>
-      <p>
-        Synergy respects your privacy and therefore provides tools that let you manage the cookies you receive from our services. Certain cookies are essential for the platform to function; you cannot disable these if you wish to use the service.
-      </p>
-      <p>
-        For non-essential cookies we offer an opt-out option. Your browser may also allow you to block cookie storage entirely — please consult your browser’s help documentation for instructions. Continuing to use our web services without blocking cookies constitutes consent to the use of those cookies.
-      </p>
-    </div>
-  </div>
+      <section>
+        <h2>Managing Cookies</h2>
+        <p>Synergy respects your privacy and provides tools to manage the cookies you receive from our services. Some cookies are essential to the platform; disabling them may prevent parts of the service from working. You can opt out of non-essential cookies using the options available on the platform.</p>
+        <p>Your browser may also let you block cookie storage. Consult its Help menu or support site for instructions. If you use our services without blocking cookies, cookies may be stored and used as described in this policy.</p>
+      </section>
+    </article>
+  </main>
 
-  <footer class="bg-navy-900 text-gray-300 py-8 text-xs mt-auto">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <span>Synergy. All Rights Reserved.</span>
-      <div class="flex items-center gap-6">
-        <a href="index.html" class="hover:text-white transition">Home</a>
-        <a href="mailto:synergyechotrades@gmail.com" class="hover:text-white transition">synergyechotrades@gmail.com</a>
+  <footer class="cookie-footer border-t border-white/10">
+    <div class="cookie-footer-inner">
+      <div class="cookie-contact">
+        <a href="tel:+13463030674">☎ +1 (346) 303-0674</a>
+        <a href="mailto:synergyechotrades@gmail.com">✉ synergyechotrades@gmail.com</a>
+        <span>© Synergy. All Rights Reserved.</span>
+      </div>
+      <div class="cookie-links">
+        <div><h2>Top Instruments</h2><a href="tesla.html">Tesla</a><a href="apple.html">Apple</a><a href="nvidia.html">Nvidia</a><a href="microsoft.html">Microsoft</a></div>
+        <div><h2>Learn More</h2><a href="about-us.html">About Us</a><a href="what-is-leverage.html">What Is Leverage</a><a href="responsible-trading.html">Responsible Trading</a></div>
+        <div><h2>Privacy</h2><a href="cookie-policy.html">Cookie Policy</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a></div>
       </div>
     </div>
   </footer>
 
   <script>
     (function(){
-      var btn=document.getElementById('theme-toggle');
+      var drawer=document.getElementById('site-drawer');
+      var backdrop=document.getElementById('drawer-backdrop');
+      var closeButton=document.getElementById('drawer-close');
+      var menuToggles=document.querySelectorAll('[data-menu-toggle]');
+      var themeButtons=document.querySelectorAll('[data-theme-toggle]');
+      function setMenu(open){
+        drawer.classList.toggle('is-open',open);
+        backdrop.classList.toggle('is-visible',open);
+        backdrop.hidden=!open;
+        drawer.setAttribute('aria-hidden',String(!open));
+        menuToggles.forEach(function(button){button.setAttribute('aria-expanded',String(open));});
+        document.body.classList.toggle('menu-open',open);
+        if(open)closeButton.focus();
+      }
+      menuToggles.forEach(function(button){button.addEventListener('click',function(){setMenu(true);});});
+      closeButton.addEventListener('click',function(){setMenu(false);});
+      backdrop.addEventListener('click',function(){setMenu(false);});
+      drawer.querySelectorAll('[data-menu-link]').forEach(function(link){link.addEventListener('click',function(){setMenu(false);});});
+      document.addEventListener('keydown',function(event){if(event.key==='Escape'&&drawer.classList.contains('is-open'))setMenu(false);});
       function apply(t){
         var dark=t==='dark';
         document.body.classList.toggle('dark-mode',dark);
-        if(btn){btn.setAttribute('aria-pressed',String(dark));btn.setAttribute('title',dark?'Switch to light mode':'Switch to dark mode');}
+        document.body.classList.toggle('light-mode',!dark);
+        themeButtons.forEach(function(button){
+          button.setAttribute('aria-pressed',String(dark));
+          button.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+          button.setAttribute('title',dark?'Switch to light mode':'Switch to dark mode');
+        });
       }
-      var saved='light';
-      try{saved=localStorage.getItem('synergy-theme')||'light';}catch(_){}
+      var saved='dark';
+      try{saved=localStorage.getItem('synergy-theme')||'dark';}catch(_){}
       apply(saved);
-      if(btn)btn.addEventListener('click',function(){
+      themeButtons.forEach(function(button){button.addEventListener('click',function(){
         var next=document.body.classList.contains('dark-mode')?'light':'dark';
         apply(next);
         try{localStorage.setItem('synergy-theme',next);}catch(_){}
+      });
       });
     })();
   </script>

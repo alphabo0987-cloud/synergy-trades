@@ -50,7 +50,9 @@
     body.dark-mode #theme-toggle .moon-icon { display:none !important; }
     body.dark-mode #theme-toggle .sun-icon { display:block !important; }
     @media (max-width: 520px) { .topbar { padding: 10px 14px; } .topbar nav { gap: 10px; } .topbar nav a { font-size: 12px; } .stock-main { padding: 24px 12px; } .stock-footer { flex-direction: column; gap: 8px; text-align: center; padding: 18px 14px; } }
+    html, body { overflow-x: hidden; max-width: 100%; }
   </style>
+  <link rel="stylesheet" href="synergy-design.css">
 </head>
 <body>
   <header class="topbar">
@@ -134,7 +136,7 @@
         document.body.classList.toggle('dark-mode',dark);
         if(btn){btn.setAttribute('aria-pressed',String(dark));btn.setAttribute('title',dark?'Switch to light mode':'Switch to dark mode');}
       }
-      var saved='light';
+      var saved='dark';
       try{saved=localStorage.getItem('synergy-theme')||'light';}catch(_){}
       apply(saved);
       if(btn)btn.addEventListener('click',function(){

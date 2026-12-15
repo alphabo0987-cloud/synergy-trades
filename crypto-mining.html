@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
-    body { font-family: "Outfit", system-ui, -apple-system, sans-serif; background:#0a0e1a; color:#e2e8f0; }
+    body { min-height:100vh; display:flex; flex-direction:column; font-family:"Outfit",system-ui,-apple-system,sans-serif; background:#000; color:#e2e8f0; }
     .drawer-backdrop { position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.62); opacity:0; visibility:hidden; transition:opacity .28s ease, visibility .28s ease; }
     .drawer-backdrop.is-visible { opacity:1; visibility:visible; }
     .site-drawer { --drawer-bg:#0f172a; --drawer-text:#f8fafc; --drawer-muted:#94a3b8; position:fixed; z-index:1001; inset:0 auto 0 0; width:min(350px,88vw); padding:24px; overflow-y:auto; background:var(--drawer-bg); color:var(--drawer-text); transform:translateX(-105%); transition:transform .32s cubic-bezier(.2,.75,.25,1); box-shadow:12px 0 40px rgba(0,0,0,.28); }
@@ -38,12 +38,23 @@
     .drawer-links a { display:block; color:inherit; text-decoration:none; padding:11px 12px; border-radius:7px; font-size:14px; transition:background .2s,color .2s; }
     .drawer-links a:hover { background:rgba(148,163,184,.16); color:#38bdf8; }
     body.menu-open { overflow:hidden; }
-    .prose-page { max-width:820px; margin:0 auto; padding:100px 20px 80px; }
-    .prose-page h1 { font-size:clamp(1.75rem,3vw,2.25rem); font-weight:400; margin-bottom:1.25rem; color:#fff; }
-    .prose-page h2 { font-size:1.15rem; font-weight:600; margin:1.75rem 0 .6rem; color:#e2e8f0; }
-    .prose-page p, .prose-page li { font-size:15px; line-height:1.65; color:#94a3b8; margin-bottom:.9rem; }
-    .prose-page ul { padding-left:1.25rem; margin-bottom:1rem; }
-    .prose-page a { color:#38bdf8; }
+    nav.fixed { background:#01001f; }
+    @media (min-width:768px) { nav.fixed [data-theme-toggle] { display:none !important; } }
+    .prose-page { width:min(804px,calc(100% - 32px)); margin:0 auto; padding:66px 0 45px; }
+    .prose-page h1 { font-size:30px; line-height:1.2; font-weight:400; margin:0 0 11px; color:#fff; }
+    .mining-panel { background:#0b1017; padding:18px 16px 16px; color:#f1f5f9; font-size:14px; line-height:1.4; }
+    .mining-panel p { margin:0 0 14px; color:#f1f5f9; }
+    .mining-panel section + section { margin-top:43px; }
+    .mining-panel section:last-child p:last-child { margin-bottom:0; }
+    .mining-panel h2 { font-size:15px;font-weight:500; line-height:1.4; font-weight:400; margin:0 0 13px; color:#f8fafc; text-transform:uppercase; }
+    .mining-footer { background:#01001f; padding:34px 16px 36px; }
+    .mining-footer-inner { width:min(780px,100%); margin:0 auto; display:flex; align-items:flex-start; justify-content:space-between; gap:28px; }
+    .mining-contact { display:grid; gap:13px; font-size:11px; color:#cbd5e1; }
+    .mining-contact a,.mining-footer a { color:inherit; text-decoration:none; }
+    .mining-footer a:hover { color:#fff; }
+    .mining-footer-links { width:380px; margin-right:12px; display:flex; justify-content:space-between; gap:24px; font-size:12px; color:#cbd5e1; }
+    .mining-footer-links h2 { color:#f8fafc; font-size:13px; font-weight:400; margin:0 0 5px; }
+    .mining-footer-links a { display:block; line-height:1.5; }
     .card { background:#0f172a; border:1px solid rgba(148,163,184,.15); border-radius:10px; padding:1.25rem 1.4rem; margin-bottom:1rem; }
     .faq-item { background:#0f172a; border:1px solid rgba(148,163,184,.15); border-radius:10px; margin-bottom:.6rem; overflow:hidden; }
     .faq-item summary { cursor:pointer; padding:14px 16px; font-size:15px; color:#e2e8f0; list-style:none; }
@@ -55,16 +66,42 @@
     body.light-mode nav.fixed { background:rgba(238,243,249,.95) !important; border-color:#cbd5e1 !important; }
     body.light-mode nav.fixed a, body.light-mode nav.fixed button { color:#1e293b !important; }
     body.light-mode .site-drawer { --drawer-bg:#fff; --drawer-text:#172033; --drawer-muted:#64748b; }
+    body.light-mode nav.fixed { background:rgba(238,243,249,.96) !important; }
     body.light-mode .prose-page h1 { color:#0f172a; }
-    body.light-mode .prose-page h2 { color:#1e293b; }
-    body.light-mode .prose-page p, body.light-mode .prose-page li { color:#475569; }
+    body.light-mode .mining-panel { background:#fff; }
+    body.light-mode .mining-panel h2 { color:#1e293b; }
+    body.light-mode .mining-panel p { color:#475569; }
+    body.light-mode .mining-footer { background:#eaf0f7; border-color:#cbd5e1; color:#334155; }
+    body.light-mode .mining-footer-links h2 { color:#0f172a; }
     body.light-mode .card, body.light-mode .faq-item { background:#fff; border-color:#dbe4ef; }
     body.light-mode .faq-item summary { color:#0f172a; }
     body.light-mode footer { background:#eaf0f7 !important; border-color:#cbd5e1 !important; color:#334155 !important; }
     body.light-mode footer a:hover { color:#0f172a !important; }
     body.light-mode [data-theme-toggle] .moon-icon { display:none !important; }
     body.light-mode [data-theme-toggle] .sun-icon { display:block !important; }
+    @media (max-width:640px) {
+      .prose-page { padding-top:64px; padding-bottom:36px; }
+      .prose-page h1 { font-size:27px; }
+      .mining-panel { padding:16px; font-size:13px; line-height:1.55; }
+      .mining-panel h2 { font-size:12px; }
+      .mining-panel section + section { margin-top:24px; }
+      .mining-panel h2 { margin-bottom:10px; }
+      .mining-panel p { margin-bottom:12px; }
+      .mining-footer-inner { flex-direction:column; gap:26px; }
+      .mining-footer-links { width:100%; margin-right:0; gap:12px; }
+    }
+
+    html, body { overflow-x: hidden; max-width: 100%; }
+    @media (max-width: 900px) {
+      .bitcoin-footer-inner, .cookie-footer-inner, .mining-footer-inner, .crypto-footer-inner, .forex-footer-inner, .options-footer-inner, .stocks-footer-inner, .swing-footer-inner { flex-direction: column !important; gap: 24px !important; }
+      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { width: 100% !important; margin-right: 0 !important; flex-wrap: wrap !important; gap: 20px !important; font-size: 12px !important; }
+    }
+    @media (max-width: 480px) {
+      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px 16px !important; }
+      .prose-page, .cookie-main, .copy-main { width: calc(100% - 24px) !important; }
+    }
   </style>
+  <link rel="stylesheet" href="synergy-design.css">
 </head>
 <body>
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
@@ -86,7 +123,7 @@
       <a href="insurance.html" data-menu-link>Insurance</a>
       <a href="aml-policy.html" data-menu-link>AML Policy</a>
       <a href="live-trading.html" data-menu-link>Live Trading</a>
-      <a href="index.html#copy" data-menu-link>Copy Trading</a>
+      <a href="copy-trading.html" data-menu-link>Copy Trading</a>
       <a href="forex-trading.html" data-menu-link>Forex Trading</a>
       <a href="cookie-policy.html" data-menu-link>Cookie Policy</a>
       <a href="swing-trading.html" data-menu-link>Swing Trading</a>
@@ -125,16 +162,43 @@
     </div>
   </nav>
 
-  <main class="prose-page">
+  <main class="prose-page flex-1">
     <h1>Crypto Mining</h1>
-    <p>Synergy mining products let you allocate capital to hash power without operating hardware yourself. Rewards are distributed according to the product terms after applicable maintenance fees.</p>
-    <p>Mining returns vary with network difficulty, coin price, and fees. Review the dashboard Mining section for current balances, speeds, and product options after you sign in.</p>
+    <article class="mining-panel">
+      <section>
+        <p>Cryptocurrency networks need computing power to operate securely. Many leading blockchains are supported by computers around the world. Unlike fiat currency, Bitcoin and other proof-of-work currencies are issued according to public protocol rules; people who contribute computing power to these networks are called miners. The process differs among networks: protocol rules determine how new units are issued and what work is needed to validate a block.</p>
+        <p>Public cryptocurrencies do not rely on one central authority or intermediary to decide how a network operates. Participants follow shared rules and reach agreement through consensus: miners contribute computing power, while nodes independently check proposed transactions and blocks.</p>
+      </section>
+
+      <section>
+        <h2>How Is Bitcoin Kept Secure?</h2>
+        <p>Bitcoin uses proof of work: miners repeatedly hash candidate block data until a result meets the network's target. The successful miner broadcasts the block, and other nodes independently check its transactions and proof before accepting it. Each block refers to its predecessor, so replacing confirmed history would require recreating the work for that block and every block after it while catching up with the network. This raises the cost of attacks, but no system is risk-free. Mining commonly uses specialized hardware and substantial energy.</p>
+      </section>
+
+      <section>
+        <h2>What Are the Incentives for Miners?</h2>
+        <p>Miners who find a valid block may receive the block subsidy and transaction fees allowed by the protocol. These rewards encourage participation, but are shared across competing miners and change over time. Profitability is not guaranteed: network difficulty, coin prices, electricity and equipment costs, pool fees, and other operating expenses can all affect results.</p>
+      </section>
+
+      <section>
+        <h2>The Big Vision of Cryptocurrency</h2>
+        <p>Mining helps proof-of-work networks process transactions without relying on one operator. Distributed participation can support resilience, while independent nodes enforce the network's rules. Not every cryptocurrency uses mining, and decentralization depends on how each network is designed and operated.</p>
+      </section>
+    </article>
   </main>
 
-  <footer class="bg-navy-900 border-t border-white/5 py-10">
-    <div class="max-w-5xl mx-auto px-4 text-xs text-gray-400 text-center">
-      <p>Synergy. All Rights Reserved.</p>
-      <p class="mt-2"><a href="tel:+13463030674" class="hover:text-white">+1 (346) 303-0674</a> · <a href="mailto:synergyechotrades@gmail.com" class="hover:text-white">synergyechotrades@gmail.com</a></p>
+  <footer class="mining-footer border-t border-white/10">
+    <div class="mining-footer-inner">
+      <div class="mining-contact">
+        <a href="tel:+13463030674">☎ +1 (346) 303-0674</a>
+        <a href="mailto:synergyechotrades@gmail.com">✉ synergyechotrades@gmail.com</a>
+        <span>© Synergy. All Rights Reserved.</span>
+      </div>
+      <div class="mining-footer-links">
+        <div><h2>Top Instruments</h2><a href="tesla.html">Tesla</a><a href="apple.html">Apple</a><a href="nvidia.html">Nvidia</a><a href="microsoft.html">Microsoft</a></div>
+        <div><h2>Learn More</h2><a href="about-us.html">About Us</a><a href="what-is-leverage.html">What Is Leverage</a><a href="responsible-trading.html">Responsible Trading</a></div>
+        <div><h2>Privacy</h2><a href="cookie-policy.html">Cookie Policy</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms-and-conditions.html">Terms &amp; Conditions</a></div>
+      </div>
     </div>
   </footer>
   <script>

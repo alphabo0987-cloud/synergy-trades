@@ -1,0 +1,147 @@
+/* Shared Synergy design tokens and interaction styles.
+   Page layouts remain local; this file keeps the brand, controls and focus states aligned. */
+:root {
+  --synergy-navy: #0b1423;
+  --synergy-navy-raised: #142238;
+  --synergy-teal: #087f75;
+  --synergy-teal-hover: #06675f;
+  --synergy-border: #d8e1eb;
+  --synergy-focus: rgba(18, 169, 154, .28);
+  --accent: var(--synergy-teal);
+}
+
+body {
+  font-family: "Outfit", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+body.dark-mode {
+  --page: #0b1220;
+  --panel: #142238;
+  --line: #263951;
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --top: #101b2b;
+  background: var(--page);
+  color: var(--ink);
+}
+
+body:has(.site-drawer):not(.light-mode) {
+  background: #0b1220 !important;
+  color: #e2e8f0;
+}
+
+body > header,
+body > header.topbar {
+  background-color: var(--synergy-navy) !important;
+  color: #f8fafc;
+  border-color: #243249;
+}
+
+nav.fixed.top-0 {
+  background: rgba(11, 20, 35, .96) !important;
+  border-color: #243249 !important;
+}
+
+nav.fixed.top-0 a,
+nav.fixed.top-0 button {
+  color: #e2e8f0;
+}
+
+body.light-mode nav.fixed.top-0 {
+  background: rgba(244, 247, 251, .97) !important;
+  border-color: #d8e1eb !important;
+}
+
+body.light-mode nav.fixed.top-0 a,
+body.light-mode nav.fixed.top-0 button {
+  color: #172033 !important;
+}
+
+body > footer,
+footer.bg-navy-900 {
+  background-color: var(--synergy-navy) !important;
+  color: #cbd5e1;
+}
+
+body.dark-mode .bg-white,
+body.dark-mode .bg-white\/95,
+body.dark-mode .stock-main .card {
+  background-color: var(--synergy-navy-raised) !important;
+  border-color: #263951 !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .22);
+}
+
+body.dark-mode input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.dark-mode select,
+body.dark-mode textarea {
+  background-color: #101b2b;
+  color: #e2e8f0;
+  border-color: #34445a;
+}
+
+.site-drawer,
+.drawer {
+  background-color: var(--synergy-navy);
+  border-color: #243249;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  border-radius: 8px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+  border-radius: 8px;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--synergy-teal);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  box-shadow: 0 0 0 3px var(--synergy-focus);
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

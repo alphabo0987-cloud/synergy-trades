@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copy Trading | Synergy</title>
+  <meta name="description" content="Learn how copy trading works, how to choose a trader, and the risks to consider before copying trades with Synergy.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Copy Trading | Synergy">
+  <meta property="og:description" content="Learn how copy trading works, how to choose a trader, and the risks to consider before copying trades with Synergy.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230ea5e9'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='38' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { navy: { 900: '#0a0e1a' }, accent: '#0ea5e9' },
+          fontFamily: { sans: ['Outfit', 'system-ui', '-apple-system', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { background:#000; color:#fff; font-family:"Outfit",system-ui,sans-serif; }
+    .drawer-backdrop { position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.62); opacity:0; visibility:hidden; transition:opacity .28s ease,visibility .28s ease; }
+    .drawer-backdrop.is-visible { opacity:1; visibility:visible; }
+    .site-drawer { --drawer-bg:#050505; --drawer-text:#f8fafc; position:fixed; z-index:1001; inset:0 auto 0 0; width:min(300px,88vw); padding:22px 18px; overflow-y:auto; background:var(--drawer-bg); color:var(--drawer-text); transform:translateX(-105%); transition:transform .32s cubic-bezier(.2,.75,.25,1); box-shadow:12px 0 40px rgba(0,0,0,.35); }
+    .site-drawer.is-open { transform:translateX(0); }
+    .drawer-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+    .drawer-brand { color:inherit; font-size:18px; font-weight:600; text-decoration:none; }
+    .drawer-close { border:0; background:transparent; color:inherit; font-size:30px; line-height:1; cursor:pointer; padding:2px 8px; }
+    .drawer-links { display:flex; flex-direction:column; gap:2px; }
+    .drawer-links a { display:flex; align-items:center; gap:10px; color:inherit; text-decoration:none; min-height:32px; padding:5px 8px; border-radius:6px; font-size:12px; transition:background .2s,color .2s; }
+    .drawer-links a:hover { background:rgba(148,163,184,.16); color:#38bdf8; }
+    .drawer-links svg { width:15px; height:15px; flex:none; }
+    .theme-toggle { display:grid; place-items:center; width:34px; height:34px; padding:0; border:1px solid rgba(148,163,184,.35); border-radius:50%; color:inherit; background:rgba(148,163,184,.1); cursor:pointer; }
+    .theme-icon svg { width:17px; height:17px; }
+    .theme-icon .sun-icon { display:none; }
+    .copy-main { width:min(980px,calc(100% - 48px)); padding-top:64px; padding-bottom:48px; }
+    .copy-title { margin:0 0 16px; font-size:32px; line-height:1.2; font-weight:400; }
+    .copy-content { background:#0b1017; padding:24px; color:#d1d5db; font-size:14px; line-height:1.6; }
+    .copy-content section + section { margin-top:28px; }
+    .copy-content h2 { margin:0 0 12px; color:#f8fafc; font-size:13px; line-height:1.4; font-weight:400; }
+    .copy-content p { margin:0 0 14px; color:#d1d5db; }
+    .copy-content p:last-child { margin-bottom:0; }
+    .copy-footer-inner { width:min(980px,calc(100% - 48px)); }
+    body.light-mode { background:#f4f7fb; color:#172033; }
+    body.light-mode nav.fixed { background:rgba(238,243,249,.96); border-color:#cbd5e1; }
+    body.light-mode nav.fixed a, body.light-mode nav.fixed button { color:#1e293b; }
+    body.light-mode .site-drawer { --drawer-bg:#fff; --drawer-text:#172033; }
+    body.light-mode .copy-content { background:#fff; }
+    body.light-mode .copy-content h1, body.light-mode .copy-content h2 { color:#0f172a; }
+    body.light-mode .copy-content p { color:#475569; }
+    body.light-mode footer { background:#eaf0f7; border-color:#cbd5e1; color:#334155; }
+    body.light-mode [data-theme-toggle] .moon-icon { display:none; }
+    body.light-mode [data-theme-toggle] .sun-icon { display:block; }
+    body.menu-open { overflow:hidden; }
+    @media (min-width:801px) and (max-width:1024px) {
+      .copy-main { width:min(820px,calc(100% - 48px)); }
+      .copy-title { font-size:28px; }
+      .copy-content { padding:20px; font-size:12px; line-height:1.55; }
+      .copy-content section + section { margin-top:24px; }
+      .copy-content h2 { margin-bottom:12px; font-size:12px; }
+      .copy-content p { margin-bottom:12px; }
+      .copy-footer-inner { width:min(820px,calc(100% - 48px)); }
+    }
+    @media (max-width:800px) {
+      .copy-main { width:min(640px,calc(100% - 32px)); padding-top:56px; padding-bottom:36px; }
+      .copy-title { margin-bottom:12px; font-size:24px; }
+      .copy-content { padding:12px; font-size:13px; line-height:1.55; }
+      .copy-content section + section { margin-top:18px; }
+      .copy-content h2 { margin-bottom:10px; font-size:13px; }
+      .copy-content p { margin-bottom:10px; }
+      .copy-footer-inner { width:min(640px,calc(100% - 32px)); }
+    }
+    @media (max-width:640px) {
+      .copy-main { padding-top:64px; }
+      .copy-content { font-size:13px; line-height:1.55; padding:18px; }
+      .copy-content h2 { font-size:12px; }
+    }
+    @media (prefers-reduced-motion:reduce) { .site-drawer,.drawer-backdrop { transition:none; } }
+
+    html, body { overflow-x: hidden; max-width: 100%; }
+    @media (max-width: 900px) {
+      .bitcoin-footer-inner, .cookie-footer-inner, .mining-footer-inner, .crypto-footer-inner, .forex-footer-inner, .options-footer-inner, .stocks-footer-inner, .swing-footer-inner { flex-direction: column !important; gap: 24px !important; }
+      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { width: 100% !important; margin-right: 0 !important; flex-wrap: wrap !important; gap: 20px !important; font-size: 12px !important; }
+    }
+    @media (max-width: 480px) {
+      .bitcoin-footer-links, .cookie-links, .mining-footer-links, .crypto-footer-links, .forex-footer-links, .options-footer-links, .stocks-footer-links, .swing-footer-links { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 20px 16px !important; }
+      .prose-page, .cookie-main, .copy-main { width: calc(100% - 24px) !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="synergy-design.css">
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="site-drawer" id="site-drawer" aria-label="Main navigation" aria-hidden="true">
+    <div class="drawer-top">
+      <a href="index.html" class="drawer-brand">Synergy</a>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close navigation menu">&times;</button>
+    </div>
+    <nav class="drawer-links" aria-label="Main menu">
+      <a href="index.html" data-menu-link>Home</a>
+      <a href="faqs.html" data-menu-link>FAQs</a>
+      <a href="plans.html" data-menu-link>Plans</a>
+      <a href="index.html#testimonials" data-menu-link>Reviews</a>
+      <a href="login.html" data-menu-link>Sign In</a>
+      <a href="register.html" data-menu-link>Sign Up</a>
+      <a href="buy-crypto.html" data-menu-link>Buy Crypto</a>
+      <a href="contact.html" data-menu-link>Contact</a>
+      <a href="about-us.html" data-menu-link>About Us</a>
+      <a href="insurance.html" data-menu-link>Insurance</a>
+      <a href="aml-policy.html" data-menu-link>AML Policy</a>
+      <a href="live-trading.html" data-menu-link>Live Trading</a>
+      <a href="copy-trading.html" aria-current="page" data-menu-link>Copy Trading</a>
+      <a href="forex-trading.html" data-menu-link>Forex Trading</a>
+      <a href="cookie-policy.html" data-menu-link>Cookie Policy</a>
+      <a href="swing-trading.html" data-menu-link>Swing Trading</a>
+      <a href="crypto-mining.html" data-menu-link>Crypto Mining</a>
+      <a href="stocks-trading.html" data-menu-link>Stocks Trading</a>
+      <a href="crypto-trading.html" data-menu-link>Crypto Trading</a>
+      <a href="bitcoin-mining.html" data-menu-link>Bitcoin Mining</a>
+      <a href="privacy-policy.html" data-menu-link>Privacy Policy</a>
+      <a href="dogecoin-mining.html" data-menu-link>Dogecoin Mining</a>
+      <a href="options-trading.html" data-menu-link>Options Trading</a>
+      <a href="terms-and-conditions.html" data-menu-link>Terms of Service</a>
+    </nav>
+  </aside>
+
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/90 backdrop-blur-md border-b border-white/10 w-full" aria-label="Main navigation">
+    <div class="w-full px-5 sm:px-7 lg:px-10">
+      <div class="flex w-full items-center justify-between h-12">
+        <a href="index.html" class="text-sm font-medium">Synergy</a>
+        <div class="flex items-center justify-end gap-6 ml-auto">
+          <a href="contact.html" class="hidden sm:block text-xs text-gray-300 hover:text-white transition">Contact</a>
+          <a href="register.html" class="hidden sm:block text-xs text-gray-300 hover:text-white transition">Register</a>
+          <a href="login.html" class="text-xs text-gray-300 hover:text-white transition">Login</a>
+          <button type="button" class="p-2 rounded-md hover:bg-white/10" data-menu-toggle aria-controls="site-drawer" aria-expanded="false" aria-label="Open navigation menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="copy-main flex-1 mx-auto">
+    <h1 class="copy-title">Copy Trading</h1>
+    <article class="copy-content">
+      <section>
+        <p>It's all in the name: copy trading lets you follow positions opened or closed by another trader. Choose a trader and set the amount you want to allocate. When they trade, your account can mirror eligible actions in real time, based on your settings and the amount allocated.</p>
+        <p>Copy trading is a service for people who want to follow another trader's approach without placing every order themselves. You can review available trader information, choose who to follow, and manage your copy allocation from your account.</p>
+        <p>We offer access to multiple markets, including digital assets. Traders may use different strategies and instruments, so take time to learn how a strategy works before connecting it to your account. Copying someone does not remove the need to monitor your positions.</p>
+        <p>Automated trade copying has developed over many years, from systems that followed trading signals to tools that connect investor accounts with selected strategies. Modern copy services can make it easier to follow a trader, but they cannot remove market risk or ensure that your results will match theirs.</p>
+        <p>Before you begin, learn how the copying process works and what happens when the selected trader opens or closes a position. Understand the available allocation controls, any minimum balance requirements, and whether open positions remain in your account after you stop copying.</p>
+        <p>Copying is not a substitute for making informed decisions about your finances. Keep track of your account, consider diversifying your investments, and be prepared for periods of loss as well as gain.</p>
+        <p>Choose an allocation that suits your circumstances and make sure you understand the available controls. Market prices can change between accounts, and copied orders may execute at different prices or may not be filled in the same way.</p>
+        <p>Copy trading involves risk. You may lose some or all of the money allocated, and past performance is not a guarantee of future results. Only allocate funds you can afford to lose, and review your account and the relevant product terms regularly.</p>
+        <p>Once copying is set up, you can follow activity in your account and decide whether the approach continues to suit you. Stay informed and be ready to review your settings as market conditions change.</p>
+      </section>
+
+      <section>
+        <h2>WHO ARE THE EXPERTS</h2>
+        <p>Traders have their own methods, experience, and appetite for risk. Review the information available for each trader, including the instruments they trade, their strategy, and their performance over time. Performance history can be incomplete or change quickly, so it should not be the only factor in your decision.</p>
+      </section>
+
+      <section>
+        <h2>HOW DOES THIS WORK</h2>
+        <p>To start, select a trader, decide how much to allocate, and confirm the copy settings in your account. Once enabled, eligible trades can be mirrored automatically in proportion to your allocation. Your results may differ because of execution prices, available balance, market conditions, and the settings applied to your account.</p>
+        <p>You remain responsible for your own account. Check your open positions and available balance, and use the controls provided to change your allocation or stop copying. Stopping a copy may not automatically close all existing positions; review your account carefully and decide how to manage any positions that remain open.</p>
+        <p>Understand minimum balances, fees, and product rules before copying; never treat copied trades as guaranteed income.</p>
+        <p>When a trader closes a position, the corresponding copied position may also close according to your settings and execution conditions. You can review and adjust your allocation at any time using the controls available in your account.</p>
+      </section>
+
+    </article>
+  </main>
+
+  <footer class="bg-[#01001f] border-t border-white/10 py-7 text-[11px] text-gray-300">
+    <div class="copy-footer-inner mx-auto flex flex-col sm:flex-row items-start justify-between gap-6">
+      <div class="space-y-2">
+        <p><a href="tel:+13463030674" class="hover:text-white">☎ +1 (346) 303-0674</a></p>
+        <p><a href="mailto:synergyechotrades@gmail.com" class="hover:text-white">✉ synergyechotrades@gmail.com</a></p>
+        <p class="pt-1">© Synergy. All Rights Reserved.</p>
+      </div>
+      <div class="flex gap-10 sm:gap-12">
+        <div><h2 class="text-xs text-white mb-1">Top Instruments</h2><a href="tesla.html" class="block hover:text-white">Tesla</a><a href="apple.html" class="block hover:text-white">Apple</a><a href="nvidia.html" class="block hover:text-white">Nvidia</a><a href="microsoft.html" class="block hover:text-white">Microsoft</a></div>
+        <div><h2 class="text-xs text-white mb-1">Learn More</h2><a href="about-us.html" class="block hover:text-white">About Us</a><a href="what-is-leverage.html" class="block hover:text-white">What Is Leverage</a><a href="responsible-trading.html" class="block hover:text-white">Responsible Trading</a></div>
+        <div><h2 class="text-xs text-white mb-1">Privacy</h2><a href="cookie-policy.html" class="block hover:text-white">Cookie Policy</a><a href="privacy-policy.html" class="block hover:text-white">Privacy Policy</a><a href="terms-and-conditions.html" class="block hover:text-white">Terms &amp; Conditions</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const drawer = document.getElementById('site-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      const closeButton = document.getElementById('drawer-close');
+      const toggles = document.querySelectorAll('[data-menu-toggle]');
+
+      function setMenu(open) {
+        drawer.classList.toggle('is-open', open);
+        backdrop.classList.toggle('is-visible', open);
+        backdrop.hidden = !open;
+        drawer.setAttribute('aria-hidden', String(!open));
+        toggles.forEach(button => button.setAttribute('aria-expanded', String(open)));
+        document.body.classList.toggle('menu-open', open);
+        if (open) closeButton.focus();
+      }
+
+      toggles.forEach(button => button.addEventListener('click', () => setMenu(true)));
+      closeButton.addEventListener('click', () => setMenu(false));
+      backdrop.addEventListener('click', () => setMenu(false));
+      drawer.querySelectorAll('[data-menu-link]').forEach(link => link.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && drawer.classList.contains('is-open')) setMenu(false);
+      });
+    })();
+  </script>
+</body>
+</html>
