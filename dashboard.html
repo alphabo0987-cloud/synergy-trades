@@ -27,6 +27,15 @@
     .quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:18px 2px 13px}.outline-btn{height:51px;background:transparent;border:1px solid var(--accent);color:#46afc0;text-transform:uppercase;font-size:14px;letter-spacing:.2px}.outline-btn:hover{background:rgba(67,182,200,.1)}
     .btc-card{height:140px;background:#fff;border:1px solid #cbd5db;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow:hidden}.tradingview-widget-container{height:100%;width:100%}.tradingview-widget-container__widget{height:100%;width:100%}
     .trades-area{min-width:0;padding-top:1px}.trade-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;height:44px;margin:0 10px 14px}.trade-tab{border:0;border-bottom:2px solid transparent;background:transparent;color:#8b969e;font-size:14px}.trade-tab.active{border-bottom-color:#38aabd;color:#303a40;font-weight:600}.trade-tab .hourglass{font-size:19px;vertical-align:-2px;margin-right:7px}.empty-trades{height:98px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;color:#737b80;font-size:11px;letter-spacing:.2px}
+    .copied-trades-list,.active-copy-subs{display:grid;gap:8px;margin-top:10px}
+    .trade-item,.copy-sub-card{background:#fff;border:1px solid #e1e8ed;border-radius:9px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px}
+    .trade-item strong,.copy-sub-card strong{display:block;font-size:13px;color:#111827}
+    .trade-item small,.copy-sub-card small{color:#64748b}
+    .copy-sub-stop{border:1px solid #e11d48;background:transparent;color:#e11d48;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:600}
+    .copy-sub-stop:hover{background:rgba(225,29,72,.08)}
+    body.dark-mode .trade-item,body.dark-mode .copy-sub-card{background:#1b293c;border-color:#344256;color:#e2e8f0}
+    body.dark-mode .trade-item strong,body.dark-mode .copy-sub-card strong{color:#eef4fa}
+    body.dark-mode .trade-item small,body.dark-mode .copy-sub-card small{color:#94a3b8}
     .bottom-nav{position:fixed;bottom:0;left:0;right:0;height:calc(72px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(231,245,255,.97);backdrop-filter:blur(8px);display:grid;grid-template-columns:repeat(4,1fr);z-index:15;border-top:1px solid rgba(66,183,200,.14)}.nav-item{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#101820;font-size:14px}.nav-item svg{width:21px;height:21px;fill:currentColor}.nav-item.active{color:#3eafc0}
     
     .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:29;opacity:0;visibility:hidden;transition:.2s}.drawer{position:fixed;left:0;top:0;bottom:0;width:min(303px,88vw);background:#e7f5ff;z-index:30;padding:0;transform:translateX(-105%);transition:.25s;box-shadow:8px 0 28px rgba(0,0,0,.12);overflow-y:auto;color:#101820}.drawer.open{transform:translateX(0)}.drawer-backdrop.show{opacity:1;visibility:visible}.drawer-profile{height:170px;position:relative;display:flex;align-items:flex-end;padding:0 30px 24px;color:#fff;background:linear-gradient(145deg,rgba(10,40,80,.12),rgba(130,30,10,.32)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=80') center/cover}.drawer-avatar{position:absolute;top:31px;left:31px;width:65px;height:65px;border-radius:50%;background:#e8edf1;color:#aeb8c1;display:grid;place-items:center;border:3px solid rgba(255,255,255,.7)}.drawer-avatar svg{width:49px;height:49px;fill:currentColor}.drawer-user{font-size:14px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.4)}.drawer-language{padding:14px 16px 10px;font-size:17px;letter-spacing:.3px;color:#53616b}.drawer-links{padding:2px 0 24px}.drawer-link{height:48px;display:flex;align-items:center;gap:14px;padding:0 33px;color:#111820;text-decoration:none;font-size:14px;font-weight:500;border:0}.drawer-link:hover{background:rgba(53,174,193,.1);color:#249bad}.drawer-link svg{width:23px;height:23px;fill:currentColor;flex:none}.drawer-link .moon-icon{width:23px;height:23px}.drawer-language select{border:0;background:transparent;color:inherit;font:inherit;outline:none;max-width:100%}
@@ -445,6 +454,8 @@
         <button class="trade-tab" id="closedTab"><span class="hourglass">⌛</span>Closed</button>
       </div>
       <div class="empty-trades" id="tradeMessage">NO OPEN TRADES</div>
+      <div class="copied-trades-list" id="copiedTradesList"></div>
+      <div class="active-copy-subs" id="activeCopySubs"></div>
     </section>
   </main>
     <section class="user-wallet-panel" aria-label="Your wallets">
@@ -705,6 +716,23 @@
 
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal"><h3 id="modalTitle">Dashboard</h3><p id="modalText"></p><button class="modal-close" id="modalClose">Close</button></div>
+  </div>
+
+  <div class="modal-backdrop" id="copyModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
+    <div class="modal">
+      <h3 id="copyModalTitle">Copy Trader</h3>
+      <p id="copyModalSubtitle" style="margin:0 0 14px"></p>
+      <form id="copyAllocationForm">
+        <div class="fund-field"><label for="copyCurrency">Wallet Currency</label><select id="copyCurrency"><option value="USDT">USDT</option><option value="USD">USD</option></select></div>
+        <div class="fund-field"><label for="copyAmount">Allocation Amount</label><input id="copyAmount" type="number" min="1" step="any" placeholder="Enter amount to allocate" required></div>
+        <div class="fund-field"><label for="copyStopLoss">Stop Loss % (optional)</label><input id="copyStopLoss" type="number" min="1" max="100" step="1" placeholder="e.g. 25"></div>
+        <p id="copyModalFeedback" class="fund-feedback" aria-live="polite" style="margin:4px 0 10px"></p>
+        <div style="display:flex;gap:8px">
+          <button type="submit" id="copyConfirmBtn" class="modal-close" style="flex:1;margin-top:0">Start Copying</button>
+          <button type="button" id="copyCancelBtn" class="modal-close" style="margin-top:0;background:#64748b">Cancel</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script>
@@ -1272,10 +1300,13 @@
     document.getElementById('accountLogout').addEventListener('click',synergyLogout);
 
 
+    let activeTradeTab = 'open';
     document.querySelectorAll('.trade-tab').forEach(tab=>tab.addEventListener('click',()=>{
       document.querySelectorAll('.trade-tab').forEach(item=>item.classList.remove('active'));
       tab.classList.add('active');
-      document.getElementById('tradeMessage').textContent=tab.id==='openTab'?'NO OPEN TRADES':'NO CLOSED TRADES';
+      activeTradeTab = tab.id === 'openTab' ? 'open' : 'closed';
+      if (typeof renderCopiedTrades === 'function') renderCopiedTrades();
+      else document.getElementById('tradeMessage').textContent=tab.id==='openTab'?'NO OPEN TRADES':'NO CLOSED TRADES';
     }));
     function showSection(section){
       const key=section.toLowerCase();
@@ -1479,20 +1510,142 @@
 
 
     // My Traders: edit image paths and verified performance figures in this array.
-    const myTraders = [
-      {name:'Juan Pablo Vieira', image:'images/juan-pablo-vieira.jpg', bio:'Juan Pablo Vieira is a Colombian financial trader, educator, and the founder of JP Tactical Trading. He is widely known in Colombia for winning top trader recognition from the Bolsa de Valores de Colombia (BVC) and for appearing in media commentary on financial markets and currency movements.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'—'},
-      {name:'Augusto Backes', image:'images/augusto-backes.jpg', bio:'Augusto Backes is an investor, content creator, and YouTuber known primarily for daily market analysis on cryptocurrencies, U.S. stocks, and macroeconomics.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'—'},
-      {name:'Kathy Lien', image:'images/kathy-lien.jpg', bio:'Kathy Lien is a trader, market strategist, and published author known for her work in foreign exchange (FX) and global macro markets.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'—'},
-      {name:'Anthony Pompliano', image:'images/anthony-pompliano.jpg', bio:'Anthony Pompliano, also known as “Pomp,” is an American entrepreneur, investor, author, and financial-media host focused on Bitcoin, technology, AI, and finance.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'—'},
-      {name:'Christopher John Mackay', image:'images/christopher-mackay.jpg', bio:'Christopher John Mackay is an Australian investor and business executive who serves as Portfolio Manager and Executive Director Investments & Capital at MFF Capital Investments Limited and as a Director of SGH Ltd.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'—'},
-      {name:'Sergei Sergienko', image:'images/sergei-sergienko.jpg', bio:'Sergei Sergienko is a Russian-born Australian entrepreneur, cryptocurrency investor, and tech executive best known as the founder and CEO of Chrono.tech.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'—'},
-      {name:'Alistair “Ali” Crooks', image:'images/alistair-crooks.jpg', bio:'Alistair “Ali” Crooks is a UK-based trader, FCA-regulated money manager, and trading coach who has traded financial markets since 2002 and founded Traders Support Club.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'—'},
-      {name:'Jason Graystone', image:'images/jason-graystone.jpg', bio:'Jason Graystone is a British entrepreneur, investor, currency/forex trader, author, and podcast host based in the Greater London area.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'—'},
-      {name:'Martin Luk', image:'images/martin-luk.jpg', bio:'Martin Luk is a Hong Kong-based trader known for momentum and pullback trading in U.S. stocks. He placed first in the Stock Division of the 2025 U.S. Investing Championship, with a reported 969.8% return.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'—'},
-      {name:'Waqar Zaka', image:'images/waqar-zaka.jpg', bio:'Waqar Zaka is a Pakistani television host, media entrepreneur, and cryptocurrency trader. Since 2016, he has focused heavily on cryptocurrency education, futures trading, and blockchain technology, building a multi-million follower base across YouTube and Facebook.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'—'}
+    const fallbackTraders = [
+      {id:null, slug:'juan-pablo-vieira', name:'Juan Pablo Vieira', image:'images/juan-pablo-vieira.jpg', bio:'Juan Pablo Vieira is a Colombian financial trader, educator, and the founder of JP Tactical Trading. He is widely known in Colombia for winning top trader recognition from the Bolsa de Valores de Colombia (BVC) and for appearing in media commentary on financial markets and currency movements.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'augusto-backes', name:'Augusto Backes', image:'images/augusto-backes.jpg', bio:'Augusto Backes is an investor, content creator, and YouTuber known primarily for daily market analysis on cryptocurrencies, U.S. stocks, and macroeconomics.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'kathy-lien', name:'Kathy Lien', image:'images/kathy-lien.jpg', bio:'Kathy Lien is a trader, market strategist, and published author known for her work in foreign exchange (FX) and global macro markets.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'anthony-pompliano', name:'Anthony Pompliano', image:'images/anthony-pompliano.jpg', bio:'Anthony Pompliano, also known as “Pomp,” is an American entrepreneur, investor, author, and financial-media host focused on Bitcoin, technology, AI, and finance.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'christopher-mackay', name:'Christopher John Mackay', image:'images/christopher-mackay.jpg', bio:'Christopher John Mackay is an Australian investor and business executive who serves as Portfolio Manager and Executive Director Investments & Capital at MFF Capital Investments Limited and as a Director of SGH Ltd.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'sergei-sergienko', name:'Sergei Sergienko', image:'images/sergei-sergienko.jpg', bio:'Sergei Sergienko is a Russian-born Australian entrepreneur, cryptocurrency investor, and tech executive best known as the founder and CEO of Chrono.tech.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'alistair-crooks', name:'Alistair “Ali” Crooks', image:'images/alistair-crooks.jpg', bio:'Alistair “Ali” Crooks is a UK-based trader, FCA-regulated money manager, and trading coach who has traded financial markets since 2002 and founded Traders Support Club.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'jason-graystone', name:'Jason Graystone', image:'images/jason-graystone.jpg', bio:'Jason Graystone is a British entrepreneur, investor, currency/forex trader, author, and podcast host based in the Greater London area.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'martin-luk', name:'Martin Luk', image:'images/martin-luk.jpg', bio:'Martin Luk is a Hong Kong-based trader known for momentum and pullback trading in U.S. stocks. He placed first in the Stock Division of the 2025 U.S. Investing Championship, with a reported 969.8% return.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'waqar-zaka', name:'Waqar Zaka', image:'images/waqar-zaka.jpg', bio:'Waqar Zaka is a Pakistani television host, media entrepreneur, and cryptocurrency trader. Since 2016, he has focused heavily on cryptocurrency education, futures trading, and blockchain technology, building a multi-million follower base across YouTube and Facebook.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'}
     ];
-    document.getElementById('copyTradingList').innerHTML=myTraders.map((trader,index)=>`<article class="copy-profile-row"><img src="${trader.image}" alt="${trader.name}" onerror="this.style.visibility='hidden'"><div class="copy-profile-name">${trader.name}<br><small style="color:#7b8790">Trader</small></div><div class="copy-stat"><strong>${trader.winRate||'—'}</strong><small>Win Rate</small></div><div class="copy-stat"><strong>${trader.followers||'—'}</strong><small>Followers</small></div><div class="copy-stat"><strong>${trader.profitShare||'20%'}</strong><small>Profit Share</small></div><button class="copy-action" data-copy-index="${index}">▣ &nbsp; Copy</button></article>`).join('');
-    document.getElementById('copyTradingList').addEventListener('click',e=>{const b=e.target.closest('[data-copy-index]');if(!b)return;const t=myTraders[Number(b.dataset.copyIndex)];showModal('Copy Trading',`Copy trading for ${t.name} will be available after the trading backend is connected.`);});
+    let myTraders = [...fallbackTraders];
+    let activeSubscriptions = [];
+    let userCopiedTrades = [];
+    let selectedCopyTrader = null;
+
+    function renderCopyTradingLists() {
+      document.getElementById('copyTradingList').innerHTML=myTraders.map((trader,index)=>`<article class="copy-profile-row"><img src="${trader.image}" alt="${trader.name}" onerror="this.style.visibility='hidden'"><div class="copy-profile-name">${trader.name}<br><small style="color:#7b8790">Trader</small></div><div class="copy-stat"><strong>${trader.winRate||'—'}</strong><small>Win Rate</small></div><div class="copy-stat"><strong>${trader.followers||'—'}</strong><small>Followers</small></div><div class="copy-stat"><strong>${trader.profitShare||'20%'}</strong><small>Profit Share</small></div><button class="copy-action" data-copy-index="${index}">▣ &nbsp; Copy</button></article>`).join('');
+    }
+    function renderCopiedTrades() {
+      const msgEl = document.getElementById('tradeMessage');
+      const listEl = document.getElementById('copiedTradesList');
+      const subsEl = document.getElementById('activeCopySubs');
+      const filtered = userCopiedTrades.filter(t => (t.status || 'open') === activeTradeTab);
+      msgEl.style.display = filtered.length ? 'none' : 'flex';
+      msgEl.textContent = activeTradeTab === 'open' ? 'NO OPEN TRADES' : 'NO CLOSED TRADES';
+      listEl.innerHTML = filtered.map(t => {
+        const pnl = Number(t.pnl || 0);
+        const pnlColor = pnl >= 0 ? '#159b42' : '#e34c59';
+        const traderName = myTraders.find(tr => tr.id === t.trader_id)?.name || 'Master Trader';
+        return `<div class="trade-item"><div><strong>${safeText(t.symbol)} · ${safeText(String(t.side || '').toUpperCase())}</strong><small>${safeText(traderName)} · Entry $${Number(t.entry_price).toLocaleString()}</small></div><div style="text-align:right"><strong>$${Number(t.amount).toFixed(2)}</strong><small style="color:${pnlColor}">${t.status === 'closed' ? (pnl >= 0 ? '+' : '') + '$' + pnl.toFixed(2) : 'OPEN'}</small></div></div>`;
+      }).join('');
+      subsEl.innerHTML = activeSubscriptions.filter(s => s.status === 'active').map(s => {
+        const traderName = myTraders.find(tr => tr.id === s.trader_id)?.name || 'Master Trader';
+        return `<div class="copy-sub-card"><div><strong>Copying ${safeText(traderName)}</strong><small>Allocated: ${Number(s.allocated_amount).toFixed(2)} ${safeText(s.currency_code)} · Equity: ${Number(s.current_equity).toFixed(2)} ${safeText(s.currency_code)}</small></div><button type="button" class="copy-sub-stop" data-stop-sub="${safeText(s.id)}">Stop</button></div>`;
+      }).join('');
+      const activeCount = activeSubscriptions.filter(s => s.status === 'active').length;
+      const myTradersBtn = document.getElementById('myTraders');
+      if (myTradersBtn) myTradersBtn.textContent = `MY TRADERS (${activeCount})`;
+    }
+    const copyModalBackdrop = document.getElementById('copyModalBackdrop');
+    function openCopyModal(trader) {
+      if (!trader) return;
+      if (!trader.id) {
+        showModal('Copy Trading Setup Required', `Run the Supabase copy_trading migration first so ${trader.name} has a live trader record.`);
+        return;
+      }
+      selectedCopyTrader = trader;
+      document.getElementById('copyModalTitle').textContent = `Copy ${trader.name}`;
+      document.getElementById('copyModalSubtitle').textContent = `Profit share: ${trader.profitShare || '20%'}. Mirrored trades execute proportionally to your allocation.`;
+      document.getElementById('copyAmount').value = '';
+      document.getElementById('copyStopLoss').value = '';
+      document.getElementById('copyModalFeedback').textContent = '';
+      copyModalBackdrop.classList.add('show');
+    }
+    document.getElementById('copyCancelBtn').addEventListener('click', () => copyModalBackdrop.classList.remove('show'));
+    copyModalBackdrop.addEventListener('click', e => { if (e.target === copyModalBackdrop) copyModalBackdrop.classList.remove('show'); });
+    document.getElementById('copyAllocationForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!selectedCopyTrader?.id) return;
+      const btn = document.getElementById('copyConfirmBtn');
+      const fb = document.getElementById('copyModalFeedback');
+      const amount = Number(document.getElementById('copyAmount').value);
+      const currency = document.getElementById('copyCurrency').value;
+      const slRaw = document.getElementById('copyStopLoss').value.trim();
+      const stopLoss = slRaw ? Number(slRaw) : null;
+      if (!Number.isFinite(amount) || amount <= 0) { fb.textContent = 'Enter a valid allocation amount.'; return; }
+      btn.disabled = true; btn.textContent = 'Starting…'; fb.textContent = '';
+      try {
+        const { data, error } = await synergySupabase.rpc('start_copy_trading', {
+          p_trader_id: selectedCopyTrader.id,
+          p_amount: amount,
+          p_currency: currency,
+          p_stop_loss_pct: stopLoss,
+          p_idempotency_key: crypto.randomUUID()
+        });
+        if (error) throw error;
+        copyModalBackdrop.classList.remove('show');
+        showModal('Copy Trading Active', `Allocated ${amount} ${currency} to ${selectedCopyTrader.name}.`);
+        await Promise.all([loadCopyTradingData(), loadAuthenticatedWallets()]);
+      } catch (err) {
+        fb.textContent = err.message || 'Could not start copy trading.';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Start Copying';
+      }
+    });
+    document.getElementById('activeCopySubs').addEventListener('click', async e => {
+      const btn = e.target.closest('[data-stop-sub]');
+      if (!btn) return;
+      const subId = btn.dataset.stopSub;
+      btn.disabled = true; btn.textContent = 'Stopping…';
+      try {
+        const { data, error } = await synergySupabase.rpc('stop_copy_trading', {
+          p_subscription_id: subId,
+          p_idempotency_key: crypto.randomUUID()
+        });
+        if (error) throw error;
+        showModal('Copy Trading Stopped', `Settled ${Number(data?.payout || 0).toFixed(2)} ${data?.currency || 'USDT'} back to your wallet.`);
+        await Promise.all([loadCopyTradingData(), loadAuthenticatedWallets()]);
+      } catch (err) {
+        showModal('Unable to Stop', err.message || 'Could not stop copy trading.');
+        btn.disabled = false; btn.textContent = 'Stop';
+      }
+    });
+    async function loadCopyTradingData() {
+      try {
+        const [trRes, subRes, tradesRes] = await Promise.all([
+          synergySupabase.from('traders').select('*').eq('active', true).order('name'),
+          synergySupabase.from('copy_subscriptions').select('*').eq('user_id', authenticatedUser.id).order('created_at', { ascending: false }),
+          synergySupabase.from('copied_trades').select('*').eq('user_id', authenticatedUser.id).order('opened_at', { ascending: false }).limit(100)
+        ]);
+        if (!trRes.error && trRes.data?.length) {
+          myTraders = trRes.data.map(t => ({
+            id: t.id,
+            slug: t.slug,
+            name: t.name,
+            image: t.image_url || `images/${t.slug}.jpg`,
+            bio: t.bio || '',
+            trades: String(t.trades_count ?? 0),
+            wins: String(t.wins_count ?? 0),
+            losses: String(t.losses_count ?? 0),
+            followers: String(t.followers_count ?? 0),
+            winRate: t.trades_count > 0 ? `${Number(t.win_rate).toFixed(1)}%` : '—',
+            profitShare: `${Number(t.profit_share_pct ?? 20)}%`
+          }));
+        }
+        if (!subRes.error) activeSubscriptions = subRes.data || [];
+        if (!tradesRes.error) userCopiedTrades = tradesRes.data || [];
+      } catch (_) {}
+      renderCopyTradingLists();
+      renderTraders(document.getElementById('traderSearch')?.value || '');
+      renderCopiedTrades();
+    }
+    loadCopyTradingData();
+    document.getElementById('copyTradingList').addEventListener('click',e=>{const b=e.target.closest('[data-copy-index]');if(!b)return;openCopyModal(myTraders[Number(b.dataset.copyIndex)]);});
 
     const tradersList = document.getElementById('tradersList');
     function renderTraders(query='') {
@@ -1538,13 +1691,13 @@
     document.getElementById('traderSearch').addEventListener('input',e=>renderTraders(e.target.value));
     tradersList.addEventListener('click',e=>{
       const copyButton=e.target.closest('[data-copy-trader]');
-      if(copyButton){e.stopPropagation();showModal('Copy Trading',`Copy trading for ${copyButton.dataset.copyTrader} will be available after the copy-trading backend is connected.`);return;}
+      if(copyButton){e.stopPropagation();openCopyModal(myTraders.find(tr=>tr.name===copyButton.dataset.copyTrader));return;}
       const card=e.target.closest('[data-trader-name]');
       if(card) openTraderProfile(card.dataset.traderName);
     });
     document.getElementById('tradersBackToTrading').addEventListener('click',()=>showSection('Trading'));
     document.getElementById('traderDetailBack').addEventListener('click',()=>showOnlyPage('myTradersPage'));
-    document.getElementById('detailCopyButton').addEventListener('click',e=>showModal('Copy Trading',`Copy trading for ${e.currentTarget.dataset.copyTrader} will be available after the copy-trading backend is connected.`));
+    document.getElementById('detailCopyButton').addEventListener('click',e=>openCopyModal(myTraders.find(tr=>tr.name===e.currentTarget.dataset.copyTrader)));
 
     renderTraders();
 
