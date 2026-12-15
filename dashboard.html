@@ -36,6 +36,19 @@
     body.dark-mode .trade-item,body.dark-mode .copy-sub-card{background:#1b293c;border-color:#344256;color:#e2e8f0}
     body.dark-mode .trade-item strong,body.dark-mode .copy-sub-card strong{color:#eef4fa}
     body.dark-mode .trade-item small,body.dark-mode .copy-sub-card small{color:#94a3b8}
+    .trade-exec-card{background:#fff;border:1px solid #d8e0e5;border-radius:8px;padding:18px;margin-top:16px}
+    .trade-mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+    .trade-mode-btn{height:38px;border:1px solid #d5dce2;border-radius:6px;background:transparent;color:#66737d;font-size:12px;font-weight:600}
+    .trade-mode-btn.active{background:#0ea5e9;border-color:#0ea5e9;color:#fff}
+    .trade-exec-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+    .trade-exec-field label{display:block;font-size:11px;color:#66737d;margin-bottom:5px}
+    .trade-exec-field input,.trade-exec-field select{width:100%;height:40px;border:1px solid #d5dce2;border-radius:6px;padding:0 10px;background:#fff;color:#111827}
+    .trade-side-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .trade-buy-btn{height:42px;border:0;border-radius:6px;background:#16a34a;color:#fff;font-weight:600}
+    .trade-sell-btn{height:42px;border:0;border-radius:6px;background:#dc2626;color:#fff;font-weight:600}
+    body.dark-mode .trade-exec-card{background:#1b293c;border-color:#344256;color:#eef4fa}
+    body.dark-mode .trade-exec-field label{color:#94a3b8}
+    body.dark-mode .trade-exec-field input,body.dark-mode .trade-exec-field select{background:#172235;border-color:#344256;color:#eef4fa}
     .bottom-nav{position:fixed;bottom:0;left:0;right:0;height:calc(72px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(231,245,255,.97);backdrop-filter:blur(8px);display:grid;grid-template-columns:repeat(4,1fr);z-index:15;border-top:1px solid rgba(66,183,200,.14)}.nav-item{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#101820;font-size:14px}.nav-item svg{width:21px;height:21px;fill:currentColor}.nav-item.active{color:#3eafc0}
     
     .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:29;opacity:0;visibility:hidden;transition:.2s}.drawer{position:fixed;left:0;top:0;bottom:0;width:min(303px,88vw);background:#e7f5ff;z-index:30;padding:0;transform:translateX(-105%);transition:.25s;box-shadow:8px 0 28px rgba(0,0,0,.12);overflow-y:auto;color:#101820}.drawer.open{transform:translateX(0)}.drawer-backdrop.show{opacity:1;visibility:visible}.drawer-profile{height:170px;position:relative;display:flex;align-items:flex-end;padding:0 30px 24px;color:#fff;background:linear-gradient(145deg,rgba(10,40,80,.12),rgba(130,30,10,.32)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=80') center/cover}.drawer-avatar{position:absolute;top:31px;left:31px;width:65px;height:65px;border-radius:50%;background:#e8edf1;color:#aeb8c1;display:grid;place-items:center;border:3px solid rgba(255,255,255,.7)}.drawer-avatar svg{width:49px;height:49px;fill:currentColor}.drawer-user{font-size:14px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.4)}.drawer-language{padding:14px 16px 10px;font-size:17px;letter-spacing:.3px;color:#53616b}.drawer-links{padding:2px 0 24px}.drawer-link{height:48px;display:flex;align-items:center;gap:14px;padding:0 33px;color:#111820;text-decoration:none;font-size:14px;font-weight:500;border:0}.drawer-link:hover{background:rgba(53,174,193,.1);color:#249bad}.drawer-link svg{width:23px;height:23px;fill:currentColor;flex:none}.drawer-link .moon-icon{width:23px;height:23px}.drawer-language select{border:0;background:transparent;color:inherit;font:inherit;outline:none;max-width:100%}
@@ -549,6 +562,24 @@
         <div class="chart-ranges" aria-label="Chart time range"><button class="chart-range active" data-range="1D">1D</button><button class="chart-range" data-range="1W">1W</button><button class="chart-range" data-range="1M">1M</button><button class="chart-range" data-range="3M">3M</button><button class="chart-range" data-range="1Y">1Y</button><button class="chart-range" data-range="ALL">All</button></div>
         <div class="asset-tv-chart" id="assetTvChart"><div class="market-status">Chart loads from TradingView when an internet connection is available.</div></div>
       </div>
+      <div class="trade-exec-card" aria-label="Execute trade">
+        <div class="trade-mode-tabs">
+          <button type="button" class="trade-mode-btn active" data-trade-mode="timed">TIMED</button>
+          <button type="button" class="trade-mode-btn" data-trade-mode="untimed">UNTIMED</button>
+        </div>
+        <div class="trade-exec-grid">
+          <div class="trade-exec-field"><label for="tradeAmountUsd">Amount (USD)</label><input id="tradeAmountUsd" type="number" min="1" step="any" placeholder="100.00"></div>
+          <div class="trade-exec-field"><label for="tradeLeverage">Leverage</label><select id="tradeLeverage"><option value="1">1x</option><option value="5">5x</option><option value="10">10x</option><option value="25" selected>25x</option><option value="50">50x</option><option value="100">100x</option></select></div>
+          <div class="trade-exec-field" id="tradeDurationWrap"><label for="tradeDuration">Time (Minutes)</label><input id="tradeDuration" type="number" min="1" max="1440" value="5" placeholder="5"></div>
+          <div class="trade-exec-field" id="tradeTpWrap" style="display:none"><label for="tradeTakeProfit">Take Profit (USD)</label><input id="tradeTakeProfit" type="number" min="0" step="any" placeholder="Optional"></div>
+          <div class="trade-exec-field" id="tradeSlWrap" style="display:none"><label for="tradeStopLoss">Stop Loss (USD)</label><input id="tradeStopLoss" type="number" min="0" step="any" placeholder="Optional"></div>
+        </div>
+        <div class="trade-side-btns">
+          <button type="button" class="trade-buy-btn" id="tradeBuyBtn">BUY</button>
+          <button type="button" class="trade-sell-btn" id="tradeSellBtn">SELL</button>
+        </div>
+        <p class="fund-feedback" id="tradeExecFeedback" aria-live="polite" style="margin:10px 0 0"></p>
+      </div>
     </div>
   </section>
 
@@ -660,7 +691,42 @@
     <button class="deposit-add" id="depositAdd" aria-label="Add deposit">+</button>
   </section>
   <section class="section-page" id="withdrawalsPage" aria-label="Withdrawals">
-    <div class="menu-page"><h1 class="menu-page-title">Withdrawals</h1><form class="withdraw-card" id="withdrawForm"><h2 style="text-align:center;font-size:22px;font-weight:400;margin:0 0 24px">Request Withdrawal</h2><label for="withdrawAccount">Select account</label><select id="withdrawAccount"><option>Trading Balance</option><option>Holding Balance</option><option>Staking Balance</option></select><label for="withdrawAmount">Amount (USD)</label><input id="withdrawAmount" type="number" min="0" step="any" placeholder="Enter amount" required><label for="withdrawWallet">Wallet address</label><input id="withdrawWallet" type="text" placeholder="Enter your crypto wallet address" required><p class="withdraw-info">Withdrawal requests are subject to account verification and processing. No funds are transferred by this demo form.</p><button class="menu-primary" type="submit">SUBMIT WITHDRAWAL REQUEST</button><p class="payment-feedback" id="withdrawFeedback" aria-live="polite"></p></form></div>
+    <div class="menu-page">
+      <h1 class="menu-page-title">Withdrawals</h1>
+      <form class="withdraw-card" id="withdrawForm">
+        <h2 style="text-align:center;font-size:22px;font-weight:400;margin:0 0 24px">Request Withdrawal</h2>
+        <label for="withdrawMethod">Withdrawal method</label>
+        <select id="withdrawMethod">
+          <option value="Crypto">Crypto</option>
+          <option value="Bank">Bank</option>
+          <option value="PayPal">PayPal</option>
+          <option value="CashApp">CashApp</option>
+          <option value="GCash">GCash</option>
+          <option value="Bank (ACH)">Bank (ACH)</option>
+          <option value="Bank (Swift)">Bank (Swift)</option>
+        </select>
+        <label for="withdrawAccount">Select account</label>
+        <select id="withdrawAccount">
+          <option>Trading Profit Balance</option>
+          <option>Trading Deposit Balance</option>
+          <option>Holding Balance</option>
+          <option>Mining Balance</option>
+          <option>Staking Balance</option>
+          <option>Referral Balance</option>
+        </select>
+        <label for="withdrawAmount">Amount (USD)</label>
+        <input id="withdrawAmount" type="number" min="1" step="any" placeholder="Enter amount" required>
+        <div id="withdrawMethodFields">
+          <label for="withdrawWallet">Wallet address</label>
+          <input id="withdrawWallet" type="text" placeholder="Enter your crypto wallet address" required>
+        </div>
+        <p class="withdraw-info">Withdrawal requests are subject to account verification and administrator review.</p>
+        <button class="menu-primary" type="submit">SUBMIT WITHDRAWAL REQUEST</button>
+        <p class="payment-feedback" id="withdrawFeedback" aria-live="polite"></p>
+      </form>
+      <h2 style="font-size:17px;margin:28px 0 10px">Recent withdrawal requests</h2>
+      <div class="history-list" id="userWithdrawalsList"><div class="user-wallet-empty">NO WITHDRAWAL YET</div></div>
+    </div>
   </section>
   <section class="section-page" id="copyTradingPage" aria-label="Copy Trading">
     <div class="menu-page"><h1 class="menu-page-title">Copy Trading</h1><div class="copy-page-list" id="copyTradingList"></div></div>
@@ -1454,14 +1520,38 @@
     document.getElementById('copyWalletAddress').addEventListener('click',async()=>{const address=document.getElementById('demoWalletAddress').textContent;try{await navigator.clipboard.writeText(address);document.getElementById('walletFeedback').textContent='Address copied.';}catch(e){document.getElementById('walletFeedback').textContent='Copy is unavailable in this browser.';}});
     document.getElementById('paymentProof').addEventListener('change',e=>{document.getElementById('walletFeedback').textContent=e.target.files.length?`Selected file: ${e.target.files[0].name}.`:'';});
     document.getElementById('waitConfirmation').addEventListener('click',()=>{document.getElementById('walletFeedback').textContent='Awaiting payment confirmation.';});
+    const withdrawMethodFieldTemplates={
+      'Crypto':'<label for="withdrawWallet">Wallet address</label><input id="withdrawWallet" type="text" placeholder="Enter your crypto wallet address" required>',
+      'Bank':'<label for="withdrawWallet">Bank name, account name &amp; account number</label><input id="withdrawWallet" type="text" placeholder="Bank name · Account name · Account number" required>',
+      'PayPal':'<label for="withdrawWallet">PayPal email</label><input id="withdrawWallet" type="email" placeholder="you@example.com" required>',
+      'CashApp':'<label for="withdrawWallet">CashApp $Cashtag</label><input id="withdrawWallet" type="text" placeholder="$cashtag" required>',
+      'GCash':'<label for="withdrawWallet">GCash account name &amp; number</label><input id="withdrawWallet" type="text" placeholder="Name · 09XXXXXXXXX" required>',
+      'Bank (ACH)':'<label for="withdrawWallet">ACH routing &amp; account number</label><input id="withdrawWallet" type="text" placeholder="Routing # · Account # · Bank name" required>',
+      'Bank (Swift)':'<label for="withdrawWallet">IBAN / Account # &amp; SWIFT/BIC code</label><input id="withdrawWallet" type="text" placeholder="IBAN · SWIFT/BIC · Bank name" required>'
+    };
+    document.getElementById('withdrawMethod').addEventListener('change',e=>{
+      document.getElementById('withdrawMethodFields').innerHTML=withdrawMethodFieldTemplates[e.target.value]||withdrawMethodFieldTemplates.Crypto;
+    });
+    async function loadUserWithdrawals(){
+      const list=document.getElementById('userWithdrawalsList');
+      if(!list)return;
+      try{
+        const {data,error}=await synergySupabase.from('withdrawals').select('*').eq('user_id',authenticatedUser.id).order('created_at',{ascending:false}).limit(25);
+        if(error)throw error;
+        if(!data?.length){list.innerHTML='<div class="user-wallet-empty">NO WITHDRAWAL YET</div>';return;}
+        list.innerHTML=data.map(w=>`<div class="history-row"><div class="history-date">${safeText(new Date(w.created_at).toLocaleDateString())}</div><div class="history-description"><strong>${safeText(w.source_account)} · ${Number(w.amount).toFixed(2)} ${safeText(w.currency_code)}</strong><br><small>${safeText(w.destination_address)}</small></div><div class="history-status">${safeText(String(w.status).toUpperCase())}</div></div>`).join('');
+      }catch(_){}
+    }
+    loadUserWithdrawals();
     document.getElementById('withdrawForm').addEventListener('submit',async e=>{
       e.preventDefault();
+      const method=document.getElementById('withdrawMethod').value;
       const amount=Number(document.getElementById('withdrawAmount').value);
       const address=document.getElementById('withdrawWallet').value.trim();
-      const account=document.getElementById('withdrawAccount').value;
+      const account=`${document.getElementById('withdrawAccount').value} (${method})`;
       const fb=document.getElementById('withdrawFeedback');
       if(!Number.isFinite(amount)||amount<=0){fb.textContent='Enter an amount greater than zero.';return;}
-      if(address.length<8){fb.textContent='Enter a valid destination wallet address.';return;}
+      if(address.length<4){fb.textContent='Enter valid destination details.';return;}
       fb.textContent='Submitting withdrawal request…';
       try{
         const {error}=await synergySupabase.rpc('request_withdrawal',{
@@ -1472,13 +1562,56 @@
           p_idempotency_key:crypto.randomUUID()
         });
         if(error)throw error;
-        fb.textContent=`Withdrawal request for ${amount} USDT submitted (status: pending).`;
+        fb.textContent=`Withdrawal request for ${amount} USDT via ${method} submitted (status: pending).`;
         document.getElementById('withdrawForm').reset();
-        await loadAuthenticatedWallets();
+        await Promise.all([loadAuthenticatedWallets(),loadUserWithdrawals()]);
       }catch(err){
         fb.textContent=err.message||'Could not submit withdrawal request.';
       }
     });
+
+    let activeTradeMode='timed';
+    document.querySelectorAll('.trade-mode-btn').forEach(btn=>btn.addEventListener('click',()=>{
+      activeTradeMode=btn.dataset.tradeMode;
+      document.querySelectorAll('.trade-mode-btn').forEach(b=>b.classList.toggle('active',b===btn));
+      const timed=activeTradeMode==='timed';
+      document.getElementById('tradeDurationWrap').style.display=timed?'block':'none';
+      document.getElementById('tradeTpWrap').style.display=timed?'none':'block';
+      document.getElementById('tradeSlWrap').style.display=timed?'none':'block';
+    }));
+    async function submitDirectTrade(side){
+      const fb=document.getElementById('tradeExecFeedback');
+      const amount=Number(document.getElementById('tradeAmountUsd').value);
+      const leverage=Number(document.getElementById('tradeLeverage').value)||25;
+      const duration=Number(document.getElementById('tradeDuration').value)||5;
+      const tpRaw=document.getElementById('tradeTakeProfit').value.trim();
+      const slRaw=document.getElementById('tradeStopLoss').value.trim();
+      if(!Number.isFinite(amount)||amount<=0){fb.textContent='Enter a trade amount greater than zero.';return;}
+      fb.textContent=`Submitting ${side.toUpperCase()} order…`;
+      try{
+        const {error}=await synergySupabase.rpc('place_user_trade',{
+          p_symbol:activeMarketCoin?.symbol||'BTCUSD',
+          p_side:side,
+          p_mode:activeTradeMode,
+          p_amount:amount,
+          p_leverage:leverage,
+          p_duration_minutes:activeTradeMode==='timed'?duration:null,
+          p_take_profit:activeTradeMode==='untimed'&&tpRaw?Number(tpRaw):null,
+          p_stop_loss:activeTradeMode==='untimed'&&slRaw?Number(slRaw):null,
+          p_entry_price:Number(activeMarketCoin?.price)||null,
+          p_currency:'USDT',
+          p_idempotency_key:crypto.randomUUID()
+        });
+        if(error)throw error;
+        fb.textContent=`${side.toUpperCase()} ${activeMarketCoin?.symbol||'BTCUSD'} order opened for $${amount.toFixed(2)}.`;
+        document.getElementById('tradeAmountUsd').value='';
+        await Promise.all([loadCopyTradingData(),loadAuthenticatedWallets()]);
+      }catch(err){
+        fb.textContent=err.message||'Could not place trade.';
+      }
+    }
+    document.getElementById('tradeBuyBtn').addEventListener('click',()=>submitDirectTrade('buy'));
+    document.getElementById('tradeSellBtn').addEventListener('click',()=>submitDirectTrade('sell'));
 
 
 
@@ -1694,10 +1827,11 @@
     });
     async function loadCopyTradingData() {
       try {
-        const [trRes, subRes, tradesRes] = await Promise.all([
+        const [trRes, subRes, tradesRes, directRes] = await Promise.all([
           synergySupabase.from('traders').select('*').eq('active', true).order('name'),
           synergySupabase.from('copy_subscriptions').select('*').eq('user_id', authenticatedUser.id).order('created_at', { ascending: false }),
-          synergySupabase.from('copied_trades').select('*').eq('user_id', authenticatedUser.id).order('opened_at', { ascending: false }).limit(100)
+          synergySupabase.from('copied_trades').select('*').eq('user_id', authenticatedUser.id).order('opened_at', { ascending: false }).limit(100),
+          synergySupabase.from('user_trades').select('*').eq('user_id', authenticatedUser.id).order('opened_at', { ascending: false }).limit(100)
         ]);
         if (!trRes.error && trRes.data?.length) {
           myTraders = trRes.data.map(t => ({
@@ -1715,7 +1849,14 @@
           }));
         }
         if (!subRes.error) activeSubscriptions = subRes.data || [];
-        if (!tradesRes.error) userCopiedTrades = tradesRes.data || [];
+        const copied = !tradesRes.error && tradesRes.data ? tradesRes.data : [];
+        const direct = !directRes.error && directRes.data ? directRes.data.map(d => ({
+          ...d,
+          amount: d.amount_usd,
+          entry_price: d.entry_price || 0,
+          trader_id: null
+        })) : [];
+        userCopiedTrades = [...copied, ...direct].sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at));
       } catch (_) {}
       renderCopyTradingLists();
       renderTraders(document.getElementById('traderSearch')?.value || '');
