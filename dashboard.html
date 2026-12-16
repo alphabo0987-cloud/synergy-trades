@@ -732,6 +732,16 @@
       // Supabase persists the session in this browser; refreshing keeps the user signed in.
       document.body.style.visibility = 'visible';
 
+      if (window.location.hash === '#plans') {
+        showSection('Plans');
+      }
+
+      window.addEventListener('hashchange', () => {
+        if (window.location.hash === '#plans') {
+          showSection('Plans');
+        }
+      });
+
       async function synergyLogout() {
         const { error } = await synergySupabase.auth.signOut();
         if (error) {
