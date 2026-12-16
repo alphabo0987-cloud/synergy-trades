@@ -52,6 +52,7 @@
     .bottom-nav{position:fixed;bottom:0;left:0;right:0;height:calc(72px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);background:rgba(231,245,255,.97);backdrop-filter:blur(8px);display:grid;grid-template-columns:repeat(4,1fr);z-index:15;border-top:1px solid rgba(66,183,200,.14)}.nav-item{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#101820;font-size:15.8px}.nav-item svg{width:21px;height:21px;fill:currentColor}.nav-item.active{color:#3eafc0}
     
     .drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:29;opacity:0;visibility:hidden;transition:.2s}.drawer{position:fixed;left:0;top:0;bottom:0;width:min(303px,88vw);background:#e7f5ff;z-index:30;padding:0;transform:translateX(-105%);transition:.25s;box-shadow:8px 0 28px rgba(0,0,0,.12);overflow-y:auto;color:#101820}.drawer.open{transform:translateX(0)}.drawer-backdrop.show{opacity:1;visibility:visible}.drawer-profile{height:170px;position:relative;display:flex;align-items:flex-end;padding:0 30px 24px;color:#fff;background:linear-gradient(145deg,rgba(10,40,80,.12),rgba(130,30,10,.32)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=80') center/cover}.drawer-avatar{position:absolute;top:31px;left:31px;width:65px;height:65px;border-radius:50%;background:#e8edf1;color:#aeb8c1;display:grid;place-items:center;border:3px solid rgba(255,255,255,.7)}.drawer-avatar svg{width:49px;height:49px;fill:currentColor}.drawer-user{font-size:15.8px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.4)}.drawer-language{padding:14px 16px 10px;font-size:19.1px;letter-spacing:.3px;color:#53616b}.drawer-links{padding:2px 0 24px}.drawer-link{height:48px;display:flex;align-items:center;gap:14px;padding:0 33px;color:#111820;text-decoration:none;font-size:15.8px;font-weight:500;border:0}.drawer-link:hover{background:rgba(53,174,193,.1);color:#249bad}.drawer-link svg{width:23px;height:23px;fill:currentColor;flex:none}.drawer-link .moon-icon{width:23px;height:23px}.drawer-language select{border:0;background:transparent;color:inherit;font:inherit;outline:none;max-width:100%}
+    .drawer-link svg.outline-icon{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
     .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:40;padding:20px}.modal-backdrop.show{display:flex}.modal{width:min(390px,100%);background:#fff;border-radius:12px;padding:24px;box-shadow:var(--shadow)}.modal h3{margin:0 0 10px}.modal p{color:#66737d;font-size:15.8px;line-height:1.5}.modal-close{margin-top:12px;border:0;border-radius:6px;background:#42b6c7;color:white;padding:10px 18px}
     body.dark-mode{--page:#101827;--top:#172235;--ink:#eef4fa;--panel:#1b293c;background:var(--page);color:var(--ink)}body.dark-mode .topbar{background:var(--top)}body.dark-mode .brand,body.dark-mode .user-name,body.dark-mode .menu-btn{color:#eef4fa}body.dark-mode .bottom-nav{background:rgba(16,24,39,.97)}body.dark-mode .nav-item{color:#e8eef5}body.dark-mode .nav-item.active{color:#43b6c8}body.dark-mode .drawer{background:#172235;color:#eef4fa}body.dark-mode .drawer-language{color:#c3d0dc}body.dark-mode .drawer-link{color:#eef4fa}body.dark-mode .empty-trades{background:#1b293c;color:#d3dce5}body.dark-mode .btc-card{background:#fff}body.dark-mode .modal{background:#1b293c;color:#eef4fa;border:1px solid #344256}body.dark-mode .modal p{color:#c3d0dc}
     @media(max-width:950px){.dashboard{grid-template-columns:1fr;gap:26px;width:min(680px,calc(100% - 30px));}.summary-card{height:190px}.trades-area{padding-bottom:5px}}
@@ -468,14 +469,51 @@
       .deposit-evidence-control{align-items:flex-start}
     }
 
+    .menu-btn{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border-radius:12px}
+    .menu-btn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+    .brand{display:inline-block;flex:none;white-space:nowrap}
+    .user-name{display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;max-width:42vw;padding:7px 10px;border:0;border-radius:10px;background:transparent;color:inherit}
+    .user-name svg{width:20px;height:20px;fill:currentColor;flex:none}
+    #userNameLabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .bottom-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+    .nav-item{min-width:0;padding-left:4px;padding-right:4px}
+    .drawer-language{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;padding:14px 20px 10px;font-size:inherit;letter-spacing:normal}
+    .drawer-language label{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-weight:600;letter-spacing:.04em}
+    .drawer-language label svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    .drawer-language select{width:100%;height:42px;padding:0 10px;border:1px solid rgba(66,183,200,.35);border-radius:8px;background:rgba(255,255,255,.92);color:#101820;font-size:14px}
+    .drawer-close{display:grid;place-items:center;width:44px;height:44px}
+    .drawer-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+    body.dark-mode .drawer-language{font-size:inherit}
+    body.dark-mode .drawer-language select{background:#101827;color:#eef4fa;border-color:#344256}
+    @media(max-width:650px){
+      .topbar{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));gap:clamp(8px,2vw,14px)}
+      .user-name{max-width:42vw;font-size:14px}
+      .nav-item{min-height:64px;gap:4px;padding:4px 2px;font-size:clamp(10px,3vw,12px)}
+      .nav-item svg{width:20px;height:20px}
+      .nav-item span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    }
+    @media(max-width:380px){
+      .topbar{gap:8px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+      .brand{font-size:14px}
+      .user-name{width:44px;max-width:44px;flex:0 0 44px;justify-content:center;padding:8px}
+      #userNameLabel{display:none}
+      .nav-item{gap:3px}
+      .nav-item span{font-size:clamp(9px,2.8vw,10px)}
+    }
+
   </style>
   <link rel="stylesheet" href="synergy-design.css">
 </head>
 <body style="visibility:hidden">
   <header class="topbar">
-    <button class="menu-btn" id="menuOpen" aria-label="Open menu">☰</button>
+    <button class="menu-btn" id="menuOpen" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
     <a class="brand" href="index.html">Synergy</a>
-    <button class="user-name" id="userName" type="button" aria-label="Open account">Account</button>
+    <button class="user-name" id="userName" type="button" aria-label="Open account">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
+      <span id="userNameLabel">Account</span>
+    </button>
   </header>
 
   <section class="section-page active" id="tradingPage"><main class="dashboard">
@@ -825,17 +863,17 @@
   </section>
 
   <nav class="bottom-nav" aria-label="Main navigation">
-    <button class="nav-item active" data-section="Trading">
-      <svg viewBox="0 0 24 24"><path d="M3 17h3v4H3zm7-7h4v11h-4zm7-6h4v17h-4z"/></svg><span>Trading</span>
+    <button class="nav-item active" type="button" data-section="Trading">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 17h3v4H3zm7-7h4v11h-4zm7-6h4v17h-4z"/></svg><span>Trading</span>
     </button>
-    <button class="nav-item" data-section="Mining">
-      <svg viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v6H3V4a1 1 0 0 1 1-1zm-1 9h18v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm4-6v2h3V6zm0 9v2h3v-2z"/></svg><span>Mining</span>
+    <button class="nav-item" type="button" data-section="Mining">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3h16a1 1 0 0 1 1 1v6H3V4a1 1 0 0 1 1-1zm-1 9h18v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm4-6v2h3V6zm0 9v2h3v-2z"/></svg><span>Mining</span>
     </button>
-    <button class="nav-item" data-section="Staking">
-      <svg viewBox="0 0 24 24"><path d="M3 6.5A3.5 3.5 0 0 1 6.5 3h11A3.5 3.5 0 0 1 21 6.5v11a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17.5zm2 2v2h14v-2zm2 5a2 2 0 1 0 0 4h3v-4z"/></svg><span>Staking</span>
+    <button class="nav-item" type="button" data-section="Staking">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 2 9 5-9 5-9-5 9-5Zm-7 9 7 3.9 7-3.9v2.4l-7 3.9-7-3.9V11Zm0 5 7 3.9 7-3.9v2.4l-7 3.9-7-3.9V16Z"/></svg><span>Staking</span>
     </button>
-    <button class="nav-item" data-section="Holding">
-      <svg viewBox="0 0 24 24"><path d="M3 6.5A3.5 3.5 0 0 1 6.5 3h11A3.5 3.5 0 0 1 21 6.5v11a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17.5zm2 2v2h14v-2zm2 5a2 2 0 1 0 0 4h3v-4z"/></svg><span>Holding</span>
+    <button class="nav-item" type="button" data-section="Holding">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2h-7a4 4 0 0 0 0 8h7v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Zm11 4h8v4h-8a2 2 0 0 1 0-4Zm2 1.25a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/></svg><span>Holding</span>
     </button>
   </nav>
 
@@ -844,22 +882,27 @@
     <div class="drawer-profile">
       <div class="drawer-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/></svg></div>
       <span class="drawer-user" id="drawerUserName">Loading account…</span>
-      <button class="drawer-close" id="menuClose" aria-label="Close menu" style="position:absolute;right:12px;top:8px;color:#fff;text-shadow:0 1px 4px #333">×</button>
+      <button class="drawer-close" id="menuClose" type="button" aria-label="Close menu" style="position:absolute;right:12px;top:8px;color:#fff;text-shadow:0 1px 4px #333">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
     </div>
-    <div class="drawer-language"><label for="languageSelect">SELECT LANGUAGE</label><select id="languageSelect" aria-label="Select language"><option value="en">English</option><option value="fr">French</option><option value="es">Spanish</option><option value="de">German</option><option value="it">Italian</option><option value="pt">Portuguese</option><option value="ar">Arabic</option><option value="zh-CN">Chinese (Simplified)</option><option value="ja">Japanese</option><option value="ru">Russian</option></select></div>
+    <div class="drawer-language">
+      <label for="languageSelect"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>Select language</span></label>
+      <select id="languageSelect" aria-label="Select language"><option value="en">English</option><option value="fr">French</option><option value="es">Spanish</option><option value="de">German</option><option value="it">Italian</option><option value="pt">Portuguese</option><option value="ar">Arabic</option><option value="zh-CN">Chinese (Simplified)</option><option value="ja">Japanese</option><option value="ru">Russian</option></select>
+    </div>
     <div id="google_translate_element" hidden></div>
     <nav class="drawer-links">
       <a class="drawer-link" href="#" id="themeToggle"><svg class="moon-icon" viewBox="0 0 24 24"><path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 9 9 0 1 0 20.2 15.1z"/></svg><svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><span id="themeLabel">Dark</span></a>
       <a class="drawer-link" href="dashboard.html"><svg viewBox="0 0 24 24"><path d="M3 11.2 12 3l9 8.2v9.3h-6v-6h-6v6H3z"/></svg><span>Home</span></a>
       <a class="drawer-link" href="reviews.html"><svg viewBox="0 0 24 24"><path d="m12 2 2.9 6 6.6 1-4.8 4.7 1.1 6.7L12 17.2l-5.8 3.2 1.1-6.7L2.5 9l6.6-1z"/></svg><span>Reviews</span></a>
-      <a class="drawer-link" href="#plans" data-menu-section="Plans"><svg viewBox="0 0 24 24"><path d="M21 5.5 18.5 3 3 18.5 5.5 21 21 5.5zM7 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/></svg><span>Plans</span></a>
+      <a class="drawer-link" href="#plans" data-menu-section="Plans"><svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v15a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V5a2 2 0 0 0-2-2h-3a4 4 0 0 0-8 0Zm2 0a2 2 0 1 1 4 0v1h-4V3Zm-3 6h10v2H7zm0 4h10v2H7z"/></svg><span>Plans</span></a>
       <a class="drawer-link" href="#tradeables" data-menu-section="Tradeables"><svg viewBox="0 0 24 24"><path d="M3 14h4v7H3zm7-7h4v14h-4zm7-5h4v19h-4z"/></svg><span>Trading</span></a>
       <a class="drawer-link" href="#mining"><svg viewBox="0 0 24 24"><path d="M4 3h16a1 1 0 0 1 1 1v6H3V4a1 1 0 0 1 1-1zm-1 9h18v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm4-6v2h3V6zm0 9v2h3v-2z"/></svg><span>Mining</span></a>
-      <a class="drawer-link" href="#holding"><svg viewBox="0 0 24 24"><path d="M3 6.5A3.5 3.5 0 0 1 6.5 3h11A3.5 3.5 0 0 1 21 6.5v11a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17.5zm2 2v2h14v-2zm2 5a2 2 0 1 0 0 4h3v-4z"/></svg><span>Holding</span></a>
-      <a class="drawer-link" href="#staking"><svg viewBox="0 0 24 24"><path d="M3 6.5A3.5 3.5 0 0 1 6.5 3h11A3.5 3.5 0 0 1 21 6.5v11a3.5 3.5 0 0 1-3.5 3.5h-11A3.5 3.5 0 0 1 3 17.5zm2 2v2h14v-2zm2 5a2 2 0 1 0 0 4h3v-4z"/></svg><span>Staking</span></a>
+      <a class="drawer-link" href="#holding"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2h-7a4 4 0 0 0 0 8h7v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Zm11 4h8v4h-8a2 2 0 0 1 0-4Zm2 1.25a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/></svg><span>Holding</span></a>
+      <a class="drawer-link" href="#staking"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Zm-7 9 7 3.9 7-3.9v2.4l-7 3.9-7-3.9V11Zm0 5 7 3.9 7-3.9v2.4l-7 3.9-7-3.9V16Z"/></svg><span>Staking</span></a>
       <a class="drawer-link" href="#account"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a3.2 3.2 0 1 1 0 6.4A3.2 3.2 0 0 1 12 6zm0 12.5a7.7 7.7 0 0 1-5.7-2.5c.1-1.9 3.8-3 5.7-3s5.6 1.1 5.7 3a7.7 7.7 0 0 1-5.7 2.5z"/></svg><span>Account</span></a>
-      <a class="drawer-link" href="#deposits" data-menu-section="Deposits"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3zm3 3v2h12V7zm0 5v5h6v-5z"/></svg><span>Deposits</span></a>
-      <a class="drawer-link" href="#withdrawals" data-menu-section="Withdrawals"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm3 3v2h14V8zm8 5v3h5v-3z"/></svg><span>Withdrawals</span></a>
+      <a class="drawer-link" href="#deposits" data-menu-section="Deposits"><svg class="outline-icon" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3"/></svg><span>Deposits</span></a>
+      <a class="drawer-link" href="#withdrawals" data-menu-section="Withdrawals"><svg class="outline-icon" viewBox="0 0 24 24"><path d="M12 14V3m0 0L8 7m4-4 4 4M5 17v3h14v-3"/></svg><span>Withdrawals</span></a>
       <a class="drawer-link" href="#copy-trading" data-menu-section="CopyTrading"><svg viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM1 20v-1c0-3 4-5 8-5s8 2 8 5v1zm15-6c4 0 7 1.8 7 4.5v1.5h-4v-1c0-1.9-1.1-3.6-3-5z"/></svg><span>Copy Trading</span></a>
     </nav>
   </aside>
@@ -903,18 +946,20 @@
         'User';
 
       // Replace the old screenshot/demo name in every visible account location.
-      document.getElementById('userName').textContent = authenticatedName;
+      document.getElementById('userNameLabel').textContent = authenticatedName;
       document.getElementById('drawerUserName').textContent = authenticatedName;
       const accountPersonName = document.getElementById('accountPersonName');
       if (accountPersonName) accountPersonName.textContent = authenticatedName;
 
       const drawer = document.getElementById('drawer');
       const backdrop = document.getElementById('drawerBackdrop');
-      function openDrawer(){drawer.classList.add('open');backdrop.classList.add('show');}
-      function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('show');}
+      const menuButton = document.getElementById('menuOpen');
+      function openDrawer(){drawer.classList.add('open');backdrop.classList.add('show');menuButton.setAttribute('aria-expanded','true');}
+      function closeDrawer(){drawer.classList.remove('open');backdrop.classList.remove('show');menuButton.setAttribute('aria-expanded','false');}
       document.getElementById('menuOpen').addEventListener('click',openDrawer);
       document.getElementById('menuClose').addEventListener('click',closeDrawer);
       backdrop.addEventListener('click',closeDrawer);
+      document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDrawer();});
       document.querySelector('.drawer-link[href="dashboard.html"]').addEventListener('click',e=>{e.preventDefault();showSection('Trading');});
       document.querySelectorAll('.nav-item').forEach(item=>item.addEventListener('click',()=>{
         if(item.dataset.section==='Trading'){showSection('Tradeables');return;}
