@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="synergy-design.css">
   <style>
     * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; max-width: 100%; }
     body { min-height: 100vh; margin: 0; display: flex; flex-direction: column; background: #050505; color: #f8fafc; font-family: "Outfit", system-ui, sans-serif; }
     .reviews-header { height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 clamp(18px, 5vw, 56px); border-bottom: 1px solid rgba(255,255,255,.1); background: rgba(0,0,0,.96); }
     .reviews-brand { color: #f8fafc; font-size: 14px; font-weight: 500; text-decoration: none; }
@@ -41,6 +42,16 @@
       .reviews-main { width: calc(100% - 32px); padding-top: 48px; }
       .reviews-grid { columns: 1; }
     }
+    body.light-mode { background: #f4f7fb; color: #172033; }
+    body.light-mode .reviews-header { background: rgba(238,243,249,.96); border-color: #cbd5e1; }
+    body.light-mode .reviews-brand, body.light-mode .reviews-actions a, body.light-mode .reviews-menu summary { color: #1e293b; }
+    body.light-mode .menu-panel { background: #fff; border-color: #dbe4ef; }
+    body.light-mode .menu-panel a { color: #1e293b; }
+    body.light-mode .review-card { background: #fff; border-color: #dbe4ef; }
+    body.light-mode .review-card blockquote, body.light-mode .reviews-intro, body.light-mode .review-disclaimer { color: #475569; }
+    body.light-mode .review-author strong { color: #0f172a; }
+    body.light-mode #theme-toggle .moon-icon { display: none !important; }
+    body.light-mode #theme-toggle .sun-icon { display: block !important; }
   </style>
 </head>
 <body>
@@ -50,6 +61,7 @@
       <a href="contact.html">Contact</a>
       <a href="register.html">Register</a>
       <a href="login.html">Login</a>
+      <button type="button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme" style="display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9999px;border:1px solid rgba(148,163,184,.35);background:rgba(148,163,184,.12);color:inherit;cursor:pointer;padding:0;flex:none"><svg class="moon-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg><svg class="sun-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
       <details class="reviews-menu">
         <summary aria-label="Open navigation menu">☰</summary>
         <div class="menu-panel">
@@ -116,5 +128,14 @@
     </div>
   </main>
   <script src="site-footer.js"></script>
+  <script>
+    (function(){
+      var btn=document.getElementById('theme-toggle');
+      function apply(t){var l=t==='light';document.body.classList.toggle('light-mode',l);if(btn)btn.setAttribute('aria-pressed',String(l));}
+      var s='dark';try{s=localStorage.getItem('synergy-theme')||'dark';}catch(_){}
+      apply(s);
+      if(btn)btn.addEventListener('click',function(){var n=document.body.classList.contains('light-mode')?'dark':'light';apply(n);try{localStorage.setItem('synergy-theme',n);}catch(_){}});
+    })();
+  </script>
 </body>
 </html>

@@ -1887,7 +1887,9 @@
       }).join('')||'<p class="market-status">No matching assets found.</p>';
     }
     async function refreshMarketData(){
-      marketStatus.textContent='Refreshing market prices…';
+      const tradeablesStatus=document.getElementById('tradeablesStatus');
+      const setStatus=msg=>{if(marketStatus)marketStatus.textContent=msg;if(tradeablesStatus)tradeablesStatus.textContent=msg;};
+      setStatus('Refreshing market prices…');
       try{
         const url='https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false&price_change_percentage=24h%2C7d';
         const response=await fetch(url,{headers:{accept:'application/json'}});
@@ -1896,14 +1898,12 @@
         marketCoins=rows.map(toMarketCoin);
         marketData=Object.fromEntries(rows.map(row=>[row.id,row]));
         if(!activeMarketCoin || !marketCoins.some(c=>c.id===activeMarketCoin.id)) activeMarketCoin=marketCoins[0];
-        marketStatus.textContent=`Top ${marketCoins.length} crypto assets · Live market data from CoinGecko · Updated ${new Date().toLocaleTimeString()}`;
+        setStatus(`Top ${marketCoins.length} crypto assets · Live market data from CoinGecko · Updated ${new Date().toLocaleTimeString()}`);
       }catch(error){
-        marketStatus.textContent='Live prices could not be loaded. Check your internet connection and try again.';
+        setStatus('Live prices could not be loaded. Check your internet connection and try again.');
       }
       renderMarketAssets();
       renderTradeables();
-      const tradeablesStatus=document.getElementById('tradeablesStatus');
-      if(tradeablesStatus)tradeablesStatus.textContent=marketStatus.textContent;
     }
     function renderTradeables(){
       const rows=document.getElementById('tradeablesAssetRows');

@@ -116,6 +116,18 @@
     @media(max-width:640px){.filters select,.search-input{font-size:18px;min-height:44px}}
     @media(max-width:430px){.topbar-inner{padding:0 14px}.account{gap:10px}main{width:calc(100% - 20px);padding-top:16px}.content-panel{padding:14px;border-radius:13px}.filters{grid-template-columns:1fr}.search-row{flex-wrap:wrap}.search-input{flex-basis:100%}.pagination{margin-left:auto}.asset-row{grid-template-columns:34px minmax(0,1fr) minmax(85px,.48fr) 32px;gap:7px;padding:8px}.asset-icon{width:30px;height:30px}.asset-symbol,.asset-price{font-size:14.6px}.asset-name,.asset-change{font-size:11.3px}.star-button{width:30px;height:32px;font-size:20.3px}.market-heading p{font-size:13.5px}.market-kicker{white-space:normal}}
     @media(max-width:360px){.account-balance{display:none}.bottom-nav a,.bottom-nav button{font-size:10.1px}}
+    body.light-mode{color-scheme:light;--page:#f4f7fb;--panel:#fff;--line:#dbe4ef;--ink:#111827;--muted:#64748b}
+    body.light-mode .topbar{background:#fff;border-color:#dbe4ef}
+    body.light-mode .brand,body.light-mode .icon-button,body.light-mode .account,body.light-mode .account-link,body.light-mode .trade-heading{color:#111827}
+    body.light-mode .filters select,body.light-mode .search-input{background:#fff;border-color:#cbd5e1;color:#111827}
+    body.light-mode .asset-symbol,body.light-mode .asset-price{color:#111827}
+    body.light-mode .asset-row,body.light-mode .trade-row{border-color:#e2e8f0}
+    body.light-mode .bottom-nav{background:rgba(255,255,255,.97);border-color:#dbe4ef}
+    body.light-mode .bottom-nav a,body.light-mode .bottom-nav button{color:#334155}
+    body.light-mode .drawer{background:#fff;border-color:#dbe4ef}
+    body.light-mode .drawer a,body.light-mode .drawer button{color:#111827}
+    body.light-mode #theme-toggle .moon-icon{display:none!important}
+    body.light-mode #theme-toggle .sun-icon{display:block!important}
   </style>
   <link rel="stylesheet" href="synergy-design.css">
 </head>
@@ -129,6 +141,7 @@
       <div class="account">
         <span class="account-balance" id="accountBalance" aria-label="USD wallet balance">—</span>
         <a class="account-link" id="accountLink" href="login.html">Sign in</a>
+        <button type="button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme" style="display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9999px;border:1px solid rgba(148,163,184,.35);background:rgba(148,163,184,.12);color:inherit;cursor:pointer;padding:0;flex:none"><svg class="moon-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg><svg class="sun-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
       </div>
     </div>
   </header>
@@ -671,5 +684,14 @@
     },60000);
   </script>
   <script src="site-footer.js"></script>
+  <script>
+    (function(){
+      var btn=document.getElementById('theme-toggle');
+      function apply(t){var l=t==='light';document.body.classList.toggle('light-mode',l);if(btn)btn.setAttribute('aria-pressed',String(l));}
+      var s='dark';try{s=localStorage.getItem('synergy-theme')||'dark';}catch(_){}
+      apply(s);
+      if(btn)btn.addEventListener('click',function(){var n=document.body.classList.contains('light-mode')?'dark':'light';apply(n);try{localStorage.setItem('synergy-theme',n);}catch(_){}});
+    })();
+  </script>
 </body>
 </html>
