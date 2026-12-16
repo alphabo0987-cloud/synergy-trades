@@ -51,13 +51,20 @@ class SynergySiteFooter extends HTMLElement {
           .grid { grid-template-columns: 1fr; }
           .brand { grid-column: auto; }
         }
-        :host-context(body.light-mode) footer { border-color: #cbd5e1; background: #eaf0f7; color: #475569; }
+        :host-context(body.light-mode) footer,
+        :host-context(body:not(.dark-mode):not(:has(.site-drawer))) footer { border-color: #cbd5e1; background: #eaf0f7; color: #475569; }
         :host-context(body.light-mode) .brand-name,
-        :host-context(body.light-mode) .group h2 { color: #0f172a; }
+        :host-context(body.light-mode) .group h2,
+        :host-context(body:not(.dark-mode):not(:has(.site-drawer))) .brand-name,
+        :host-context(body:not(.dark-mode):not(:has(.site-drawer))) .group h2 { color: #0f172a; }
         :host-context(body.light-mode) .brand-copy,
-        :host-context(body.light-mode) .bottom { color: #64748b; }
-        :host-context(body.light-mode) .bottom { border-color: #cbd5e1; }
-        :host-context(body.light-mode) a:hover { color: #0369a1; }
+        :host-context(body.light-mode) .bottom,
+        :host-context(body:not(.dark-mode):not(:has(.site-drawer))) .brand-copy,
+        :host-context(body:not(.dark-mode):not(:has(.site-drawer))) .bottom { color: #64748b; }
+        :host-context(body.light-mode) .bottom,
+        :host-context(body:not(.dark-mode):not(:has(.site-drawer))) .bottom { border-color: #cbd5e1; }
+        :host-context(body.light-mode) a:hover,
+        :host-context(body:not(.dark-mode):not(:has(.site-drawer))) a:hover { color: #0369a1; }
       </style>
       <footer>
         <div class="inner">

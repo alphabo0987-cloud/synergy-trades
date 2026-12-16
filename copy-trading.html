@@ -100,6 +100,7 @@
   <link rel="stylesheet" href="synergy-design.css">
 </head>
 <body class="min-h-screen flex flex-col">
+  <script src="site-header.js"></script>
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
   <aside class="site-drawer" id="site-drawer" aria-label="Main navigation" aria-hidden="true">
     <div class="drawer-top">
@@ -212,6 +213,24 @@
       document.addEventListener('keydown', event => {
         if (event.key === 'Escape' && drawer.classList.contains('is-open')) setMenu(false);
       });
+
+      const themeBtns = document.querySelectorAll('[data-theme-toggle]');
+      function applyTheme(t) {
+        const light = t === 'light';
+        document.body.classList.toggle('light-mode', light);
+        themeBtns.forEach(btn => {
+          btn.setAttribute('aria-pressed', String(light));
+          btn.setAttribute('title', light ? 'Switch to dark mode' : 'Switch to light mode');
+        });
+      }
+      let savedTheme = 'dark';
+      try { savedTheme = localStorage.getItem('synergy-theme') || 'dark'; } catch (_) {}
+      applyTheme(savedTheme);
+      themeBtns.forEach(btn => btn.addEventListener('click', () => {
+        const next = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+        applyTheme(next);
+        try { localStorage.setItem('synergy-theme', next); } catch (_) {}
+      }));
     })();
   </script>
   <script src="site-footer.js"></script>
