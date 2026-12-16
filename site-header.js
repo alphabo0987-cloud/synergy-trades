@@ -384,6 +384,28 @@
 
   const langSelects = Array.from(body.querySelectorAll('[data-site-lang]'));
   let gtLoaded = false;
+  function clearGoogleTranslateCookie() {
+    const paths = new Set(['/']);
+    let path = window.location.pathname;
+    while (path && path !== '/') {
+      paths.add(path);
+      path = path.slice(0, path.lastIndexOf('/')) || '/';
+    }
+
+    const domains = ['', `; domain=${window.location.hostname}`];
+    const hostParts = window.location.hostname.split('.');
+    if (hostParts.length > 2) {
+      domains.push(`; domain=${hostParts.slice(-2).join('.')}`);
+      domains.push(`; domain=.${hostParts.slice(-2).join('.')}`);
+    }
+
+    paths.forEach(cookiePath => {
+      domains.forEach(domain => {
+        document.cookie = `googtrans=; Max-Age=0; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=${cookiePath}${domain}; SameSite=Lax`;
+      });
+    });
+  }
+
   function ensureTranslateContainer() {
     let el = document.getElementById('synergy_google_translate');
     if (!el) {
@@ -411,8 +433,7 @@
     document.documentElement.dir = target === 'ar' ? 'rtl' : 'ltr';
 
     if (target === 'en') {
-      document.cookie = 'googtrans=/en/en; path=/';
-      document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      clearGoogleTranslateCookie();
       if (userTriggered) window.location.reload();
       return;
     }
