@@ -70,7 +70,7 @@ class SynergySiteFooter extends HTMLElement {
         <div class="inner">
           <div class="grid">
             <section class="brand">
-              <a class="brand-name" href="index.html" style="display:inline-flex;align-items:center;gap:9px"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true" style="flex:none;border-radius:6px"><defs><linearGradient id="synergyFooterGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#087f75"/><stop offset="100%" stop-color="#38c7b5"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1423" stroke="rgba(56,199,181,0.35)" stroke-width="2"/><path d="M16 40 L27 28 L35 35 L48 20" fill="none" stroke="url(#synergyFooterGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 20 H48 V29" fill="none" stroke="url(#synergyFooterGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SynergyecoTrade</span></a>
+              <a class="brand-name" href="index.html" style="display:inline-flex;align-items:center;gap:9px"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true" style="flex:none;border-radius:6px"><defs><linearGradient id="synergyFooterGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#087f75"/><stop offset="100%" stop-color="#38c7b5"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1423" stroke="rgba(56,199,181,0.35)" stroke-width="2"/><path d="M16 40 L27 28 L35 35 L48 20" fill="none" stroke="url(#synergyFooterGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 20 H48 V29" fill="none" stroke="url(#synergyFooterGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SynergyechoTrade</span></a>
               <p class="brand-copy">Market information and trading tools to help you make informed decisions.</p>
               <a class="email" href="mailto:synergyechotrades@gmail.com" style="display:inline-flex;align-items:center;gap:7px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>synergyechotrades@gmail.com</span></a>
             </section>
@@ -113,7 +113,7 @@ class SynergySiteFooter extends HTMLElement {
             </nav>
           </div>
           <div class="bottom">
-            <span>© ${new Date().getFullYear()} SynergyecoTrade. All rights reserved.</span>
+            <span>© ${new Date().getFullYear()} SynergyechoTrade. All rights reserved.</span>
             <a href="contact.html">Contact us</a>
           </div>
         </div>

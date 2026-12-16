@@ -117,7 +117,7 @@
   body.insertAdjacentHTML('afterbegin', `
     <header class="synergy-site-header">
       <div class="synergy-site-header-inner">
-        <a class="synergy-site-brand" href="index.html" aria-label="SynergyecoTrade home">${logoSvg}<span>SynergyecoTrade</span></a>
+        <a class="synergy-site-brand" href="index.html" aria-label="SynergyechoTrade home">${logoSvg}<span>SynergyechoTrade</span></a>
         <nav class="synergy-site-primary" aria-label="Primary navigation">
           <a class="synergy-site-link" href="index.html"${currentPage === 'index.html' ? ' aria-current="page"' : ''}><span>Home</span></a>
           ${renderDropdown('markets', 'Markets', marketLinks)}
@@ -140,7 +140,7 @@
     <div class="synergy-site-backdrop" data-site-backdrop hidden></div>
     <aside class="synergy-site-drawer" id="synergy-site-drawer" aria-label="Site navigation" aria-hidden="true">
       <div class="synergy-site-drawer-head">
-        <a class="synergy-site-brand" href="index.html">${logoSvg}<span>SynergyecoTrade</span></a>
+        <a class="synergy-site-brand" href="index.html">${logoSvg}<span>SynergyechoTrade</span></a>
         <button type="button" class="synergy-site-drawer-close" data-site-drawer-close aria-label="Close navigation menu">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
         </button>

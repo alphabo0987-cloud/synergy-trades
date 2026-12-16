@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SynergyecoTrade | Dashboard</title>
-  <meta name="description" content="Manage your SynergyecoTrade wallets, copy trading, mining, staking, and holdings.">
+  <title>SynergyechoTrade | Dashboard</title>
+  <meta name="description" content="Manage your SynergyechoTrade wallets, copy trading, mining, staking, and holdings.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SynergyecoTrade | Dashboard">
-  <meta property="og:description" content="Manage your SynergyecoTrade wallets, copy trading, mining, staking, and holdings.">
+  <meta property="og:title" content="SynergyechoTrade | Dashboard">
+  <meta property="og:description" content="Manage your SynergyechoTrade wallets, copy trading, mining, staking, and holdings.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23087f75%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%2338c7b5%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230b1423%27/%3E%3Cpath d=%27M16 40 L27 28 L35 35 L48 20%27 fill=%27none%27 stroke=%27url(%23g)%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M39 20 H48 V29%27 fill=%27none%27 stroke=%27url(%23g)%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -528,7 +528,7 @@
     </button>
     <a class="brand" href="index.html" style="display:inline-flex;align-items:center;gap:9px">
       <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true" style="flex:none;border-radius:7px"><defs><linearGradient id="dashLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#087f75"/><stop offset="100%" stop-color="#38c7b5"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1423" stroke="rgba(56,199,181,0.4)" stroke-width="2"/><path d="M16 40 L27 28 L35 35 L48 20" fill="none" stroke="url(#dashLogoGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 20 H48 V29" fill="none" stroke="url(#dashLogoGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>SynergyecoTrade</span>
+      <span>SynergyechoTrade</span>
     </a>
     <nav class="topbar-nav" aria-label="Dashboard sections">
       <button class="topbar-tab active" type="button" data-topbar-section="Trading">Overview</button>
@@ -622,7 +622,7 @@
     </section>
   </main>
     <section class="user-wallet-panel" aria-label="Your wallets" hidden>
-      <div class="user-wallet-heading"><div><h2>My Wallets</h2><p>Live balances from your SynergyecoTrade wallets</p></div><button type="button" id="refreshWalletData" class="wallet-refresh">Refresh</button></div>
+      <div class="user-wallet-heading"><div><h2>My Wallets</h2><p>Live balances from your SynergyechoTrade wallets</p></div><button type="button" id="refreshWalletData" class="wallet-refresh">Refresh</button></div>
       <div id="userWalletGrid" class="user-wallet-grid"><p class="wallet-loading">Loading your wallets…</p></div>
       <p id="walletDataStatus" class="wallet-data-status" aria-live="polite"></p>
     </section>
@@ -887,11 +887,11 @@
     <div class="payment-wrap" style="text-align:left">
       <button type="button" class="account-back" id="btcDirectionsBack" style="margin:0 0 16px">← Back to Deposit Methods</button>
       <h1 style="font-size:27px;margin-bottom:8px">Deposit via Bitcoin</h1>
-      <p class="payment-sub" style="margin-bottom:18px">Follow these steps to purchase and send Bitcoin to your SynergyecoTrade wallet:</p>
+      <p class="payment-sub" style="margin-bottom:18px">Follow these steps to purchase and send Bitcoin to your SynergyechoTrade wallet:</p>
       <ol style="padding-left:20px;line-height:1.75;font-size:15.8px;margin:0 0 22px">
         <li>Download or open <strong>Bitcoin.com Wallet</strong> (or your preferred crypto wallet app).</li>
         <li>Select <strong>Buy</strong> and choose <strong>Bitcoin (BTC)</strong> using card, Apple Pay, or bank transfer (via MoonPay-powered checkout).</li>
-        <li>Once your BTC arrives in your wallet, return here and copy your official SynergyecoTrade BTC receiving address.</li>
+        <li>Once your BTC arrives in your wallet, return here and copy your official SynergyechoTrade BTC receiving address.</li>
         <li>Send the exact BTC amount on the <strong>Bitcoin network</strong> and submit your transaction hash to credit your account.</li>
       </ol>
       <button type="button" class="menu-primary" id="btcDirectionsProceed">CONTINUE TO BITCOIN RECEIVING ADDRESS</button>
@@ -949,7 +949,7 @@
 
   <script>
 
-    // SynergyecoTrade Supabase configuration — use the same public publishable key as admin.html.
+    // SynergyechoTrade Supabase configuration — use the same public publishable key as admin.html.
     const SYNERGY_SUPABASE_URL = 'https://cebzqvaxyzjprnjnoaba.supabase.co';
     const SYNERGY_SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_qD5tl1S_gvHe_ETKDNpc4Q_ENszeew6';
     const synergySupabase = window.supabase.createClient(
@@ -2212,7 +2212,7 @@
       if (!trader) return;
       showModal(
         'Copy Trading Is Not Live',
-        `SynergyecoTrade is not connected to a crypto exchange and cannot place or mirror real trades for ${trader.name}. New allocations are disabled, and no wallet funds were moved.`
+        `SynergyechoTrade is not connected to a crypto exchange and cannot place or mirror real trades for ${trader.name}. New allocations are disabled, and no wallet funds were moved.`
       );
     }
     document.getElementById('activeCopySubs').addEventListener('click', async e => {
@@ -2331,7 +2331,7 @@
     }
 
     initializeSynergyDashboard().catch((error) => {
-      console.error('SynergyecoTrade dashboard initialization error:', error);
+      console.error('SynergyechoTrade dashboard initialization error:', error);
       window.location.replace('login.html');
     });
 
