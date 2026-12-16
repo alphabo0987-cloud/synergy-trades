@@ -2500,7 +2500,7 @@
       }
       selectedCopyTrader = trader;
       document.getElementById('copyModalTitle').textContent = `Copy ${trader.name}`;
-      document.getElementById('copyModalSubtitle').textContent = `Profit share: ${trader.profitShare || '20%'}. Mirrored trades execute proportionally to your allocation.`;
+      document.getElementById('copyModalSubtitle').textContent = `Profit share: ${trader.profitShare || '20%'}. A minimum available balance of $200 USD-equivalent across your wallets is required to copy any trader.`;
       document.getElementById('copyAmount').value = '';
       document.getElementById('copyStopLoss').value = '';
       document.getElementById('copyModalFeedback').textContent = '';
@@ -2520,14 +2520,24 @@
       if (!Number.isFinite(amount) || amount <= 0) { fb.textContent = 'Enter a valid allocation amount.'; return; }
       btn.disabled = true; btn.textContent = 'Starting…'; fb.textContent = '';
       try {
-        const { error } = await synergySupabase.rpc('start_copy_trading', {
-          p_trader_id: selectedCopyTrader.id,
-          p_amount: amount,
-          p_currency: currency,
-          p_stop_loss_pct: stopLoss,
-          p_idempotency_key: crypto.randomUUID()
+        const { data, error } = await synergySupabase.functions.invoke('copy-trade-start', {
+          body: {
+            p_trader_id: selectedCopyTrader.id,
+            p_amount: amount,
+            p_currency: currency,
+            p_stop_loss_pct: stopLoss,
+            p_idempotency_key: crypto.randomUUID()
+          }
         });
-        if (error) throw error;
+        if (error) {
+          const response = error.context;
+          if (response instanceof Response) {
+            const errorBody = await response.clone().json().catch(() => null);
+            if (errorBody?.error) throw new Error(errorBody.error);
+          }
+          throw error;
+        }
+        if (!data?.success) throw new Error(data?.error || 'Copy trading could not be started.');
         copyModalBackdrop.classList.remove('show');
         showModal('Copy Trading Active', `Allocated ${amount} ${currency} to ${selectedCopyTrader.name}.`);
         await Promise.all([loadCopyTradingData(), loadUserWalletData()]);
