@@ -443,17 +443,17 @@
     body.dark-mode .drawer-link .sun-icon{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
     body.dark-mode .drawer-close{border:0;background:transparent;color:#fff;font-size:31.5px;line-height:1;padding:4px 8px}
     @media(min-width:1181px){
-      .topbar{gap:60px}
-      .dashboard{width:min(1404px,calc(100% - 64px));grid-template-columns:minmax(360px,453px) minmax(0,1fr);gap:69px;min-height:calc(100vh - 167px);margin-top:14px}
-      .trades-area{width:100%;max-width:837px}
-      .summary-card{height:210px}
-      .signal{margin-top:54px}
-      .quick-actions{margin:20px 2px 15px}
-      .outline-btn{height:57px}
+      .topbar{gap:28px}
+      .dashboard{width:min(1404px,calc(100% - 64px));grid-template-columns:minmax(360px,465px) minmax(0,1fr);gap:48px;min-height:calc(100vh - 167px);margin-top:20px}
+      .trades-area{width:100%;max-width:850px}
+      .summary-card{height:auto;min-height:218px}
+      .signal{margin-top:24px}
+      .quick-actions{margin:18px 0 16px;gap:10px}
+      .outline-btn{height:52px}
       #tradeNowBtn{display:none}
-      .btc-card{height:155px}
+      .btc-card{height:165px;border-radius:14px}
       .trade-tabs{height:48px;margin:0 10px 14px}
-      .empty-trades{height:108px}
+      .empty-trades{height:108px;border-radius:12px}
       .bottom-nav{height:68px}
       .nav-item{justify-content:space-between;gap:0;padding:18px 2px 0;font-size:16.9px}
     }
@@ -469,6 +469,22 @@
       .deposit-evidence-control{align-items:flex-start}
     }
 
+    .summary-card{height:auto;min-height:206px;border-radius:14px;border:1px solid rgba(56,199,181,.2);background:linear-gradient(145deg,rgba(7,15,44,.97),rgba(11,20,42,.98)),repeating-linear-gradient(90deg,transparent 0 26px,rgba(50,90,180,.13) 27px 28px);color:#fff;padding:26px 24px 20px;overflow:hidden;position:relative;box-shadow:0 16px 38px rgba(4,12,32,.22)}
+    .outline-btn{height:51px;background:transparent;border:1px solid var(--accent);border-radius:10px;color:#46afc0;text-transform:uppercase;font-size:14px;font-weight:600;letter-spacing:.35px;transition:background .18s ease,transform .15s ease}
+    .outline-btn:hover{background:rgba(67,182,200,.12);transform:translateY(-1px)}
+    .topbar-nav{display:flex;align-items:center;gap:6px;margin-left:18px;overflow-x:auto;scrollbar-width:none}
+    .topbar-nav::-webkit-scrollbar{display:none}
+    .topbar-tab{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:0;border-radius:9px;background:transparent;color:#cbd5e1;font-size:13px;font-weight:500;white-space:nowrap;transition:background .15s,color .15s}
+    .topbar-tab:hover,.topbar-tab.active{background:rgba(56,199,181,.15);color:#62d3c4}
+    .topbar-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+    .topbar-theme-btn{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid rgba(148,163,184,.3);border-radius:10px;background:rgba(148,163,184,.1);color:#f8fafc;padding:0;flex:none}
+    .topbar-theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .topbar-theme-btn .sun-icon{display:none}
+    body.dark-mode .topbar-theme-btn .moon-icon{display:none}
+    body.dark-mode .topbar-theme-btn .sun-icon{display:block}
+    .topbar-avatar{width:28px;height:28px;border-radius:50%;overflow:hidden;display:inline-grid;place-items:center;background:rgba(56,199,181,.2);color:#62d3c4;flex:none}
+    .topbar-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    @media(max-width:980px){.topbar-nav{display:none}}
     .menu-btn{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;padding:0;border-radius:12px}
     .menu-btn svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
     .brand{display:inline-block;flex:none;white-space:nowrap}
@@ -509,11 +525,30 @@
     <button class="menu-btn" id="menuOpen" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
-    <a class="brand" href="index.html">SynergyecoTrade</a>
-    <button class="user-name" id="userName" type="button" aria-label="Open account">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg>
-      <span id="userNameLabel">Account</span>
-    </button>
+    <a class="brand" href="index.html" style="display:inline-flex;align-items:center;gap:9px">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true" style="flex:none;border-radius:7px"><defs><linearGradient id="dashLogoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#087f75"/><stop offset="100%" stop-color="#38c7b5"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0b1423" stroke="rgba(56,199,181,0.4)" stroke-width="2"/><path d="M16 40 L27 28 L35 35 L48 20" fill="none" stroke="url(#dashLogoGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M39 20 H48 V29" fill="none" stroke="url(#dashLogoGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>SynergyecoTrade</span>
+    </a>
+    <nav class="topbar-nav" aria-label="Dashboard sections">
+      <button class="topbar-tab active" type="button" data-topbar-section="Trading">Overview</button>
+      <button class="topbar-tab" type="button" data-topbar-section="Tradeables">Markets</button>
+      <button class="topbar-tab" type="button" data-topbar-section="CopyTrading">Copy Trading</button>
+      <button class="topbar-tab" type="button" data-topbar-section="Mining">Mining</button>
+      <button class="topbar-tab" type="button" data-topbar-section="Staking">Staking</button>
+      <button class="topbar-tab" type="button" data-topbar-section="Holding">Holding</button>
+      <button class="topbar-tab" type="button" data-topbar-section="Deposits">Deposits</button>
+      <button class="topbar-tab" type="button" data-topbar-section="Plans">Plans</button>
+    </nav>
+    <div class="topbar-actions">
+      <button class="topbar-theme-btn" id="topbarThemeToggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+        <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg>
+        <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      </button>
+      <button class="user-name" id="userName" type="button" aria-label="Open account" style="margin-left:0">
+        <span class="topbar-avatar" id="topbarAvatar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></span>
+        <span id="userNameLabel">Account</span>
+      </button>
+    </div>
   </header>
 
   <section class="section-page active" id="tradingPage"><main class="dashboard">
@@ -950,6 +985,21 @@
       document.getElementById('drawerUserName').textContent = authenticatedName;
       const accountPersonName = document.getElementById('accountPersonName');
       if (accountPersonName) accountPersonName.textContent = authenticatedName;
+
+      function applyAvatarToUI(avatarUrl) {
+        if (!avatarUrl) return;
+        document.querySelectorAll('.drawer-avatar,.account-avatar,#topbarAvatar').forEach(el => {
+          el.innerHTML = `<img src="${avatarUrl}" alt="Profile photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">`;
+        });
+      }
+      if (metadata.avatar_url) applyAvatarToUI(metadata.avatar_url);
+
+      document.querySelectorAll('[data-topbar-section]').forEach(btn => {
+        btn.addEventListener('click', () => showSection(btn.dataset.topbarSection));
+      });
+      document.getElementById('topbarThemeToggle')?.addEventListener('click', () => {
+        document.getElementById('themeToggle')?.click();
+      });
 
       const drawer = document.getElementById('drawer');
       const backdrop = document.getElementById('drawerBackdrop');
@@ -1563,6 +1613,7 @@
           </div>`,'Save Profile Photo');
       }
       root.innerHTML=content;
+      if(currentSession?.user?.user_metadata?.avatar_url) applyAvatarToUI(currentSession.user.user_metadata.avatar_url);
       showSection('AccountSubpage');
       document.getElementById('accountSubpageBack')?.addEventListener('click',()=>showSection('Account'));
       const photoInput=document.getElementById('profilePhoto');
@@ -1651,9 +1702,7 @@
             if(currentSession?.user){
               currentSession.user.user_metadata={...(currentSession.user.user_metadata||{}),avatar_url:dataUrl};
             }
-            document.querySelectorAll('.drawer-avatar,.account-avatar').forEach(el=>{
-              el.innerHTML=`<img src="${dataUrl}" alt="Profile photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
-            });
+            applyAvatarToUI(dataUrl);
             feedback.textContent='Profile photo updated successfully.';
           }catch(err){
             feedback.textContent=err?.message||'Could not update profile photo.';
@@ -1680,9 +1729,6 @@
         const input=document.getElementById('referralLink');
         if(!input)return;
         try{await navigator.clipboard.writeText(input.value);document.getElementById('copyReferralBtn').textContent='Copied!';}catch(_){}
-      });
-      document.getElementById('profilePhoto')?.addEventListener('change',e=>{
-        const file=e.target.files?.[0];if(!file)return;const img=document.getElementById('profilePhotoPreview');img.src=URL.createObjectURL(file);img.style.display='inline-block';
       });
       document.getElementById('referralWithdraw')?.addEventListener('click',()=>showModal('Withdraw Referral Balance','Referral withdrawals will be available when the account service is connected.'));
     }
@@ -1732,6 +1778,7 @@
       const key=section.toLowerCase();
       document.querySelectorAll('.section-page').forEach(page=>page.classList.toggle('active',page.id.toLowerCase()===key+'page'));
       document.querySelectorAll('.nav-item').forEach(nav=>nav.classList.toggle('active',key==='tradeables'?nav.dataset.section==='Trading':nav.dataset.section.toLowerCase()===key));
+      document.querySelectorAll('.topbar-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.topbarSection.toLowerCase()===key));
       closeDrawer();
       if(section==='Tradeables'){renderTradeables();if(!Object.keys(marketData).length)refreshMarketData();}
       window.scrollTo({top:0,behavior:'instant'});
