@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews | Synergy</title>
+  <meta name="description" content="Read customer feedback shared with Synergy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="synergy-design.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: flex; flex-direction: column; background: #050505; color: #f8fafc; font-family: "Outfit", system-ui, sans-serif; }
+    .reviews-header { height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 0 clamp(18px, 5vw, 56px); border-bottom: 1px solid rgba(255,255,255,.1); background: rgba(0,0,0,.96); }
+    .reviews-brand { color: #f8fafc; font-size: 14px; font-weight: 500; text-decoration: none; }
+    .reviews-actions { display: flex; align-items: center; gap: clamp(18px, 4vw, 38px); }
+    .reviews-actions a, .menu-panel a { color: #cbd5e1; font-size: 12px; text-decoration: none; }
+    .reviews-actions a:hover, .menu-panel a:hover { color: #fff; }
+    .reviews-menu { position: relative; }
+    .reviews-menu summary { color: #e5e7eb; cursor: pointer; font-size: 18px; line-height: 1; list-style: none; }
+    .reviews-menu summary::-webkit-details-marker { display: none; }
+    .menu-panel { position: absolute; top: 30px; right: 0; z-index: 5; display: grid; min-width: 180px; gap: 12px; padding: 16px; border: 1px solid #263244; border-radius: 8px; background: #0b1017; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+    .reviews-main { width: min(980px, calc(100% - 48px)); margin: 0 auto; padding: 58px 0 72px; flex: 1; }
+    .reviews-heading { margin: 0 auto 34px; text-align: center; }
+    .reviews-eyebrow { margin: 0 0 10px; color: #7dd3fc; font-size: 11px; letter-spacing: .12em; }
+    .reviews-main h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 38px); font-weight: 400; }
+    .reviews-intro { margin: 0; color: #94a3b8; font-size: 13px; }
+    .reviews-grid { columns: 2; column-gap: 16px; }
+    .review-item { display: inline-block; width: 100%; margin: 0 0 16px; break-inside: avoid; }
+    .review-card { padding: 16px; border: 1px solid rgba(255,255,255,.08); border-radius: 2px; background: #0b1017; }
+    .review-stars { margin: 0 0 8px; color: #22d3ee; font-size: 14px; letter-spacing: .05em; }
+    .review-card blockquote { margin: 0; color: #d1d5db; font-size: 13px; line-height: 1.6; }
+    .review-author { display: flex; align-items: center; gap: 12px; padding: 10px 14px 0; }
+    .review-avatar { display: block; width: 36px; height: 36px; flex: none; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; object-fit: cover; }
+    .review-avatar-initial { display: grid; place-items: center; background: #1e293b; color: #e2e8f0; font-size: 13px; }
+    .review-author strong { display: block; color: #f8fafc; font-size: 14px; font-weight: 500; }
+    .review-author small { display: block; margin-top: 2px; color: #94a3b8; font-size: 11px; }
+    .review-disclaimer { margin: 0 0 22px; color: #94a3b8; font-size: 11px; line-height: 1.5; text-align: center; }
+    @media (max-width: 620px) {
+      .reviews-main { width: calc(100% - 32px); padding-top: 48px; }
+      .reviews-grid { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="reviews-header">
+    <a class="reviews-brand" href="index.html">Synergy</a>
+    <nav class="reviews-actions" aria-label="Main navigation">
+      <a href="contact.html">Contact</a>
+      <a href="register.html">Register</a>
+      <a href="login.html">Login</a>
+      <details class="reviews-menu">
+        <summary aria-label="Open navigation menu">☰</summary>
+        <div class="menu-panel">
+          <a href="index.html">Home</a>
+          <a href="reviews.html" aria-current="page">Reviews</a>
+          <a href="faqs.html">FAQs</a>
+          <a href="about-us.html">About Us</a>
+          <a href="copy-trading.html">Copy Trading</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </details>
+    </nav>
+  </header>
+  <main class="reviews-main">
+    <div class="reviews-heading">
+      <p class="reviews-eyebrow">TESTIMONIALS</p>
+      <h1>Words From Our Clients</h1>
+      <p class="reviews-intro">Past customer feedback shared with Synergy.</p>
+    </div>
+    <p class="review-disclaimer">These comments describe individual past experiences; current feature availability may differ. They are not guarantees of results or future performance. Reviewer details are shown with permission.</p>
+    <div class="reviews-grid">
+      <article class="review-item">
+        <div class="review-card">
+          <p class="review-stars" aria-label="4 out of 5 stars">★★★★☆</p>
+          <blockquote>I've been using Synergy for about six months now and it has transformed my approach to trading. Automation lets me focus on strategy.</blockquote>
+        </div>
+        <div class="review-author"><img class="review-avatar" src="images/clayton-harper.png" alt="Clayton Harper" loading="lazy"><div><strong>Clayton Harper</strong><small>Shared with permission</small></div></div>
+      </article>
+      <article class="review-item">
+        <div class="review-card">
+          <p class="review-stars" aria-label="4 out of 5 stars">★★★★☆</p>
+          <blockquote>Copy trading let me follow experienced investors while I learned. The interface is clean and easy to use.</blockquote>
+        </div>
+        <div class="review-author"><img class="review-avatar" src="images/oscar-ross.png" alt="Oscar Ross" loading="lazy"><div><strong>Oscar Ross</strong><small>Shared with permission</small></div></div>
+      </article>
+      <article class="review-item">
+        <div class="review-card">
+          <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+          <blockquote>The best part is diversification. I can copy multiple traders at once and my portfolio feels balanced.</blockquote>
+        </div>
+        <div class="review-author"><img class="review-avatar" src="images/dante-cox.png" alt="Dante Cox" loading="lazy"><div><strong>Dante Cox</strong><small>Shared with permission</small></div></div>
+      </article>
+      <article class="review-item">
+        <div class="review-card">
+          <p class="review-stars" aria-label="4 out of 5 stars">★★★★☆</p>
+          <blockquote>Risk management tools are amazing. I can set limits and sleep well knowing my positions are protected.</blockquote>
+        </div>
+        <div class="review-author"><img class="review-avatar" src="images/pola-mccarthy.png" alt="Pola Mccarthy" loading="lazy"><div><strong>Pola Mccarthy</strong><small>Shared with permission</small></div></div>
+      </article>
+      <article class="review-item">
+        <div class="review-card">
+          <p class="review-stars" aria-label="5 out of 5 stars">★★★★★</p>
+          <blockquote>This platform helped me start earning. Watching professionals trade has taught me valuable strategies.</blockquote>
+        </div>
+        <div class="review-author"><img class="review-avatar" src="images/amy-johnston.png" alt="Amy Johnston" loading="lazy"><div><strong>Amy Johnston</strong><small>Shared with permission</small></div></div>
+      </article>
+      <article class="review-item">
+        <div class="review-card">
+          <p class="review-stars" aria-label="4 out of 5 stars">★★★★☆</p>
+          <blockquote>Love how easy it is to use this platform. The interface is clean and I can track my copied trades in real time.</blockquote>
+        </div>
+        <div class="review-author"><img class="review-avatar" src="images/rosie-watts.png" alt="Rosie Watts" loading="lazy"><div><strong>Rosie Watts</strong><small>Shared with permission</small></div></div>
+      </article>
+    </div>
+  </main>
+  <script src="site-footer.js"></script>
+</body>
+</html>

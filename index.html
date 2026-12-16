@@ -93,11 +93,10 @@
   .card{border:1px solid rgba(255,255,255,.12);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
   body.light-mode .ico .soft{fill:#d3f4dc}
   body.light-mode .ico .bg{fill:#e6f3fc}
-  body.light-mode #trusted, body.light-mode #testimonials{background:#e6f3fc !important;color:#111827 !important}
-  body.light-mode #trusted h2, body.light-mode #trusted h3, body.light-mode #testimonials h2{color:#111827 !important}
-  body.light-mode #trusted p, body.light-mode #testimonials > div > div > p{color:#4b5563 !important}
-  body.light-mode #trusted .card, body.light-mode #testimonials .testi-card{background:#fff !important;border-color:#dbeafe !important;color:#111827 !important;box-shadow:0 4px 14px rgba(15,23,42,.06) !important}
-  body.light-mode #testimonials .testi-card p{color:#374151 !important}
+  body.light-mode #trusted{background:#e6f3fc !important;color:#111827 !important}
+  body.light-mode #trusted h2, body.light-mode #trusted h3{color:#111827 !important}
+  body.light-mode #trusted p{color:#4b5563 !important}
+  body.light-mode #trusted .card{background:#fff !important;border-color:#dbeafe !important;color:#111827 !important;box-shadow:0 4px 14px rgba(15,23,42,.06) !important}
 
   /* ---- Reveal animations ---- */
   .rv-head{opacity:0;transform:translateY(-14px);transition:opacity 1s ease,transform 1s cubic-bezier(.22,.75,.25,1)}
@@ -426,7 +425,6 @@
 #about p{font-size:19.1px}
 #copy .copy__body{font-size:21.4px}
 #portfolios .pc-p{font-size:21.4px}
-#testimonials p{font-size:13.5px}
 @media (max-width:520px){
   #top .max-w-4xl > p:first-of-type{font-size:13.5px}
   #top .max-w-4xl > p:nth-of-type(2){font-size:13.5px}
@@ -473,7 +471,7 @@
       <a href="#top" data-menu-link>Home</a>
       <a href="faqs.html" data-menu-link>FAQs</a>
       <a href="plans.html" data-menu-link>Plans</a>
-      <a href="#testimonials" data-menu-link>Reviews</a>
+      <a href="reviews.html" data-menu-link>Reviews</a>
       <a href="login.html" data-menu-link>Sign In</a>
       <a href="register.html" data-menu-link>Sign Up</a>
       <a href="buy-crypto.html" data-menu-link>Buy Crypto</a>
@@ -1022,74 +1020,7 @@
   </div>
 </section>
 
-<!-- ========== 4. TESTIMONIALS (dark) ========== -->
-<section id="testimonials" class="bg-black text-white py-16 md:py-24">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-12">
-      <h2 class="text-2xl sm:text-3xl font-light mb-3 text-white">Built for today's ambitious earners</h2>
-      <p class="text-xs text-gray-400">Thousands of Forex traders use Synergy every day to help change their financial outlook.</p>
-    </div>
 
-    <!-- Sample testimonials: replace with real ones -->
-    <div class="columns-1 sm:columns-2 lg:columns-3 gap-5 [&>*]:mb-5 [&>*]:break-inside-avoid">
-
-      <div class="testi-card bg-[#0b101d] rounded-xl border border-white/10 shadow-lg p-5">
-        <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
-        <p class="text-xs text-gray-300 leading-relaxed mb-4">I've been using Synergy for about six months now and it has transformed my approach to trading. Automation lets me focus on strategy.</p>
-        <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[12.4px] text-gray-400">Verified user</div></div>
-          <img src="https://randomuser.me/api/portraits/men/11.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
-        </div>
-      </div>
-
-      <div class="testi-card bg-[#0b101d] rounded-xl border border-white/10 shadow-lg p-5">
-        <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
-        <p class="text-xs text-gray-300 leading-relaxed mb-4">Copy trading let me follow experienced investors while I learned. The interface is clean and easy to use.</p>
-        <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[12.4px] text-gray-400">Investor</div></div>
-          <img src="https://randomuser.me/api/portraits/women/22.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
-        </div>
-      </div>
-
-      <div class="testi-card bg-[#0b101d] rounded-xl border border-white/10 shadow-lg p-5">
-        <div class="text-cyan-400 text-sm mb-2.5">★★★★★</div>
-        <p class="text-xs text-gray-300 leading-relaxed mb-4">The best part is diversification. I can copy multiple traders at once and my portfolio feels balanced.</p>
-        <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[12.4px] text-gray-400">User</div></div>
-          <img src="https://randomuser.me/api/portraits/men/45.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
-        </div>
-      </div>
-
-      <div class="testi-card bg-[#0b101d] rounded-xl border border-white/10 shadow-lg p-5">
-        <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
-        <p class="text-xs text-gray-300 leading-relaxed mb-4">Risk management tools are amazing. I can set limits and sleep well knowing my positions are protected.</p>
-        <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[12.4px] text-gray-400">User</div></div>
-          <img src="https://randomuser.me/api/portraits/women/50.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
-        </div>
-      </div>
-
-      <div class="testi-card bg-[#0b101d] rounded-xl border border-white/10 shadow-lg p-5">
-        <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
-        <p class="text-xs text-gray-300 leading-relaxed mb-4">This platform helped me start earning. Watching professionals trade has taught me valuable strategies.</p>
-        <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[12.4px] text-gray-400">User</div></div>
-          <img src="https://randomuser.me/api/portraits/men/62.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
-        </div>
-      </div>
-
-      <div class="testi-card bg-[#0b101d] rounded-xl border border-white/10 shadow-lg p-5">
-        <div class="text-cyan-400 text-sm mb-2.5">★★★★☆</div>
-        <p class="text-xs text-gray-300 leading-relaxed mb-4">Love how easy it is to use this platform. The interface is clean and I can track my copied trades in real time.</p>
-        <div class="flex items-center justify-between">
-          <div><div class="text-xs font-medium text-white">Sample User</div><div class="text-[12.4px] text-gray-400">User</div></div>
-          <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="" class="h-8 w-8 rounded-full object-cover ring-2 ring-white/10">
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
 <!-- ========== FOOTER ========== -->
 <footer id="footer" class="bg-navy-900 border-t border-white/10 pt-12 pb-20 md:py-14">
   <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1283,5 +1214,6 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <!--End of Tawk.to Script-->
+  <script src="site-footer.js"></script>
 </body>
 </html>
