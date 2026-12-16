@@ -4,8 +4,8 @@
   --synergy-page: #f4f7fb;
   --synergy-surface: #ffffff;
   --synergy-surface-raised: #eaf0f7;
-  --synergy-ink: #172033;
-  --synergy-muted: #526273;
+  --synergy-ink: #0b1220;
+  --synergy-muted: #334155;
   --synergy-border: #d7e0eb;
   --synergy-accent: #087f75;
   --synergy-accent-hover: #06675f;
@@ -187,7 +187,7 @@ body.light-mode .bg-navy-900\/95 {
   color: var(--synergy-ink) !important;
 }
 
-body.light-mode .bg-white\/10,
+body.light-mode .bg-white\/10:not(.hero-bg *),
 body.light-mode .prose-page .bg-white\/10 {
   background-color: var(--synergy-surface) !important;
   border-color: var(--synergy-border) !important;
@@ -201,16 +201,41 @@ body.light-mode .border-white\/20 {
   border-color: var(--synergy-border) !important;
 }
 
-body.light-mode .text-gray-200,
-body.light-mode .text-gray-300,
-body.light-mode .text-gray-400,
+body.light-mode :not(.hero-bg) > .text-gray-200,
+body.light-mode .prose-page .text-gray-200,
+body.light-mode .prose-page .text-gray-300,
+body.light-mode .prose-page .text-gray-400,
+body.light-mode .bg-navy-900 .text-gray-300,
+body.light-mode .bg-navy-900 .text-gray-400,
 body.light-mode .text-slate-300,
 body.light-mode .text-slate-400 {
   color: var(--synergy-muted) !important;
 }
 
-body.light-mode main .text-white:not(.bg-sky-500):not(.bg-sky-600):not(.bg-accent):not(.bg-emerald-500):not(.bg-emerald-600):not([class*="bg-"]),
-body.light-mode section:not(.summary-card):not(.mining-summary):not(.hero-bg) .text-white:not([class*="bg-"]) {
+body.light-mode p,
+body.light-mode li,
+body.light-mode .text-gray-500,
+body.light-mode .text-gray-600,
+body.light-mode .text-gray-700,
+body.light-mode .text-slate-500,
+body.light-mode .text-slate-600,
+body.light-mode .text-slate-700 {
+  color: var(--synergy-muted);
+}
+
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode h4,
+body.light-mode .text-gray-800,
+body.light-mode .text-gray-900,
+body.light-mode .text-slate-800,
+body.light-mode .text-slate-900 {
+  color: var(--synergy-ink);
+}
+
+body.light-mode main .text-white:not(.bg-sky-500):not(.bg-sky-600):not(.bg-accent):not(.bg-emerald-500):not(.bg-emerald-600):not([class*="bg-"]):not(.hero-bg *):not(.copy .card *),
+body.light-mode section:not(.summary-card):not(.mining-summary):not(.hero-bg):not(.copy) .text-white:not([class*="bg-"]) {
   color: var(--synergy-ink) !important;
 }
 
