@@ -722,13 +722,6 @@
           </div>
         </section>
 
-        <section class="pro-panel" aria-label="Your wallets">
-          <section class="user-wallet-panel" aria-label="Your wallets">
-            <div class="user-wallet-heading"><div><h2>My Wallets</h2><p>Live SynergyechoTrade balances</p></div><button type="button" id="refreshWalletData" class="wallet-refresh">Refresh</button></div>
-            <div id="userWalletGrid" class="user-wallet-grid"><p class="wallet-loading">Loading your wallets…</p></div>
-            <p id="walletDataStatus" class="wallet-data-status" aria-live="polite"></p>
-          </section>
-        </section>
       </div>
     </div>
   </main></section>
@@ -1208,6 +1201,7 @@
       let walletDataReady = false;
       const walletGrid = document.getElementById('userWalletGrid');
       const walletStatus = document.getElementById('walletDataStatus');
+      const setWalletStatus = (message) => { if (walletStatus) walletStatus.textContent = message; };
       const transactionList = document.getElementById('userTransactionHistory');
       const transactionStatus = document.getElementById('transactionHistoryStatus');
       const holdingWalletGrid = document.getElementById('holdingWalletGrid');
@@ -1230,7 +1224,7 @@
       function renderUserWallets() {
         const order = ['USD','USDT','EUR','GBP'];
         if (!currentWallets.length) {
-          walletGrid.innerHTML = '<p class="user-wallet-empty">No wallets were found for this account yet.</p>';
+          if (walletGrid) walletGrid.innerHTML = '<p class="user-wallet-empty">No wallets were found for this account yet.</p>';
           if (holdingWalletGrid) holdingWalletGrid.innerHTML = '<p class="user-wallet-empty">No wallets were found for this account yet.</p>';
           return;
         }
@@ -1242,7 +1236,7 @@
           const amountText = moneyText(balance,w.currency_code || '');
           return `<article class="user-wallet-card"><div class="user-wallet-currency">${currency} WALLET</div><div class="user-wallet-amount">${amountText}</div></article>`;
         }).join('');
-        walletGrid.innerHTML = cards;
+        if (walletGrid) walletGrid.innerHTML = cards;
         if (holdingWalletGrid) holdingWalletGrid.innerHTML = cards;
         const holdingUsd=sorted.reduce((sum,w)=>{const code=String(w.currency_code||'').toUpperCase();if(code!=='USD'&&code!=='USDT')return sum;const row=currentBalances.get(String(w.id));const b=row?(row.balance??row.available_balance??row.total_balance??0):0;return sum+Number(b||0);},0);
         const holdingTotal = document.getElementById('holdingPortfolioValue');
@@ -1383,13 +1377,13 @@
 
       async function loadUserWalletData() {
         walletDataReady = false;
-        walletStatus.textContent = 'Refreshing wallet data…';
+        setWalletStatus('Refreshing wallet data…');
         transactionStatus.textContent = '';
         const { data: walletsData, error: walletsError } = await synergySupabase
           .from('wallets').select('id,user_id,currency_code').eq('user_id', authenticatedUser.id);
         if (walletsError) {
-          walletGrid.innerHTML = '<p class="user-wallet-empty">Unable to load wallets. Please refresh and try again.</p>';
-          walletStatus.textContent = `Wallet loading error: ${walletsError.message}`;
+          if (walletGrid) walletGrid.innerHTML = '<p class="user-wallet-empty">Unable to load wallets. Please refresh and try again.</p>';
+          setWalletStatus(`Wallet loading error: ${walletsError.message}`);
           transactionList.innerHTML = '<p class="user-wallet-empty">Transaction history is unavailable until wallets can be loaded.</p>';
           transactionStatus.textContent = `Wallet transaction history error: ${walletsError.message}`;
           return;
@@ -1401,7 +1395,7 @@
           walletDataReady = true;
           currentBalances = new Map();
           renderUserWallets(); renderUserTransactions();
-          walletStatus.textContent = 'No wallets are linked to this account.';
+          setWalletStatus('No wallets are linked to this account.');
           transactionStatus.textContent = 'No wallets are linked to this account.';
           return;
         }
@@ -1413,8 +1407,8 @@
           renderUserWallets();
           transactionList.innerHTML = '<p class="user-wallet-empty">Transaction history is unavailable because wallet balances could not be verified.</p>';
           transactionStatus.textContent = `Wallet transaction history error: ${balancesError.message}`;
-          walletStatus.textContent = `Balance loading error: ${balancesError.message}`;
-          if (holdingWalletStatus) holdingWalletStatus.textContent = walletStatus.textContent;
+          setWalletStatus(`Balance loading error: ${balancesError.message}`);
+          if (holdingWalletStatus) holdingWalletStatus.textContent = walletStatus?.textContent || `Balance loading error: ${balancesError.message}`;
           return;
         }
         currentBalances = new Map((balancesData || []).map(row => [String(row.wallet_id), row]));
@@ -1435,19 +1429,20 @@
           renderUserWallets();
           transactionList.innerHTML = '<p class="user-wallet-empty">Unable to load transaction history.</p>';
           transactionStatus.textContent = `Transaction loading error: ${txError.message || 'Unknown error'}`;
-          walletStatus.textContent = 'Wallet balances loaded. Transaction history could not be read.';
+          setWalletStatus('Wallet balances loaded. Transaction history could not be read.');
           return;
         }
         currentTransactions = txData;
         renderUserWallets();
         renderUserTransactions();
         transactionStatus.textContent = `${currentTransactions.length} wallet transaction(s) loaded.`;
-        walletStatus.textContent = `Updated ${new Date().toLocaleTimeString()}.`;
-        if (holdingWalletStatus) holdingWalletStatus.textContent = walletStatus.textContent;
+        setWalletStatus(`Updated ${new Date().toLocaleTimeString()}.`);
+        if (holdingWalletStatus) holdingWalletStatus.textContent = walletStatus?.textContent || `Updated ${new Date().toLocaleTimeString()}.`;
       }
 
-      document.getElementById('refreshWalletData').addEventListener('click', () => {
-        loadUserWalletData().then(loadUserFinancialSummary).catch(error => { console.error('Wallet refresh failed:', error); walletStatus.textContent = 'Could not refresh wallet data.'; });
+      const refreshWalletData = document.getElementById('refreshWalletData');
+      if (refreshWalletData) refreshWalletData.addEventListener('click', () => {
+        loadUserWalletData().then(loadUserFinancialSummary).catch(error => { console.error('Wallet refresh failed:', error); setWalletStatus('Could not refresh wallet data.'); });
       });
       async function uploadDepositEvidence(depositId, file) {
         const allowedTypes = new Set(['image/jpeg', 'image/png', 'image/webp']);
