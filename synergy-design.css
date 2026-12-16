@@ -15,6 +15,8 @@
   --synergy-teal: var(--synergy-accent);
   --synergy-teal-hover: var(--synergy-accent-hover);
   --synergy-focus: rgba(8, 127, 117, .3);
+  --synergy-card-radius: 16px;
+  --synergy-card-shadow: 0 12px 32px rgba(11, 20, 35, .08);
   --accent: var(--synergy-accent);
 }
 
@@ -44,6 +46,7 @@ body:has(.site-drawer):not(.light-mode) {
   --synergy-teal: var(--synergy-accent);
   --synergy-teal-hover: var(--synergy-accent-hover);
   --synergy-focus: rgba(56, 199, 181, .35);
+  --synergy-card-shadow: 0 16px 40px rgba(0, 0, 0, .22);
   --page: var(--synergy-page);
   --panel: var(--synergy-surface);
   --line: var(--synergy-border);
@@ -329,6 +332,87 @@ input:disabled,
 select:disabled,
 textarea:disabled {
   cursor: not-allowed;
+}
+
+body {
+  line-height: 1.55;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.2;
+}
+
+p,
+li {
+  line-height: 1.6;
+}
+
+.card,
+.panel,
+.content-panel,
+.form-card,
+.plan-card,
+.review-card {
+  border: 1px solid var(--synergy-border);
+  border-radius: var(--synergy-card-radius);
+  box-shadow: var(--synergy-card-shadow);
+}
+
+.bg-white.rounded-2xl,
+.bg-white\/95.rounded-2xl {
+  border-color: var(--synergy-border);
+  border-radius: var(--synergy-card-radius) !important;
+  box-shadow: var(--synergy-card-shadow);
+}
+
+button[type="submit"],
+input[type="submit"] {
+  border-radius: 10px;
+}
+
+.bg-navy-900 {
+  background-color: var(--synergy-navy) !important;
+}
+
+.bg-sky-500,
+.bg-sky-600,
+.bg-blue-500,
+.bg-blue-600,
+.bg-cyan-500 {
+  background-color: var(--synergy-accent) !important;
+}
+
+.hover\:bg-sky-600:hover,
+.hover\:bg-blue-700:hover {
+  background-color: var(--synergy-accent-hover) !important;
+}
+
+.text-sky-300,
+.text-sky-400,
+.text-sky-500,
+.text-sky-600,
+.text-blue-500,
+.text-blue-600,
+.text-cyan-500,
+.text-cyan-600 {
+  color: var(--synergy-accent) !important;
+}
+
+.hover\:text-sky-300:hover,
+.hover\:text-sky-600:hover,
+.hover\:text-blue-700:hover {
+  color: var(--synergy-accent-hover) !important;
+}
+
+.from-sky-500 {
+  --tw-gradient-from: var(--synergy-accent) var(--tw-gradient-from-position) !important;
+}
+
+.to-cyan-500 {
+  --tw-gradient-to: var(--synergy-accent-hover) var(--tw-gradient-to-position) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
