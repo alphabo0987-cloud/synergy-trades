@@ -47,9 +47,10 @@
     .pagination{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#a8b6c9;font-size:13.5px}
     .page-button{padding:3px;font-size:16.9px}
     .page-button:disabled{opacity:.35;cursor:default}
-    .asset-list{display:grid;gap:7px}
-    .asset-row{min-height:72px;display:grid;grid-template-columns:42px minmax(0,1fr) minmax(165px,.34fr) 42px;align-items:center;gap:16px;padding:10px 16px;border:1px solid #263951;border-radius:11px;background:var(--panel);transition:border-color .18s,background .18s,transform .18s}
-    .asset-row:hover{border-color:#3b5675;background:#192b43;transform:translateY(-1px)}
+    .asset-list{display:grid;gap:0;border:1px solid #223249;border-radius:12px;overflow:hidden;background:#0d1626}
+    .asset-row{min-height:54px;display:grid;grid-template-columns:36px minmax(0,1fr) minmax(130px,.34fr) 36px;align-items:center;gap:12px;padding:8px 14px;border:0;border-bottom:1px solid rgba(255,255,255,.06);border-radius:0;background:transparent;transition:background .15s}
+    .asset-row:last-child{border-bottom:0}
+    .asset-row:hover{background:#152338}
     .asset-row[data-asset-id]{cursor:pointer}
     .asset-detail{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px 18px;border:0;background:transparent;box-shadow:none;padding:0}
     .asset-detail-top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-2px}
@@ -74,13 +75,17 @@
     .detail-field{display:grid;gap:6px}.detail-field label{color:#94a3b8;font-size:11px}.detail-field input,.detail-field select{width:100%;min-height:42px;border:1px solid #34445a;border-radius:8px;background:#101b2b;color:#e7edf4;padding:0 10px;font:14px Outfit,system-ui,sans-serif}.detail-tp,.detail-sl{display:none}.detail-exec .detail-action-row{grid-column:1/-1}
     .asset-detail > div:not(.asset-detail-top):not(.detail-exec){grid-column:1}
     .detail-exec-tabs{padding-bottom:2px}
-    .detail-mode-btn{min-height:34px;border:0;border-radius:3px;background:#e6edf2;color:#9aa5b1}
-    .detail-mode-btn.active{background:#087f75;color:#fff}
-    .detail-field input,.detail-field select{background:#fff;border-color:#d8e1e8;color:#9aa5b1}
-    .detail-buy,.detail-sell{min-height:42px;border-radius:3px}
+    .detail-mode-btn{min-height:36px;border:1px solid #34445a;border-radius:8px;background:transparent;color:#a8b6c9}
+    .detail-mode-btn.active{border-color:#087f75;background:#087f75;color:#fff}
+    .detail-field input,.detail-field select{background:#101b2b;border-color:#34445a;color:#e7edf4}
+    body.light-mode .detail-field input,body.light-mode .detail-field select{background:#fff;border-color:#cbd5e1;color:#111827}
+    body.light-mode .asset-list{background:#fff;border-color:#d7e0eb}
+    body.light-mode .asset-row{border-bottom-color:#e2e8f0}
+    body.light-mode .asset-row:hover{background:#f1f5f9}
+    .detail-buy,.detail-sell{min-height:42px;border-radius:8px}
     @media(max-width:900px){.asset-detail{grid-template-columns:minmax(0,1fr) 220px}.asset-detail-chart{height:380px}}
     @media(max-width:700px){.asset-detail{grid-template-columns:1fr}.asset-detail-top,.asset-detail > div:not(.asset-detail-top):not(.detail-exec),.detail-exec{grid-column:1}.detail-exec{grid-row:auto}.asset-detail-chart{height:330px}.detail-exec{grid-template-columns:1fr}.detail-exec-tabs,.detail-action-row{grid-column:1}}
-    .asset-icon{position:relative;width:38px;height:38px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#1d3048;color:#dbe4ee;font-size:13.5px;font-weight:600}
+    .asset-icon{position:relative;width:32px;height:32px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#1d3048;color:#dbe4ee;font-size:12px;font-weight:600}
     .asset-icon img{width:100%;height:100%;object-fit:cover}
     .icon-fallback{position:absolute;inset:0;display:grid;place-items:center;background:#1d3048;color:#dbe4ee;font-size:11.3px;font-weight:600}
     .asset-icon.is-flag{font-family:system-ui,sans-serif;font-size:22.5px}
@@ -108,7 +113,7 @@
     .drawer.is-open{transform:translateX(0)}
     .drawer a,.drawer button{width:100%;display:block;padding:12px 10px;border:0;border-radius:8px;background:transparent;color:#dce4ec;text-align:left;font-size:15.8px;cursor:pointer}
     .drawer a:hover,.drawer button:hover{background:#1a2b42}
-    .bottom-nav{position:fixed;z-index:5;inset:auto 0 0;width:100%;min-height:72px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #263951;background:rgba(11,18,32,.97);backdrop-filter:blur(14px);padding:6px max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left))}
+    .bottom-nav{position:fixed;z-index:5;inset:auto 0 0;width:100%;min-height:72px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #263951;background:rgba(11,18,32,.97);backdrop-filter:blur(14px);padding:6px max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left))}
     .bottom-nav a,.bottom-nav button{min-width:0;display:grid;place-content:center;justify-items:center;gap:5px;border:0;border-radius:10px;background:transparent;color:#a8b6c9;font-size:12.4px;cursor:pointer}
     .bottom-nav svg{width:19px;height:19px;fill:currentColor}
     .bottom-nav [aria-current="page"]{color:var(--accent)}
@@ -128,6 +133,52 @@
     body.light-mode .drawer a,body.light-mode .drawer button{color:#111827}
     body.light-mode #theme-toggle .moon-icon{display:none!important}
     body.light-mode #theme-toggle .sun-icon{display:block!important}
+    .drawer-theme-toggle{display:flex!important;align-items:center;gap:10px}
+    .drawer-theme-toggle svg{width:18px;height:18px}
+    .drawer-theme-toggle .sun-icon{display:none}
+    body.light-mode .drawer-theme-toggle .moon-icon{display:none}
+    body.light-mode .drawer-theme-toggle .sun-icon{display:block}
+    .drawer #refreshMarkets{margin-top:8px;color:#8da0b5}
+    @media(max-width:700px){
+      body:not(.light-mode){--page:#000;background:#000}
+      .topbar{height:38px;border-bottom-color:#151b23;background:#05080c}
+      .topbar-inner{width:100%;padding:0 12px;gap:13px}
+      .icon-button{width:17px;height:24px;padding:4px 0}
+      .icon-button svg{width:13px;height:13px}
+      .brand{font-size:12px;font-weight:600;letter-spacing:0}
+      .account{gap:14px;font-size:10px}
+      .account-link{max-width:70px}
+      .account-balance{font-size:10px}
+      .topbar #theme-toggle{display:none!important}
+      main{width:calc(100% - 30px);min-height:calc(100vh - 90px);padding:7px 0 76px}
+      #assetsView{padding:0}
+      .market-heading{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      .filters{grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
+      .filters select{min-height:30px;padding:0 7px;border-radius:3px;border-color:#26313d;background:#020407;color:#9daab8;font-size:9px}
+      .search-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+      .search-input{min-height:28px;padding:0 8px;border-radius:4px;border-color:#26313d;background:#020407;color:#dce4ec;font-size:10px}
+      .pagination{gap:5px;font-size:9px}
+      .page-button{padding:2px;font-size:13px}
+      .refresh-button{display:none}
+      .market-meta{min-height:0;margin:0}
+      .market-status:not(.is-error){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+      .market-status.is-error{display:block;margin:4px 0 6px;font-size:10px}
+      .asset-list{gap:3px;border:0;border-radius:0;overflow:visible;background:transparent}
+      .asset-row{min-height:54px;grid-template-columns:25px minmax(0,1fr) minmax(88px,.34fr) 24px;gap:10px;padding:6px;border:0;border-radius:6px;background:#0b1118}
+      .asset-row:last-child{border-bottom:0}
+      .asset-row:hover{background:#101820}
+      .asset-icon{width:24px;height:24px;border-radius:3px;font-size:10px}
+      .asset-icon.is-flag{font-size:20px}
+      .asset-symbol,.asset-price{font-size:10px;font-weight:500}
+      .asset-name,.asset-change{font-size:9px}
+      .star-button{width:24px;height:28px;font-size:16px}
+      .bottom-nav{min-height:46px;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px max(8px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(8px,env(safe-area-inset-left));border-color:#151b23;background:#080b0f}
+      .bottom-nav a,.bottom-nav button{gap:2px;font-size:9px}
+      .bottom-nav svg{width:15px;height:15px}
+      body.light-mode .topbar{background:#fff;border-color:#dbe4ef}
+      body.light-mode .asset-row{background:#fff;border-color:#e2e8f0}
+      body.light-mode .filters select,body.light-mode .search-input{background:#fff;border-color:#cbd5e1}
+    }
   </style>
   <link rel="stylesheet" href="synergy-design.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23087f75%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%2338c7b5%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230b1423%27/%3E%3Cpath d=%27M16 40 L27 28 L35 35 L48 20%27 fill=%27none%27 stroke=%27url(%23g)%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M39 20 H48 V29%27 fill=%27none%27 stroke=%27url(%23g)%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
@@ -150,10 +201,16 @@
   <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
   <aside class="drawer" id="drawer" aria-label="Trading navigation" aria-hidden="true" inert>
     <a href="dashboard.html" class="drawer-home">← Dashboard</a>
+    <button type="button" class="drawer-theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+      <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg>
+      <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+      <span>Toggle theme</span>
+    </button>
     <button type="button" data-view="assets">Assets</button>
     <button type="button" data-view="openTrades">Trade</button>
     <button type="button" data-view="closedTrades">Closed Trades</button>
     <button type="button" data-view="watchlist">Star</button>
+    <button type="button" id="refreshMarkets">Refresh quotes</button>
   </aside>
 
   <main>
@@ -171,7 +228,7 @@
           <option value="stocks">STOCKS (18)</option>
         </select>
         <select id="sortFilter" aria-label="Order assets">
-          <option value="type">SORT BY</option>
+          <option value="type">ORDER BY</option>
           <option value="symbol">SYMBOL (A–Z)</option>
           <option value="price-desc">PRICE: HIGH TO LOW</option>
           <option value="price-asc">PRICE: LOW TO HIGH</option>
@@ -186,7 +243,6 @@
           <button class="page-button" id="previousPage" type="button" aria-label="Previous page" disabled>‹</button>
           <button class="page-button" id="nextPage" type="button" aria-label="Next page" disabled>›</button>
         </div>
-        <button class="refresh-button" id="refreshMarkets" type="button" aria-label="Refresh market quotes" title="Refresh">↻</button>
       </div>
       <div class="market-meta">
         <span class="market-status" id="marketStatus" role="status" aria-live="polite">Loading market quotes…</span>
@@ -244,9 +300,6 @@
     <button type="button" data-view="closedTrades" aria-label="Closed Trades">
       <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10z"/></svg><span>Closed Trades</span>
     </button>
-    <a href="reviews.html" aria-label="Reviews">
-      <svg viewBox="0 0 24 24"><path d="m12 2 2.9 6 6.6 1-4.8 4.7 1.1 6.7L12 17.2l-5.8 3.2 1.1-6.7L2.5 9l6.6-1z"/></svg><span>Reviews</span>
-    </a>
     <button type="button" data-view="watchlist" aria-label="Starred assets">
       <svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9L12 17.8l-6.2 3.3L7 14.2 2 9.3l6.9-1z"/></svg><span>Star</span>
     </button>
@@ -269,7 +322,7 @@
       ['USDCAD','USD','CAD'],['USDCHF','USD','CHF'],['USDJPY','USD','JPY'],['USDZAR','USD','ZAR'],['ZARJPY','ZAR','JPY']
     ];
     const CURRENCY_FLAGS={AUD:'🇦🇺',CAD:'🇨🇦',CHF:'🇨🇭',EUR:'🇪🇺',GBP:'🇬🇧',JPY:'🇯🇵',NZD:'🇳🇿',USD:'🇺🇸',ZAR:'🇿🇦'};
-    const PAGE_SIZE=15;
+    const PAGE_SIZE=100;
     const marketState={etf:[],crypto:[],forex:[],stocks:[]};
     const providerTimes={};
     let activeUser=null;
@@ -427,7 +480,7 @@
       page=Math.min(page,pageCount);
       const start=(page-1)*PAGE_SIZE;
       const pageItems=items.slice(start,start+PAGE_SIZE);
-      $('#pageLabel').textContent=`(${items.length?page:0} / ${pageCount})`;
+      $('#pageLabel').textContent=`(${items.length?page:0}/${pageCount})`;
       $('#previousPage').disabled=page<=1||!items.length;
       $('#nextPage').disabled=page>=pageCount||!items.length;
       $('#assetList').innerHTML=pageItems.length?pageItems.map(asset=>{
@@ -713,10 +766,12 @@
   <script>
     (function(){
       var btn=document.getElementById('theme-toggle');
-      function apply(t){var l=t==='light';document.body.classList.toggle('light-mode',l);document.body.classList.toggle('dark-mode',!l);if(btn)btn.setAttribute('aria-pressed',String(l));}
+      var drawerTheme=document.querySelector('.drawer-theme-toggle');
+      function apply(t){var l=t==='light';document.body.classList.toggle('light-mode',l);document.body.classList.toggle('dark-mode',!l);if(btn)btn.setAttribute('aria-pressed',String(l));if(drawerTheme)drawerTheme.setAttribute('aria-pressed',String(l));}
       var s='dark';try{s=localStorage.getItem('synergy-theme')||'dark';}catch(_){}
       apply(s);
       if(btn)btn.addEventListener('click',function(){var n=document.body.classList.contains('light-mode')?'dark':'light';apply(n);try{localStorage.setItem('synergy-theme',n);}catch(_){}});
+      if(drawerTheme)drawerTheme.addEventListener('click',function(){if(btn)btn.click();});
     })();
   </script>
 </body>
