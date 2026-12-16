@@ -413,7 +413,7 @@
     if (target === 'en') {
       document.cookie = 'googtrans=/en/en; path=/';
       document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
-      if (userTriggered && document.querySelector('.goog-te-combo')) window.location.reload();
+      if (userTriggered) window.location.reload();
       return;
     }
 

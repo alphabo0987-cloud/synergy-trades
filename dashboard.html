@@ -2674,8 +2674,8 @@
     try { localStorage.setItem('synergy-lang', languageSelect.value); } catch (_) {}
     document.documentElement.dir = languageSelect.value === 'ar' ? 'rtl' : 'ltr';
     if (languageSelect.value === 'en') {
-      document.cookie = 'googtrans=/en/en; path=/';
-      document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax';
+      document.cookie = `googtrans=; path=${window.location.pathname.substring(0, window.location.pathname.lastIndexOf('/') + 1)}; expires=Thu, 01 Jan 1970 00:00:00 GMT; SameSite=Lax`;
       window.location.reload();
       return;
     }
