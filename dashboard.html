@@ -1548,11 +1548,50 @@
           <button class="account-status-row" type="button" data-verification="identity"><span class="account-status-icon" style="background:#dc4964">●</span><span>Identity Verification</span><small>Pending ›</small></button>
           <button class="account-status-row" type="button" data-verification="address"><span class="account-status-icon" style="background:#55509b">⌂</span><span>Address Verification</span><small>Pending ›</small></button>`;
       } else if(action==='Update Profile Photo'){
-        content=form(action,`<div class="account-field account-wide"><label for="profilePhoto">Choose Profile Photo</label><input id="profilePhoto" type="file" accept="image/*"></div><div class="account-field account-wide" style="text-align:center"><img id="profilePhotoPreview" alt="Selected profile preview" style="width:100px;height:100px;border-radius:50%;object-fit:cover;display:none"></div>`,'Update Photo');
+        const currentAvatar=currentSession?.user?.user_metadata?.avatar_url||'';
+        content=form(action,`
+          <div class="account-field account-wide" style="display:flex;flex-direction:column;align-items:center;gap:14px">
+            <div style="position:relative;width:112px;height:112px;border-radius:50%;overflow:hidden;border:3px solid var(--synergy-accent,#087f75);background:var(--synergy-surface-raised,#eaf0f7);display:grid;place-items:center">
+              <img id="profilePhotoPreview" src="${currentAvatar}" alt="Profile preview" style="width:100%;height:100%;object-fit:cover;${currentAvatar?'':'display:none'}">
+              <span id="profilePhotoPlaceholder" style="font-size:38px;color:#94a3b8;${currentAvatar?'display:none':''}">●</span>
+            </div>
+            <label id="profileDropzone" for="profilePhoto" style="width:100%;padding:22px 16px;border:2px dashed var(--synergy-border,#cbd5e1);border-radius:12px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s">
+              <div style="font-weight:600;font-size:14px;margin-bottom:4px">Click to upload or drag &amp; drop</div>
+              <div style="font-size:12px;color:var(--synergy-muted,#64748b)">PNG, JPG, or WebP (max 5 MB, auto-cropped to 256×256)</div>
+              <input id="profilePhoto" type="file" accept="image/png,image/jpeg,image/webp" style="display:none">
+            </label>
+          </div>`,'Save Profile Photo');
       }
       root.innerHTML=content;
       showSection('AccountSubpage');
       document.getElementById('accountSubpageBack')?.addEventListener('click',()=>showSection('Account'));
+      const photoInput=document.getElementById('profilePhoto');
+      const photoDropzone=document.getElementById('profileDropzone');
+      const photoPreview=document.getElementById('profilePhotoPreview');
+      const photoPlaceholder=document.getElementById('profilePhotoPlaceholder');
+      if(photoInput&&photoPreview){
+        const showPreview=file=>{
+          if(!file||!file.type.startsWith('image/')) return;
+          const url=URL.createObjectURL(file);
+          photoPreview.src=url;
+          photoPreview.style.display='block';
+          if(photoPlaceholder) photoPlaceholder.style.display='none';
+        };
+        photoInput.addEventListener('change',()=>showPreview(photoInput.files&&photoInput.files[0]));
+        if(photoDropzone){
+          photoDropzone.addEventListener('dragover',e=>{e.preventDefault();photoDropzone.style.borderColor='var(--synergy-accent,#087f75)';});
+          photoDropzone.addEventListener('dragleave',()=>{photoDropzone.style.borderColor='var(--synergy-border,#cbd5e1)';});
+          photoDropzone.addEventListener('drop',e=>{
+            e.preventDefault();
+            photoDropzone.style.borderColor='var(--synergy-border,#cbd5e1)';
+            const file=e.dataTransfer?.files?.[0];
+            if(file){
+              const dt=new DataTransfer();dt.items.add(file);photoInput.files=dt.files;
+              showPreview(file);
+            }
+          });
+        }
+      }
       root.querySelectorAll('[data-verification]').forEach(tab=>tab.addEventListener('click',()=>openVerificationPage(tab.dataset.verification)));
       document.querySelectorAll('.account-transfer-form').forEach(f=>f.addEventListener('submit',e=>{
         e.preventDefault();const amount=Number(f.querySelector('input').value);const msg=f.querySelector('.account-feedback');
@@ -1577,6 +1616,48 @@
           feedback.textContent='Updating password…';
           const {error}=await synergySupabase.auth.updateUser({password:newPw});
           feedback.textContent=error?(error.message||'Could not update password.'):'Password updated successfully.';
+          return;
+        }
+        if(action==='Update Profile Photo'){
+          const input=document.getElementById('profilePhoto');
+          const file=input&&input.files&&input.files[0];
+          if(!file){feedback.textContent='Please select an image file first.';return;}
+          if(file.size>5*1024*1024){feedback.textContent='Image must be 5 MB or smaller.';return;}
+          feedback.textContent='Processing and saving photo…';
+          try{
+            const dataUrl=await new Promise((resolve,reject)=>{
+              const reader=new FileReader();
+              reader.onerror=()=>reject(new Error('Could not read the selected file.'));
+              reader.onload=()=>{
+                const img=new Image();
+                img.onerror=()=>reject(new Error('Invalid image file.'));
+                img.onload=()=>{
+                  const size=256;
+                  const canvas=document.createElement('canvas');
+                  canvas.width=size;canvas.height=size;
+                  const ctx=canvas.getContext('2d');
+                  const minSide=Math.min(img.width,img.height);
+                  const sx=(img.width-minSide)/2;
+                  const sy=(img.height-minSide)/2;
+                  ctx.drawImage(img,sx,sy,minSide,minSide,0,0,size,size);
+                  resolve(canvas.toDataURL('image/jpeg',0.86));
+                };
+                img.src=reader.result;
+              };
+              reader.readAsDataURL(file);
+            });
+            const {error}=await synergySupabase.auth.updateUser({data:{avatar_url:dataUrl}});
+            if(error) throw error;
+            if(currentSession?.user){
+              currentSession.user.user_metadata={...(currentSession.user.user_metadata||{}),avatar_url:dataUrl};
+            }
+            document.querySelectorAll('.drawer-avatar,.account-avatar').forEach(el=>{
+              el.innerHTML=`<img src="${dataUrl}" alt="Profile photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`;
+            });
+            feedback.textContent='Profile photo updated successfully.';
+          }catch(err){
+            feedback.textContent=err?.message||'Could not update profile photo.';
+          }
           return;
         }
         if(action==='Update Address'||action==='Update Contact Info'){
