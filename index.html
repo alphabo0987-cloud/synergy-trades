@@ -200,8 +200,6 @@
   .light h3{font-size:clamp(22px,2.2vw,32px);font-weight:400;opacity:0;transform:translateX(-40px);transition:opacity 1s ease,transform 1s ease}
   .light h3.in{opacity:1;transform:none}
 
-  .chat{position:fixed;right:6px;bottom:0;z-index:60;width:42px;height:26px;border-radius:21px 21px 0 0;background:#1d4fd8;display:grid;place-items:center;cursor:pointer}
-  .chat::before{content:"";width:16px;height:11px;border-radius:6px;background:#fff}
 
   @media(max-width:700px){.row{grid-template-columns:repeat(2,1fr);row-gap:22px}.tile{width:34vw}.hero{padding-top:90px}}
 </style>
@@ -527,6 +525,24 @@
   .sp-stage{transform:scale(.54);transform-origin:top center}
   .cm-stage{transform:scale(.6);transform-origin:top center}
 }
+
+/* Slight homepage reading-size increase only. */
+#top .max-w-4xl > p:first-of-type{font-size:13px}
+#top .max-w-4xl > h1{font-size:clamp(32px,7vw,38px)}
+#top .max-w-4xl > p:nth-of-type(2){font-size:13px}
+#top .max-w-4xl a{text-size-adjust:100%;font-size:12px}
+#about p{font-size:17px}
+#copy .copy__body{font-size:19px}
+#portfolios .pc-p{font-size:19px}
+#testimonials p{font-size:12px}
+@media (max-width:520px){
+  #top .max-w-4xl > p:first-of-type{font-size:12px}
+  #top .max-w-4xl > p:nth-of-type(2){font-size:12px}
+  #about p{font-size:16px}
+  #copy .copy__body{font-size:17px}
+  #portfolios .pc-p{font-size:17px}
+}
+
 @media (prefers-reduced-motion:reduce){
   .sp-fade,.cm-fade,.sp-card,.sp-tile,.cm-av,.cm-bub,.cm-react{transition:none!important;opacity:1!important;transform:none!important}
   .cm-dots{display:none}
@@ -816,8 +832,6 @@
   </section>
 
 </main>
-
-<div class="chat"></div>
 
 <script>
   const io = new IntersectionObserver(es=>{
@@ -1329,5 +1343,18 @@
 })();
 </script>
 
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b20ddeb8e29ae44130d06f7/1k9s65orb';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
 </body>
 </html>
