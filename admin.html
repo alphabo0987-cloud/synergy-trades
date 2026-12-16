@@ -252,10 +252,11 @@ init().catch(err=>showGate('Admin page could not initialize: '+(err.message||Str
       function apply(t){
         var dark=t==='dark';
         document.body.classList.toggle('dark-mode',dark);
+        document.body.classList.toggle('light-mode',!dark);
         if(btn){btn.setAttribute('aria-pressed',String(dark));btn.setAttribute('title',dark?'Switch to light mode':'Switch to dark mode');}
       }
       var saved='dark';
-      try{saved=localStorage.getItem('synergy-theme')||'light';}catch(_){}
+      try{saved=localStorage.getItem('synergy-theme')||'dark';}catch(_){}
       apply(saved);
       if(btn)btn.addEventListener('click',function(){
         var next=document.body.classList.contains('dark-mode')?'light':'dark';

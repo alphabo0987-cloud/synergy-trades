@@ -252,14 +252,23 @@
     });
   });
 
-  try {
-    const savedTheme = localStorage.getItem('synergy-theme');
-    if (savedTheme === 'light' || savedTheme === 'dark') {
-      body.classList.toggle('light-mode', savedTheme === 'light');
-      body.classList.toggle('dark-mode', savedTheme === 'dark');
+  function applySavedTheme() {
+    let savedTheme = 'dark';
+    try {
+      savedTheme = localStorage.getItem('synergy-theme') || 'dark';
+    } catch (error) {
+      console.warn('Could not read the saved color theme.', error);
     }
-  } catch (error) {
-    console.warn('Could not read the saved color theme.', error);
+    const isLight = savedTheme === 'light';
+    body.classList.toggle('light-mode', isLight);
+    body.classList.toggle('dark-mode', !isLight);
+    syncThemeControls();
   }
-  syncThemeControls();
+
+  applySavedTheme();
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(applySavedTheme));
+  } else {
+    requestAnimationFrame(applySavedTheme);
+  }
 })();
