@@ -571,13 +571,69 @@ input[type="submit"] {
 .bg-sky-600,
 .bg-blue-500,
 .bg-blue-600,
-.bg-cyan-500 {
-  background-color: var(--synergy-accent) !important;
+.bg-cyan-500,
+.bg-accent {
+  background-color: #087f75 !important;
+  color: #ffffff !important;
 }
 
+.prose-page a.bg-sky-500,
+.prose-page a.bg-sky-600,
+.prose-page a.bg-accent,
+.prose-page a.text-white,
+a.bg-sky-500.text-white {
+  color: #ffffff !important;
+}
+
+.hover\:bg-sky-400:hover,
 .hover\:bg-sky-600:hover,
 .hover\:bg-blue-700:hover {
-  background-color: var(--synergy-accent-hover) !important;
+  background-color: #06675f !important;
+  color: #ffffff !important;
+}
+
+body.dark-mode #portfolios {
+  background: var(--synergy-surface) !important;
+  color: var(--synergy-ink) !important;
+}
+
+body.dark-mode .pc-h {
+  color: var(--synergy-ink) !important;
+}
+
+body.dark-mode .pc-p {
+  color: #cbd5e1 !important;
+}
+
+body.dark-mode .pc-p .k {
+  color: #ffffff !important;
+  font-weight: 500;
+}
+
+body.dark-mode .cm-bub {
+  background: var(--synergy-surface-raised) !important;
+  border: 1px solid var(--synergy-border);
+}
+
+body.dark-mode .cm-msg {
+  color: var(--synergy-ink) !important;
+}
+
+body.dark-mode .cm-react {
+  color: var(--synergy-muted) !important;
+}
+
+body.light-mode #portfolios .pc-h {
+  color: var(--synergy-ink) !important;
+}
+
+body.light-mode #portfolios .pc-p {
+  color: #334155 !important;
+}
+
+body.light-mode #portfolios .pc-p .k {
+  color: #0b1220 !important;
+  font-weight: 500;
 }
 
 .text-sky-300,
