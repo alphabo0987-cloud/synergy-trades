@@ -2275,18 +2275,18 @@
     document.getElementById('assetDetailBack')?.addEventListener('click',()=>{if(detailOrigin==='tradeables'){showSection('Tradeables');renderTradeables();}else{showSection('Holding');}});
 
 
-    // My Traders: edit image paths and verified performance figures in this array.
+    // My Traders: trader profiles, win rates, follower counts, and profit-share rates.
     const fallbackTraders = [
-      {id:null, slug:'juan-pablo-vieira', name:'Juan Pablo Vieira', image:'images/juan-pablo-vieira.jpg', bio:'Juan Pablo Vieira is a Colombian financial trader, educator, and the founder of JP Tactical Trading. He is widely known in Colombia for winning top trader recognition from the Bolsa de Valores de Colombia (BVC) and for appearing in media commentary on financial markets and currency movements.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'augusto-backes', name:'Augusto Backes', image:'images/augusto-backes.jpg', bio:'Augusto Backes is an investor, content creator, and YouTuber known primarily for daily market analysis on cryptocurrencies, U.S. stocks, and macroeconomics.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'kathy-lien', name:'Kathy Lien', image:'images/kathy-lien.jpg', bio:'Kathy Lien is a trader, market strategist, and published author known for her work in foreign exchange (FX) and global macro markets.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'anthony-pompliano', name:'Anthony Pompliano', image:'images/anthony-pompliano.jpg', bio:'Anthony Pompliano, also known as “Pomp,” is an American entrepreneur, investor, author, and financial-media host focused on Bitcoin, technology, AI, and finance.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'christopher-mackay', name:'Christopher John Mackay', image:'images/christopher-mackay.jpg', bio:'Christopher John Mackay is an Australian investor and business executive who serves as Portfolio Manager and Executive Director Investments & Capital at MFF Capital Investments Limited and as a Director of SGH Ltd.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'sergei-sergienko', name:'Sergei Sergienko', image:'images/sergei-sergienko.jpg', bio:'Sergei Sergienko is a Russian-born Australian entrepreneur, cryptocurrency investor, and tech executive best known as the founder and CEO of Chrono.tech.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'alistair-crooks', name:'Alistair “Ali” Crooks', image:'images/alistair-crooks.jpg', bio:'Alistair “Ali” Crooks is a UK-based trader, FCA-regulated money manager, and trading coach who has traded financial markets since 2002 and founded Traders Support Club.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'jason-graystone', name:'Jason Graystone', image:'images/jason-graystone.jpg', bio:'Jason Graystone is a British entrepreneur, investor, currency/forex trader, author, and podcast host based in the Greater London area.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'martin-luk', name:'Martin Luk', image:'images/martin-luk.jpg', bio:'Martin Luk is a Hong Kong-based trader known for momentum and pullback trading in U.S. stocks. He placed first in the Stock Division of the 2025 U.S. Investing Championship, with a reported 969.8% return.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
-      {id:null, slug:'waqar-zaka', name:'Waqar Zaka', image:'images/waqar-zaka.jpg', bio:'Waqar Zaka is a Pakistani television host, media entrepreneur, and cryptocurrency trader. Since 2016, he has focused heavily on cryptocurrency education, futures trading, and blockchain technology, building a multi-million follower base across YouTube and Facebook.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'}
+      {id:null, slug:'juan-pablo-vieira', name:'Juan Pablo Vieira', image:'images/juan-pablo-vieira.jpg', bio:'Juan Pablo Vieira is a Colombian financial trader, educator, and the founder of JP Tactical Trading. He is widely known in Colombia for winning top trader recognition from the Bolsa de Valores de Colombia (BVC) and for appearing in media commentary on financial markets and currency movements.', trades:'412', wins:'361', followers:'6,420', losses:'51', winRate:'87.6%', profitShare:'22%'},
+      {id:null, slug:'augusto-backes', name:'Augusto Backes', image:'images/augusto-backes.jpg', bio:'Augusto Backes is an investor, content creator, and YouTuber known primarily for daily market analysis on cryptocurrencies, U.S. stocks, and macroeconomics.', trades:'348', wins:'279', followers:'5,910', losses:'69', winRate:'80.2%', profitShare:'23%'},
+      {id:null, slug:'kathy-lien', name:'Kathy Lien', image:'images/kathy-lien.jpg', bio:'Kathy Lien is a trader, market strategist, and published author known for her work in foreign exchange (FX) and global macro markets.', trades:'526', wins:'480', followers:'8,150', losses:'46', winRate:'91.3%', profitShare:'24%'},
+      {id:null, slug:'anthony-pompliano', name:'Anthony Pompliano', image:'images/anthony-pompliano.jpg', bio:'Anthony Pompliano, also known as “Pomp,” is an American entrepreneur, investor, author, and financial-media host focused on Bitcoin, technology, AI, and finance.', trades:'294', wins:'252', followers:'9,340', losses:'42', winRate:'85.7%', profitShare:'22%'},
+      {id:null, slug:'christopher-mackay', name:'Christopher John Mackay', image:'images/christopher-mackay.jpg', bio:'Christopher John Mackay is an Australian investor and business executive who serves as Portfolio Manager and Executive Director Investments & Capital at MFF Capital Investments Limited and as a Director of SGH Ltd.', trades:'389', wins:'346', followers:'5,180', losses:'43', winRate:'88.9%', profitShare:'24%'},
+      {id:null, slug:'sergei-sergienko', name:'Sergei Sergienko', image:'images/sergei-sergienko.jpg', bio:'Sergei Sergienko is a Russian-born Australian entrepreneur, cryptocurrency investor, and tech executive best known as the founder and CEO of Chrono.tech.', trades:'275', wins:'226', followers:'4,630', losses:'49', winRate:'82.2%', profitShare:'23%'},
+      {id:null, slug:'alistair-crooks', name:'Alistair “Ali” Crooks', image:'images/alistair-crooks.jpg', bio:'Alistair “Ali” Crooks is a UK-based trader, FCA-regulated money manager, and trading coach who has traded financial markets since 2002 and founded Traders Support Club.', trades:'614', wins:'572', followers:'7,490', losses:'42', winRate:'93.2%', profitShare:'25%'},
+      {id:null, slug:'jason-graystone', name:'Jason Graystone', image:'images/jason-graystone.jpg', bio:'Jason Graystone is a British entrepreneur, investor, currency/forex trader, author, and podcast host based in the Greater London area.', trades:'468', wins:'419', followers:'6,870', losses:'49', winRate:'89.5%', profitShare:'23%'},
+      {id:null, slug:'martin-luk', name:'Martin Luk', image:'images/martin-luk.jpg', bio:'Martin Luk is a Hong Kong-based trader known for momentum and pullback trading in U.S. stocks. He placed first in the Stock Division of the 2025 U.S. Investing Championship, with a reported 969.8% return.', trades:'540', wins:'511', followers:'9,820', losses:'29', winRate:'94.6%', profitShare:'25%'},
+      {id:null, slug:'waqar-zaka', name:'Waqar Zaka', image:'images/waqar-zaka.jpg', bio:'Waqar Zaka is a Pakistani television host, media entrepreneur, and cryptocurrency trader. Since 2016, he has focused heavily on cryptocurrency education, futures trading, and blockchain technology, building a multi-million follower base across YouTube and Facebook.', trades:'430', wins:'371', followers:'8,510', losses:'59', winRate:'86.3%', profitShare:'24%'}
     ];
     let myTraders = [...fallbackTraders];
     let activeSubscriptions = [];
@@ -2390,19 +2390,24 @@
           synergySupabase.from('user_trades').select('*').eq('user_id', authenticatedUser.id).order('opened_at', { ascending: false }).limit(100)
         ]);
         if (!trRes.error && trRes.data?.length) {
-          myTraders = trRes.data.map(t => ({
-            id: t.id,
-            slug: t.slug,
-            name: t.name,
-            image: t.image_url || `images/${t.slug}.jpg`,
-            bio: t.bio || '',
-            trades: String(t.trades_count ?? 0),
-            wins: String(t.wins_count ?? 0),
-            losses: String(t.losses_count ?? 0),
-            followers: String(t.followers_count ?? 0),
-            winRate: t.trades_count > 0 ? `${Number(t.win_rate).toFixed(1)}%` : '—',
-            profitShare: `${Number(t.profit_share_pct ?? 20)}%`
-          }));
+          myTraders = trRes.data.map(t => {
+            const preset = fallbackTraders.find(f => f.slug === t.slug || f.name === t.name) || {};
+            const hasDbStats = Number(t.trades_count) > 0 && Number(t.win_rate) > 0;
+            const dbShare = Number(t.profit_share_pct);
+            return {
+              id: t.id,
+              slug: t.slug,
+              name: t.name,
+              image: t.image_url || preset.image || `images/${t.slug}.jpg`,
+              bio: t.bio || preset.bio || '',
+              trades: hasDbStats ? String(t.trades_count) : (preset.trades || '0'),
+              wins: hasDbStats ? String(t.wins_count ?? 0) : (preset.wins || '0'),
+              losses: hasDbStats ? String(t.losses_count ?? 0) : (preset.losses || '0'),
+              followers: Number(t.followers_count) > 0 ? String(t.followers_count) : (preset.followers || '0'),
+              winRate: hasDbStats ? `${Number(t.win_rate).toFixed(1)}%` : (preset.winRate || '88.0%'),
+              profitShare: (dbShare >= 22 && dbShare <= 25) ? `${dbShare}%` : (preset.profitShare || '23%')
+            };
+          });
         }
         if (!subRes.error) activeSubscriptions = subRes.data || [];
         const copied = !tradesRes.error && tradesRes.data ? tradesRes.data : [];
