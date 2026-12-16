@@ -201,19 +201,18 @@ body.light-mode .border-white\/20 {
   border-color: var(--synergy-border) !important;
 }
 
-body.light-mode :not(.hero-bg) > .text-gray-200,
 body.light-mode .prose-page .text-gray-200,
 body.light-mode .prose-page .text-gray-300,
 body.light-mode .prose-page .text-gray-400,
-body.light-mode .bg-navy-900 .text-gray-300,
-body.light-mode .bg-navy-900 .text-gray-400,
+body.light-mode .bg-navy-900:not(.hero-bg) .text-gray-300,
+body.light-mode .bg-navy-900:not(.hero-bg) .text-gray-400,
 body.light-mode .text-slate-300,
 body.light-mode .text-slate-400 {
   color: var(--synergy-muted) !important;
 }
 
-body.light-mode p,
-body.light-mode li,
+body.light-mode p:not(.hero-bg *):not(.summary-card *):not(.mining-summary *):not(.copy .card *),
+body.light-mode li:not(.hero-bg *),
 body.light-mode .text-gray-500,
 body.light-mode .text-gray-600,
 body.light-mode .text-gray-700,
@@ -221,6 +220,70 @@ body.light-mode .text-slate-500,
 body.light-mode .text-slate-600,
 body.light-mode .text-slate-700 {
   color: var(--synergy-muted);
+}
+
+body.light-mode .hero-bg,
+body.light-mode .hero-bg h1,
+body.light-mode .hero-bg p,
+body.light-mode .hero-bg .text-white,
+body.light-mode .hero-bg .text-gray-200 {
+  color: #f8fafc !important;
+}
+
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+body > .skiptranslate {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+.synergy-site-lang-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid rgba(148, 163, 184, .35);
+  border-radius: 10px;
+  background: rgba(148, 163, 184, .1);
+  color: #f8fafc;
+}
+
+.synergy-site-lang {
+  border: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  max-width: 112px;
+}
+
+.synergy-site-lang option {
+  background: #0f1b2e;
+  color: #f8fafc;
+}
+
+body.light-mode .synergy-site-lang-wrap {
+  border-color: var(--synergy-border);
+  background: var(--synergy-surface-raised);
+  color: var(--synergy-ink);
+}
+
+body.light-mode .synergy-site-lang option {
+  background: #ffffff;
+  color: #0b1220;
+}
+
+@media (max-width: 980px) {
+  .synergy-site-actions .synergy-site-lang-wrap {
+    display: none;
+  }
 }
 
 body.light-mode h1,

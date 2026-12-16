@@ -107,6 +107,26 @@
     }
   })();
 
+  const languages = [
+    ['en', 'English'],
+    ['es', 'Español'],
+    ['fr', 'Français'],
+    ['de', 'Deutsch'],
+    ['pt', 'Português'],
+    ['it', 'Italiano'],
+    ['ar', 'العربية'],
+    ['zh-CN', '中文'],
+    ['ja', '日本語'],
+    ['ko', '한국어'],
+    ['ru', 'Русский'],
+    ['tr', 'Türkçe'],
+    ['hi', 'हिन्दी'],
+    ['vi', 'Tiếng Việt'],
+    ['id', 'Bahasa Indonesia']
+  ];
+  const langOptionsHtml = languages.map(([code, label]) => `<option value="${code}">${label}</option>`).join('');
+  const globeIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+
   const isLoggedIn = Boolean(sessionUser);
   const accountDesktopHtml = isLoggedIn
     ? `<a class="synergy-site-register" href="dashboard.html">${getIcon('dashboard.html')}<span>Dashboard</span></a>`
@@ -126,6 +146,10 @@
           ${renderDropdown('company', 'Company', companyLinks)}
         </nav>
         <div class="synergy-site-actions">
+          <div class="synergy-site-lang-wrap" title="Select language">
+            ${globeIcon}
+            <select class="synergy-site-lang" data-site-lang aria-label="Select language">${langOptionsHtml}</select>
+          </div>
           <button type="button" class="synergy-site-theme" data-site-theme-toggle aria-label="Toggle color theme" title="Toggle color theme">
             <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg>
             <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
@@ -150,6 +174,10 @@
         <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         <span>Toggle theme</span>
       </button>
+      <div class="synergy-site-drawer-theme" style="justify-content:space-between">
+        <span style="display:inline-flex;align-items:center;gap:10px">${globeIcon}<span>Language</span></span>
+        <select class="synergy-site-lang" data-site-lang aria-label="Select language">${langOptionsHtml}</select>
+      </div>
       <div class="synergy-drawer-group-label">Markets &amp; Trading</div>
       <nav class="synergy-site-drawer-links" aria-label="Markets & Trading">
         ${renderDrawerLinks([['Home', 'index.html'], ...marketLinks])}
@@ -270,5 +298,70 @@
     document.addEventListener('DOMContentLoaded', () => requestAnimationFrame(applySavedTheme));
   } else {
     requestAnimationFrame(applySavedTheme);
+  }
+
+  const langSelects = Array.from(body.querySelectorAll('[data-site-lang]'));
+  let gtLoaded = false;
+  function ensureTranslateContainer() {
+    let el = document.getElementById('synergy_google_translate');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'synergy_google_translate';
+      el.hidden = true;
+      body.appendChild(el);
+    }
+    return el;
+  }
+
+  function triggerGoogleTranslate(lang) {
+    const combo = document.querySelector('.goog-te-combo');
+    if (!combo) return false;
+    combo.value = lang;
+    combo.dispatchEvent(new Event('change'));
+    return true;
+  }
+
+  function applySiteLanguage(lang, userTriggered = false) {
+    const target = lang || 'en';
+    langSelects.forEach(sel => { sel.value = target; });
+    try { localStorage.setItem('synergy-lang', target); } catch (_) {}
+    document.documentElement.lang = target === 'zh-CN' ? 'zh-Hans' : target.split('-')[0];
+    document.documentElement.dir = target === 'ar' ? 'rtl' : 'ltr';
+
+    if (target === 'en') {
+      document.cookie = 'googtrans=/en/en; path=/';
+      document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+      if (userTriggered && document.querySelector('.goog-te-combo')) window.location.reload();
+      return;
+    }
+
+    document.cookie = `googtrans=/en/${target}; path=/`;
+    if (triggerGoogleTranslate(target)) return;
+    if (gtLoaded) return;
+    gtLoaded = true;
+    ensureTranslateContainer();
+    window.synergyGoogleTranslateInit = () => {
+      if (!window.google || !window.google.translate) return;
+      new window.google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'es,fr,de,pt,it,ar,zh-CN,ja,ko,ru,tr,hi,vi,id',
+        autoDisplay: false
+      }, 'synergy_google_translate');
+      setTimeout(() => triggerGoogleTranslate(target), 250);
+    };
+    const s = document.createElement('script');
+    s.src = 'https://translate.google.com/translate_a/element.js?cb=synergyGoogleTranslateInit';
+    s.async = true;
+    document.head.appendChild(s);
+  }
+
+  langSelects.forEach(sel => {
+    sel.addEventListener('change', () => applySiteLanguage(sel.value, true));
+  });
+
+  let savedLang = 'en';
+  try { savedLang = localStorage.getItem('synergy-lang') || 'en'; } catch (_) {}
+  if (savedLang && savedLang !== 'en') {
+    applySiteLanguage(savedLang, false);
   }
 })();
