@@ -518,6 +518,56 @@
       .nav-item span{font-size:clamp(9px,2.8vw,10px)}
     }
 
+    /* Modern Institutional Dashboard Shell */
+    .app-sidebar{position:fixed;top:67px;left:0;bottom:0;width:236px;background:var(--synergy-surface,#fff);border-right:1px solid var(--synergy-border,#d7e0eb);padding:18px 14px;display:flex;flex-direction:column;gap:4px;z-index:18;overflow-y:auto}
+    .sidebar-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--synergy-muted,#64748b);padding:10px 12px 6px}
+    .sidebar-btn{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--synergy-muted,#334155);font-size:13.5px;font-weight:500;text-align:left;transition:background .15s,color .15s}
+    .sidebar-btn svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round}
+    .sidebar-btn:hover,.sidebar-btn.active{background:var(--synergy-accent-soft,rgba(8,127,117,.12));color:var(--synergy-accent,#087f75);font-weight:600}
+    .pro-shell{width:min(1380px,calc(100% - 48px));margin:22px auto 40px;display:flex;flex-direction:column;gap:20px}
+    .pro-header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .pro-header h1{margin:0;font-size:24px;font-weight:600;color:var(--synergy-ink,#0b1220);letter-spacing:-.01em}
+    .pro-header p{margin:3px 0 0;font-size:13px;color:var(--synergy-muted,#475569)}
+    .kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    .kpi-card{background:var(--synergy-surface,#fff);border:1px solid var(--synergy-border,#d7e0eb);border-radius:14px;padding:18px 20px;box-shadow:0 6px 20px rgba(15,23,42,.05);display:flex;flex-direction:column;gap:6px;min-width:0}
+    .kpi-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .kpi-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--synergy-muted,#475569)}
+    .kpi-badge{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:var(--synergy-accent-soft,rgba(8,127,117,.12));color:var(--synergy-accent,#087f75)}
+    .kpi-value{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--synergy-ink,#0b1220);line-height:1.2;overflow-wrap:anywhere}
+    .kpi-sub{font-size:12px;color:var(--synergy-muted,#475569);margin:0;line-height:1.4;overflow-wrap:anywhere}
+    .kpi-sub.is-error{color:#dc2626;font-weight:500}
+    body.dark-mode .kpi-sub.is-error{color:#fca5a5}
+    .kpi-track{width:100%;height:7px;border-radius:999px;background:var(--synergy-surface-raised,#eaf0f7);overflow:hidden;margin-top:6px}
+    .kpi-track-fill{width:8%;height:100%;border-radius:999px;background:var(--synergy-accent,#087f75)}
+    .pro-workspace{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,1fr);gap:18px;align-items:start}
+    .pro-col{display:flex;flex-direction:column;gap:18px;min-width:0}
+    .pro-panel{background:var(--synergy-surface,#fff);border:1px solid var(--synergy-border,#d7e0eb);border-radius:14px;padding:18px 20px;box-shadow:0 6px 20px rgba(15,23,42,.05);min-width:0}
+    .pro-panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .pro-panel-head h2{margin:0;font-size:16px;font-weight:600;color:var(--synergy-ink,#0b1220)}
+    .pro-panel .btc-card{height:280px;border-radius:10px;border:1px solid var(--synergy-border,#d7e0eb)}
+    .pro-panel .trades-area{padding-top:0;width:100%;max-width:none}
+    .pro-panel .trade-tabs{margin:0 0 12px;height:40px;background:var(--synergy-surface-raised,#eaf0f7);border-radius:10px;padding:4px;gap:4px}
+    .pro-panel .trade-tab{border:0;border-radius:7px;font-size:13.5px;font-weight:500;color:var(--synergy-muted,#475569)}
+    .pro-panel .trade-tab.active{background:var(--synergy-surface,#fff);color:var(--synergy-ink,#0b1220);box-shadow:0 2px 6px rgba(15,23,42,.08)}
+    .pro-panel .empty-trades{height:96px;border:1px dashed var(--synergy-border,#d7e0eb);border-radius:10px;background:transparent}
+    .pro-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .pro-btn-primary{grid-column:1/-1;height:44px;border:0;border-radius:10px;background:var(--synergy-accent,#087f75);color:#fff;font-size:13.5px;font-weight:600;letter-spacing:.02em;transition:background .15s}
+    .pro-btn-primary:hover{background:var(--synergy-accent-hover,#06675f)}
+    .pro-panel .outline-btn{height:42px;border-radius:10px;font-size:12.5px;text-transform:none;border-color:var(--synergy-border,#cbd5e1);color:var(--synergy-ink,#0b1220);background:var(--synergy-surface-raised,#eaf0f7)}
+    .pro-panel .outline-btn:hover{border-color:var(--synergy-accent,#087f75);color:var(--synergy-accent,#087f75)}
+    .pro-panel .user-wallet-panel{width:100%;margin:0;padding:0;border:0;box-shadow:none;background:transparent}
+    .pro-panel .user-wallet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    @media(min-width:981px){
+      body{padding-bottom:28px}
+      .section-page{padding-left:236px}
+      .bottom-nav{display:none}
+      .topbar-nav{display:none}
+      #tradeNowBtn{display:block !important}
+    }
+    @media(max-width:1120px){.kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.pro-workspace{grid-template-columns:1fr}}
+    @media(max-width:980px){.app-sidebar{display:none}}
+    @media(max-width:560px){.pro-shell{width:calc(100% - 24px);margin-top:14px}.kpi-strip{grid-template-columns:1fr 1fr;gap:10px}.kpi-card{padding:14px}.kpi-value{font-size:20px}.pro-panel{padding:14px}.pro-panel .btc-card{height:210px}}
+
   </style>
   <link rel="stylesheet" href="synergy-design.css">
 </head>
@@ -552,81 +602,118 @@
     </div>
   </header>
 
-  <section class="section-page active" id="tradingPage"><main class="dashboard">
-    <section class="left-column" aria-label="Account overview">
-      <div class="summary-card">
-        <svg class="summary-chart-art" viewBox="0 0 453 210" preserveAspectRatio="none" aria-hidden="true">
-          <g stroke="#4b6a99" stroke-opacity=".22" stroke-width="1"><path d="M0 52.5h453M0 105h453M0 157.5h453M56.5 0v210M113 0v210M169.5 0v210M226 0v210M282.5 0v210M339 0v210M395.5 0v210"/></g>
-          <g stroke-width="2" fill="none">
-            <path stroke="#e74462" d="M14 31v34m24-46v39m24 7v45m24-56v37m24-13v40m24-71v44m24-30v49m24-62v46m24-28v57m24-72v38m24-45v54m24-37v65m24-72v48m24-59v39m24-26v56m24-68v42m24-34v52m24-69v46m24-28v51m24-49v37m24-18v43m24-56v35m24-71v47m24-32v59m24-53v41m24-39v50"/>
-            <path stroke="#11b889" d="M27 50v29m49-41v36m73 45v35m49-50v36m74-48v33m49-43v39m73-30v44m49-63v38m73-49v41m49-32v37m73-47v36m49-59v43m73-31v36"/>
-          </g>
-          <g>
-            <rect x="11" y="41" width="6" height="13" fill="#e74462"/><rect x="24" y="56" width="6" height="12" fill="#11b889"/>
-            <rect x="35" y="37" width="6" height="16" fill="#e74462"/><rect x="59" y="77" width="6" height="14" fill="#e74462"/>
-            <rect x="72" y="57" width="6" height="13" fill="#11b889"/><rect x="96" y="68" width="6" height="14" fill="#e74462"/>
-            <rect x="120" y="85" width="6" height="17" fill="#11b889"/><rect x="144" y="57" width="6" height="15" fill="#e74462"/>
-            <rect x="168" y="81" width="6" height="14" fill="#11b889"/><rect x="192" y="63" width="6" height="16" fill="#e74462"/>
-            <rect x="216" y="77" width="6" height="17" fill="#11b889"/><rect x="240" y="54" width="6" height="16" fill="#e74462"/>
-            <rect x="264" y="71" width="6" height="19" fill="#11b889"/><rect x="288" y="46" width="6" height="16" fill="#e74462"/>
-            <rect x="312" y="65" width="6" height="15" fill="#11b889"/><rect x="336" y="44" width="6" height="18" fill="#e74462"/>
-            <rect x="360" y="59" width="6" height="17" fill="#11b889"/><rect x="384" y="36" width="6" height="18" fill="#e74462"/>
-            <rect x="408" y="58" width="6" height="15" fill="#11b889"/><rect x="432" y="41" width="6" height="17" fill="#e74462"/>
-          </g>
-        </svg>
-        <div class="stats">
-          <div><div class="stat-value" id="summaryDeposit">—</div><div class="stat-label">DEPOSIT</div></div>
-          <div><div class="stat-value" id="summaryProfit">—</div><div class="stat-label">PROFIT</div></div>
-          <div><div class="stat-value" id="summaryTotal">—</div><div class="stat-label">TOTAL</div><div id="summaryNativeBalances" class="summary-native-balances" aria-live="polite">Loading wallet balances…</div></div>
-        </div>
-        <p id="summaryDataStatus" style="position:relative;z-index:1;text-align:center;font-size:11.3px;line-height:1.4;margin:12px 0 0;color:#c6d5ed" aria-live="polite">Loading financial summary…</p>
-        <div class="signal"></div>
-        <div class="signal-label">SIGNAL STRENGTH (0%)</div>
-      </div>
+  <aside class="app-sidebar" aria-label="Dashboard navigation">
+    <div class="sidebar-label">Workspace</div>
+    <button class="sidebar-btn active" type="button" data-sidebar-section="Trading"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="9" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg><span>Overview</span></button>
+    <button class="sidebar-btn" type="button" data-sidebar-section="Tradeables"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg><span>Markets</span></button>
+    <button class="sidebar-btn" type="button" data-sidebar-section="CopyTrading"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg><span>Copy Trading</span></button>
+    <button class="sidebar-btn" type="button" data-sidebar-section="Plans"><svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg><span>Plans</span></button>
+    <div class="sidebar-label">Earn &amp; Assets</div>
+    <button class="sidebar-btn" type="button" data-sidebar-section="Mining"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M9 3v4m6-4v4M9 17v4m6-4v4M3 9h4m-4 6h4m10-6h4m-4 6h4"/></svg><span>Mining</span></button>
+    <button class="sidebar-btn" type="button" data-sidebar-section="Staking"><svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Zm-7 9 7 3.9 7-3.9v2.4l-7 3.9-7-3.9V11Z"/></svg><span>Staking</span></button>
+    <button class="sidebar-btn" type="button" data-sidebar-section="Holding"><svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/><path d="M16 12h5"/></svg><span>Holding</span></button>
+    <div class="sidebar-label">Funding &amp; Profile</div>
+    <button class="sidebar-btn" type="button" data-sidebar-section="Deposits"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 18v3h14v-3"/></svg><span>Deposits</span></button>
+    <button class="sidebar-btn" type="button" data-sidebar-section="Withdrawals"><svg viewBox="0 0 24 24"><path d="M12 15V3m0 0-4 4m4-4 4 4M5 18v3h14v-3"/></svg><span>Withdrawals</span></button>
+    <button class="sidebar-btn" type="button" data-sidebar-section="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6"/></svg><span>Account</span></button>
+  </aside>
 
-      <div class="quick-actions">
-        <button class="outline-btn" id="addFunds">ADD FUNDS</button>
-        <button class="outline-btn" id="myTraders">MY TRADERS (0)</button>
-        <button class="outline-btn" id="tradeNowBtn" style="grid-column:1/-1;background:var(--accent);color:#fff;font-weight:600">TRADE NOW (BTC / MARKETS)</button>
+  <section class="section-page active" id="tradingPage"><main class="pro-shell">
+    <div class="pro-header">
+      <div>
+        <h1>Portfolio Overview</h1>
+        <p>Real-time account valuation, open positions, and active wallets</p>
       </div>
+    </div>
 
-      <div class="btc-card">
-        <!-- Official TradingView embed: live BTC/USD market information; no API key required. -->
-        <div class="tradingview-widget-container">
-          <div class="tradingview-widget-container__widget"></div>
-          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-          {
-            "symbol": "COINBASE:BTCUSD",
-            "width": "100%",
-            "height": "100%",
-            "locale": "en",
-            "dateRange": "1D",
-            "colorTheme": "dark",
-            "isTransparent": false,
-            "autosize": true,
-            "largeChartUrl": ""
-          }
-          </script>
-        </div>
+    <section class="kpi-strip" aria-label="Financial summary">
+      <div class="kpi-card">
+        <div class="kpi-top"><span class="kpi-label">Portfolio Total</span><span class="kpi-badge">USD Est.</span></div>
+        <div class="kpi-value" id="summaryTotal">—</div>
+        <div id="summaryNativeBalances" class="kpi-sub" aria-live="polite">Loading wallet balances…</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span class="kpi-label">Confirmed Deposits</span></div>
+        <div class="kpi-value" id="summaryDeposit">—</div>
+        <p id="summaryDataStatus" class="kpi-sub" aria-live="polite">Loading financial summary…</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span class="kpi-label">Net Profit</span></div>
+        <div class="kpi-value" id="summaryProfit">—</div>
+        <p class="kpi-sub">Cumulative closed PnL</p>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span class="kpi-label">Signal Strength</span><span class="kpi-badge">0%</span></div>
+        <div class="kpi-value" style="font-size:18px;margin-top:4px">Standard</div>
+        <div class="kpi-track"><div class="kpi-track-fill"></div></div>
       </div>
     </section>
 
-    <section class="trades-area" aria-label="Trades">
-      <div class="trade-tabs">
-        <button class="trade-tab active" id="openTab"><span class="hourglass">⌛</span>Open</button>
-        <button class="trade-tab" id="closedTab"><span class="hourglass">⌛</span>Closed</button>
+    <div class="pro-workspace">
+      <div class="pro-col">
+        <section class="pro-panel" aria-label="BTCUSD Market Overview">
+          <div class="pro-panel-head">
+            <h2>Market Watch · BTC / USD</h2>
+          </div>
+          <div class="btc-card">
+            <!-- Official TradingView embed: live BTC/USD market information; no API key required. -->
+            <div class="tradingview-widget-container">
+              <div class="tradingview-widget-container__widget"></div>
+              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+              {
+                "symbol": "COINBASE:BTCUSD",
+                "width": "100%",
+                "height": "100%",
+                "locale": "en",
+                "dateRange": "1D",
+                "colorTheme": "dark",
+                "isTransparent": false,
+                "autosize": true,
+                "largeChartUrl": ""
+              }
+              </script>
+            </div>
+          </div>
+        </section>
+
+        <section class="pro-panel trades-area" aria-label="Trades">
+          <div class="pro-panel-head">
+            <h2>Positions &amp; Copy Activity</h2>
+          </div>
+          <div class="trade-tabs">
+            <button class="trade-tab active" id="openTab"><span class="hourglass">⌛</span>Open</button>
+            <button class="trade-tab" id="closedTab"><span class="hourglass">⌛</span>Closed</button>
+          </div>
+          <div class="empty-trades" id="tradeMessage">NO OPEN TRADES</div>
+          <div class="copied-trades-list" id="copiedTradesList"></div>
+          <div class="active-copy-subs" id="activeCopySubs"></div>
+        </section>
       </div>
-      <div class="empty-trades" id="tradeMessage">NO OPEN TRADES</div>
-      <div class="copied-trades-list" id="copiedTradesList"></div>
-      <div class="active-copy-subs" id="activeCopySubs"></div>
-    </section>
-  </main>
-    <section class="user-wallet-panel" aria-label="Your wallets" hidden>
-      <div class="user-wallet-heading"><div><h2>My Wallets</h2><p>Live balances from your SynergyechoTrade wallets</p></div><button type="button" id="refreshWalletData" class="wallet-refresh">Refresh</button></div>
-      <div id="userWalletGrid" class="user-wallet-grid"><p class="wallet-loading">Loading your wallets…</p></div>
-      <p id="walletDataStatus" class="wallet-data-status" aria-live="polite"></p>
-    </section>
-  </section>
+
+      <div class="pro-col">
+        <section class="pro-panel" aria-label="Quick actions">
+          <div class="pro-panel-head">
+            <h2>Quick Actions</h2>
+          </div>
+          <div class="pro-actions-grid">
+            <button class="pro-btn-primary" id="tradeNowBtn" type="button">Trade Markets (BTC / Assets)</button>
+            <button class="outline-btn" id="addFunds" type="button">Add Funds</button>
+            <button class="outline-btn" id="myTraders" type="button">My Traders (0)</button>
+            <button class="outline-btn" id="withdrawFundsBtn" type="button">Withdraw</button>
+            <button class="outline-btn" id="viewMarketsBtn" type="button">All Markets</button>
+          </div>
+        </section>
+
+        <section class="pro-panel" aria-label="Your wallets">
+          <section class="user-wallet-panel" aria-label="Your wallets">
+            <div class="user-wallet-heading"><div><h2>My Wallets</h2><p>Live SynergyechoTrade balances</p></div><button type="button" id="refreshWalletData" class="wallet-refresh">Refresh</button></div>
+            <div id="userWalletGrid" class="user-wallet-grid"><p class="wallet-loading">Loading your wallets…</p></div>
+            <p id="walletDataStatus" class="wallet-data-status" aria-live="polite"></p>
+          </section>
+        </section>
+      </div>
+    </div>
+  </main></section>
 
   <section class="section-page" id="miningPage">
     <div class="mining-dashboard">
@@ -947,6 +1034,23 @@
     <div class="modal"><h3 id="modalTitle">Dashboard</h3><p id="modalText"></p><button class="modal-close" id="modalClose">Close</button></div>
   </div>
 
+  <div class="modal-backdrop" id="copyModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
+    <div class="modal">
+      <h3 id="copyModalTitle">Copy Trader</h3>
+      <p id="copyModalSubtitle" style="margin:0 0 14px"></p>
+      <form id="copyAllocationForm">
+        <div class="fund-field"><label for="copyCurrency">Wallet Currency</label><select id="copyCurrency"><option value="USDT">USDT</option><option value="USD">USD</option></select></div>
+        <div class="fund-field"><label for="copyAmount">Allocation Amount</label><input id="copyAmount" type="number" min="1" step="any" placeholder="Enter amount to allocate" required></div>
+        <div class="fund-field"><label for="copyStopLoss">Stop Loss % (optional)</label><input id="copyStopLoss" type="number" min="1" max="100" step="1" placeholder="e.g. 25"></div>
+        <p id="copyModalFeedback" class="fund-feedback" aria-live="polite" style="margin:4px 0 10px"></p>
+        <div style="display:flex;gap:8px">
+          <button type="submit" id="copyConfirmBtn" class="modal-close" style="flex:1;margin-top:0">Start Copying</button>
+          <button type="button" id="copyCancelBtn" class="modal-close" style="margin-top:0;background:#64748b">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
 
     // SynergyechoTrade Supabase configuration — use the same public publishable key as admin.html.
@@ -999,9 +1103,11 @@
       const initialAvatarUrl = (metadata && metadata.avatar_url) || savedLocalAvatar;
       if (initialAvatarUrl) applyAvatarToUI(initialAvatarUrl);
 
-      document.querySelectorAll('[data-topbar-section]').forEach(btn => {
-        btn.addEventListener('click', () => showSection(btn.dataset.topbarSection));
+      document.querySelectorAll('[data-topbar-section],[data-sidebar-section]').forEach(btn => {
+        btn.addEventListener('click', () => showSection(btn.dataset.topbarSection || btn.dataset.sidebarSection));
       });
+      document.getElementById('withdrawFundsBtn')?.addEventListener('click', () => showSection('Withdrawals'));
+      document.getElementById('viewMarketsBtn')?.addEventListener('click', () => showSection('Tradeables'));
       document.getElementById('topbarThemeToggle')?.addEventListener('click', () => {
         document.getElementById('themeToggle')?.click();
       });
@@ -1785,6 +1891,7 @@
       document.querySelectorAll('.section-page').forEach(page=>page.classList.toggle('active',page.id.toLowerCase()===key+'page'));
       document.querySelectorAll('.nav-item').forEach(nav=>nav.classList.toggle('active',key==='tradeables'?nav.dataset.section==='Trading':nav.dataset.section.toLowerCase()===key));
       document.querySelectorAll('.topbar-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.topbarSection.toLowerCase()===key));
+      document.querySelectorAll('.sidebar-btn').forEach(btn=>btn.classList.toggle('active',btn.dataset.sidebarSection.toLowerCase()===key));
       closeDrawer();
       if(section==='Tradeables'){renderTradeables();if(!Object.keys(marketData).length)refreshMarketData();}
       window.scrollTo({top:0,behavior:'instant'});
@@ -2184,6 +2291,8 @@
     let myTraders = [...fallbackTraders];
     let activeSubscriptions = [];
     let userCopiedTrades = [];
+    let selectedCopyTrader = null;
+
     function renderCopyTradingLists() {
       document.getElementById('copyTradingList').innerHTML=myTraders.map((trader,index)=>`<article class="copy-profile-row"><img src="${trader.image}" alt="${trader.name}" onerror="this.style.visibility='hidden'"><div class="copy-profile-name">${trader.name}<br><small style="color:#7b8790">Trader</small></div><div class="copy-stat"><strong>${trader.winRate||'—'}</strong><small>Win Rate</small></div><div class="copy-stat"><strong>${trader.followers||'—'}</strong><small>Followers</small></div><div class="copy-stat"><strong>${trader.profitShare||'20%'}</strong><small>Profit Share</small></div><button class="copy-action" data-copy-index="${index}">▣ &nbsp; Copy</button></article>`).join('');
     }
@@ -2208,13 +2317,52 @@
       const myTradersBtn = document.getElementById('myTraders');
       if (myTradersBtn) myTradersBtn.textContent = `MY TRADERS (${activeCount})`;
     }
+    const copyModalBackdrop = document.getElementById('copyModalBackdrop');
     function openCopyModal(trader) {
       if (!trader) return;
-      showModal(
-        'Copy Trading Is Not Live',
-        `SynergyechoTrade is not connected to a crypto exchange and cannot place or mirror real trades for ${trader.name}. New allocations are disabled, and no wallet funds were moved.`
-      );
+      if (!trader.id) {
+        showModal('Copy Trading Setup Required', `No active trader record is available for ${trader.name} yet.`);
+        return;
+      }
+      selectedCopyTrader = trader;
+      document.getElementById('copyModalTitle').textContent = `Copy ${trader.name}`;
+      document.getElementById('copyModalSubtitle').textContent = `Profit share: ${trader.profitShare || '20%'}. Mirrored trades execute proportionally to your allocation.`;
+      document.getElementById('copyAmount').value = '';
+      document.getElementById('copyStopLoss').value = '';
+      document.getElementById('copyModalFeedback').textContent = '';
+      copyModalBackdrop.classList.add('show');
     }
+    document.getElementById('copyCancelBtn').addEventListener('click', () => copyModalBackdrop.classList.remove('show'));
+    copyModalBackdrop.addEventListener('click', e => { if (e.target === copyModalBackdrop) copyModalBackdrop.classList.remove('show'); });
+    document.getElementById('copyAllocationForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!selectedCopyTrader?.id) return;
+      const btn = document.getElementById('copyConfirmBtn');
+      const fb = document.getElementById('copyModalFeedback');
+      const amount = Number(document.getElementById('copyAmount').value);
+      const currency = document.getElementById('copyCurrency').value;
+      const slRaw = document.getElementById('copyStopLoss').value.trim();
+      const stopLoss = slRaw ? Number(slRaw) : null;
+      if (!Number.isFinite(amount) || amount <= 0) { fb.textContent = 'Enter a valid allocation amount.'; return; }
+      btn.disabled = true; btn.textContent = 'Starting…'; fb.textContent = '';
+      try {
+        const { error } = await synergySupabase.rpc('start_copy_trading', {
+          p_trader_id: selectedCopyTrader.id,
+          p_amount: amount,
+          p_currency: currency,
+          p_stop_loss_pct: stopLoss,
+          p_idempotency_key: crypto.randomUUID()
+        });
+        if (error) throw error;
+        copyModalBackdrop.classList.remove('show');
+        showModal('Copy Trading Active', `Allocated ${amount} ${currency} to ${selectedCopyTrader.name}.`);
+        await Promise.all([loadCopyTradingData(), loadUserWalletData()]);
+      } catch (err) {
+        fb.textContent = err.message || 'Could not start copy trading.';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Start Copying';
+      }
+    });
     document.getElementById('activeCopySubs').addEventListener('click', async e => {
       const btn = e.target.closest('[data-stop-sub]');
       if (!btn) return;
