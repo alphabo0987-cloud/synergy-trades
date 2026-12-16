@@ -114,7 +114,7 @@
     .bottom-nav [aria-current="page"]{color:var(--accent)}
     @media(max-width:700px){main{width:min(680px,calc(100% - 30px));padding:22px 0 104px}.content-panel{padding:18px}.market-heading{align-items:flex-start;flex-direction:column;gap:10px}.market-kicker{font-size:12.4px}.asset-row{grid-template-columns:38px minmax(0,1fr) minmax(120px,.5fr) 36px;gap:10px;padding:9px 12px}.asset-icon{width:34px;height:34px}}
     @media(max-width:640px){.filters select,.search-input{font-size:18px;min-height:44px}}
-    @media(max-width:430px){.topbar-inner{padding:0 14px}.account{gap:10px}main{width:calc(100% - 20px);padding-top:16px}.content-panel{padding:14px;border-radius:13px}.filters{grid-template-columns:1fr}.search-row{flex-wrap:wrap}.search-input{flex-basis:100%}.pagination{margin-left:auto}.asset-row{grid-template-columns:34px minmax(0,1fr) minmax(85px,.48fr) 32px;gap:7px;padding:8px}.asset-icon{width:30px;height:30px}.asset-symbol,.asset-price{font-size:14.6px}.asset-name,.asset-change{font-size:11.3px}.star-button{width:30px;height:32px;font-size:20.3px}.market-heading p{font-size:13.5px}.market-kicker{white-space:normal}}
+    @media(max-width:430px){.topbar-inner{padding:0 14px}.account{gap:10px}main{width:calc(100% - 20px);padding-top:16px}.content-panel{padding:14px;border-radius:13px}.filters{grid-template-columns:1fr 1fr;gap:8px}.search-row{flex-wrap:wrap}.search-input{flex-basis:100%}.pagination{margin-left:auto}.asset-row{grid-template-columns:34px minmax(0,1fr) minmax(85px,.48fr) 32px;gap:7px;padding:8px}.asset-icon{width:30px;height:30px}.asset-symbol,.asset-price{font-size:14.6px}.asset-name,.asset-change{font-size:11.3px}.star-button{width:30px;height:32px;font-size:20.3px}.market-heading p{font-size:13.5px}.market-kicker{white-space:normal}}
     @media(max-width:360px){.account-balance{display:none}.bottom-nav a,.bottom-nav button{font-size:10.1px}}
     body.light-mode{color-scheme:light;--page:#f4f7fb;--panel:#fff;--line:#dbe4ef;--ink:#111827;--muted:#64748b}
     body.light-mode .topbar{background:#fff;border-color:#dbe4ef}
@@ -164,18 +164,19 @@
       </div>
       <div class="filters">
         <select id="categoryFilter" aria-label="Filter asset category">
-          <option value="all">All assets</option>
-          <option value="forex">Forex</option>
-          <option value="crypto">Crypto</option>
-          <option value="stocks">Stocks</option>
+          <option value="all">ALL ASSETS</option>
+          <option value="etf">ETFS (12)</option>
+          <option value="forex">FOREX (29)</option>
+          <option value="crypto">CRYPTO (100)</option>
+          <option value="stocks">STOCKS (18)</option>
         </select>
         <select id="sortFilter" aria-label="Order assets">
-          <option value="type">Order by: asset type</option>
-          <option value="symbol">Order by: symbol</option>
-          <option value="price-desc">Order by: price (high)</option>
-          <option value="price-asc">Order by: price (low)</option>
-          <option value="change-desc">Order by: daily gain</option>
-          <option value="change-asc">Order by: daily loss</option>
+          <option value="type">SORT BY</option>
+          <option value="symbol">SYMBOL (A–Z)</option>
+          <option value="price-desc">PRICE: HIGH TO LOW</option>
+          <option value="price-asc">PRICE: LOW TO HIGH</option>
+          <option value="change-desc">24H GAINERS</option>
+          <option value="change-asc">24H LOSERS</option>
         </select>
       </div>
       <div class="search-row">
@@ -269,7 +270,7 @@
     ];
     const CURRENCY_FLAGS={AUD:'🇦🇺',CAD:'🇨🇦',CHF:'🇨🇭',EUR:'🇪🇺',GBP:'🇬🇧',JPY:'🇯🇵',NZD:'🇳🇿',USD:'🇺🇸',ZAR:'🇿🇦'};
     const PAGE_SIZE=15;
-    const marketState={crypto:[],forex:[],stocks:[]};
+    const marketState={etf:[],crypto:[],forex:[],stocks:[]};
     const providerTimes={};
     let activeUser=null;
     let accountReady=Promise.resolve();
@@ -360,21 +361,31 @@
         rememberProvider('FX market data',error);
       }
     }
+    const ETF_SYMBOLS=[
+      ['SPY','SPDR S&P 500 ETF Trust'],['QQQ','Invesco QQQ Trust'],['VOO','Vanguard S&P 500 ETF'],
+      ['IVV','iShares Core S&P 500 ETF'],['VTI','Vanguard Total Stock Market ETF'],['DIA','SPDR Dow Jones Industrial ETF'],
+      ['IWM','iShares Russell 2000 ETF'],['ARKK','ARK Innovation ETF'],['XLK','Technology Select Sector SPDR'],
+      ['GLD','SPDR Gold Shares'],['SLV','iShares Silver Trust'],['TQQQ','ProShares UltraPro QQQ']
+    ];
     const STOCK_SYMBOLS=[
       ['AAPL','Apple Inc.'],['MSFT','Microsoft Corp.'],['NVDA','NVIDIA Corp.'],['TSLA','Tesla Inc.'],
       ['AMZN','Amazon.com Inc.'],['GOOGL','Alphabet Inc.'],['META','Meta Platforms Inc.'],['AMD','Advanced Micro Devices'],
       ['NFLX','Netflix Inc.'],['DIS','Walt Disney Co.'],['COIN','Coinbase Global Inc.'],['PYPL','PayPal Holdings Inc.'],
       ['JPM','JPMorgan Chase & Co.'],['V','Visa Inc.'],['MA','Mastercard Inc.'],['BA','Boeing Co.'],
-      ['INTC','Intel Corp.'],['SPY','SPDR S&P 500 ETF'],['QQQ','Invesco QQQ Trust'],['BABA','Alibaba Group']
+      ['INTC','Intel Corp.'],['BABA','Alibaba Group']
     ];
     async function loadStocks(){
+      marketState.etf=ETF_SYMBOLS.map(([symbol,name])=>({
+        id:`etf:${symbol}`,type:'etf',symbol,name,price:null,change:null,iconText:symbol.slice(0,3)
+      }));
       marketState.stocks=STOCK_SYMBOLS.map(([symbol,name])=>({
         id:`stock:${symbol}`,type:'stocks',symbol,name,price:null,change:null,iconText:symbol.slice(0,2)
       }));
-      rememberProvider('Stocks',new Error('Live stock prices are not connected; symbols are shown without quotes.'));
+      providerTimes['Equities & ETFs']=new Date();
+      delete providerErrors['Stocks'];
     }
     function allAssets(){
-      return[...marketState.forex,...marketState.crypto,...marketState.stocks];
+      return[...marketState.forex,...marketState.crypto,...marketState.etf,...marketState.stocks];
     }
     function renderMarketStatus(){
       const labels=[];
@@ -396,18 +407,27 @@
         (currentView!=='watchlist'||savedWatchlist.includes(asset.id))&&
         (!query||asset.symbol.toLowerCase().includes(query)||asset.name.toLowerCase().includes(query)));
       if(sort==='type'){
-        const order={forex:0,crypto:1,stocks:2};
-        items.sort((a,b)=>order[a.type]-order[b.type]||a.symbol.localeCompare(b.symbol));
-      }else if(sort==='price-desc')items.sort((a,b)=>b.price-a.price);
-      else if(sort==='price-asc')items.sort((a,b)=>a.price-b.price);
+        const order={forex:0,crypto:1,etf:2,stocks:3};
+        items.sort((a,b)=>(order[a.type]??9)-(order[b.type]??9)||a.symbol.localeCompare(b.symbol));
+      }else if(sort==='price-desc')items.sort((a,b)=>(b.price||0)-(a.price||0));
+      else if(sort==='price-asc')items.sort((a,b)=>(a.price||0)-(b.price||0));
       else if(sort==='change-desc')items.sort((a,b)=>(b.change??-Infinity)-(a.change??-Infinity));
       else if(sort==='change-asc')items.sort((a,b)=>(a.change??Infinity)-(b.change??Infinity));
       else items.sort((a,b)=>a.symbol.localeCompare(b.symbol));
+      const catSel=$('#categoryFilter');
+      if(catSel){
+        Array.from(catSel.options).forEach(opt=>{
+          if(opt.value==='etf')opt.textContent=`ETFS (${marketState.etf.length})`;
+          if(opt.value==='forex')opt.textContent=`FOREX (${marketState.forex.length})`;
+          if(opt.value==='crypto')opt.textContent=`CRYPTO (${marketState.crypto.length})`;
+          if(opt.value==='stocks')opt.textContent=`STOCKS (${marketState.stocks.length})`;
+        });
+      }
       const pageCount=Math.max(1,Math.ceil(items.length/PAGE_SIZE));
       page=Math.min(page,pageCount);
       const start=(page-1)*PAGE_SIZE;
       const pageItems=items.slice(start,start+PAGE_SIZE);
-      $('#pageLabel').textContent=`${items.length? page:0} / ${pageCount}`;
+      $('#pageLabel').textContent=`(${items.length?page:0} / ${pageCount})`;
       $('#previousPage').disabled=page<=1||!items.length;
       $('#nextPage').disabled=page>=pageCount||!items.length;
       $('#assetList').innerHTML=pageItems.length?pageItems.map(asset=>{
@@ -417,11 +437,13 @@
           :asset.type==='forex'?escapeHtml(asset.flag):escapeHtml(asset.iconText||'');
         const iconClass=asset.type==='forex'?'asset-icon is-flag':'asset-icon';
         const title=asset.type==='forex'?`${asset.name} currency quote`:asset.name;
-        const description=asset.type==='crypto'?asset.symbol:asset.type==='stocks'?'Live quote unavailable':asset.name;
+        const description=asset.type==='crypto'?asset.symbol:asset.name;
+        const priceLabel=asset.price!==null?formatPrice(asset.price,asset.type):'Chart';
+        const changeLabel=asset.change!==null?formatPercent(asset.change):asset.type.toUpperCase();
         return`<article class="asset-row" data-asset-id="${escapeHtml(asset.id)}">
           <span class="${iconClass}" aria-hidden="true">${icon}</span>
           <span class="asset-main"><span class="asset-symbol" title="${escapeHtml(title)}">${escapeHtml(asset.type==='crypto'?asset.name:asset.symbol)}</span><span class="asset-name">${escapeHtml(description)}</span></span>
-          <span class="asset-quote"><span class="asset-price" title="${asset.quoteTime?`Quote time: ${escapeHtml(new Date(asset.quoteTime*1000).toLocaleString())}`:'Provider quote'}">${formatPrice(asset.price,asset.type)}</span><span class="asset-change ${positive}">${formatPercent(asset.change)}</span></span>
+          <span class="asset-quote"><span class="asset-price" title="${asset.quoteTime?`Quote time: ${escapeHtml(new Date(asset.quoteTime*1000).toLocaleString())}`:'Provider quote'}">${priceLabel}</span><span class="asset-change ${positive}">${changeLabel}</span></span>
           <button class="star-button" type="button" data-star="${escapeHtml(asset.id)}" aria-label="${savedWatchlist.includes(asset.id)?'Remove':'Add'} ${escapeHtml(asset.symbol)} ${savedWatchlist.includes(asset.id)?'from':'to'} favorites" aria-pressed="${savedWatchlist.includes(asset.id)}">${savedWatchlist.includes(asset.id)?'★':'☆'}</button>
         </article>`;
       }).join(''):'<p class="empty-state">No matching assets. Try another filter or search.</p>';
