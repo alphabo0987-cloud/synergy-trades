@@ -348,7 +348,7 @@
 
     /* ---------- Responsive ---------- */
     @media (max-width: 900px) {
-      .copy .copy__inner { grid-template-columns: 1fr; row-gap: 24px; justify-items: center; text-align: center; }
+      .copy .copy__inner { grid-template-columns: minmax(0, 1fr); min-width: 0; row-gap: 24px; justify-items: center; text-align: center; }
       .copy .copy__text { order: 2; }
       .copy .collage    { order: 1; }
     }
@@ -511,15 +511,21 @@
 .cm-react.show{opacity:1}
 .cm .show-el{opacity:1;transform:none}
 @media (max-width:900px){
-  .pc-row{grid-template-columns:1fr;gap:28px;justify-items:center;text-align:center}
+  .pc-row{grid-template-columns:minmax(0,1fr);min-width:0;gap:28px;justify-items:center;text-align:center}
   .pc-row + .pc-row{margin-top:70px}
 }
 @media (max-width:520px){
-  .sp-vis{height:310px;width:100%;overflow:visible}
-  .sp-stage{transform:scale(.68);transform-origin:top center}
-  .cm-stage{transform:scale(.8);transform-origin:top center}
+  .copy .collage{max-width:100%;justify-self:center}
+  .sp-vis{height:310px;width:100%;min-width:0;overflow:hidden}
+  .sp-stage{transform:scale(.65);transform-origin:top center}
+  .cm-stage{transform:scale(.72);transform-origin:top center}
   .cm .sp-vis{height:370px}
   .pc-h{font-size:27px}.pc-p{font-size:16px}
+}
+@media (max-width:360px){
+  .copy .collage{transform:scale(.58)}
+  .sp-stage{transform:scale(.54);transform-origin:top center}
+  .cm-stage{transform:scale(.6);transform-origin:top center}
 }
 @media (prefers-reduced-motion:reduce){
   .sp-fade,.cm-fade,.sp-card,.sp-tile,.cm-av,.cm-bub,.cm-react{transition:none!important;opacity:1!important;transform:none!important}
