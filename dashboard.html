@@ -586,10 +586,80 @@
     @media(max-width:980px){.app-sidebar{display:none}}
     @media(max-width:560px){.pro-shell{width:calc(100% - 24px);margin-top:14px}.kpi-strip{grid-template-columns:1fr 1fr;gap:10px}.kpi-card{padding:14px}.kpi-value{font-size:20px}.pro-panel{padding:14px}.pro-panel .btc-card{height:210px}}
 
+    body.dashboard-home{padding-bottom:84px}
+    body.dashboard-home .topbar{height:66px;padding:0 24px;gap:22px;background:#0a0d11;box-shadow:none}
+    body.dashboard-home .brand{font-size:18px;color:#f5f7fa}
+    body.dashboard-home .brand svg,.dashboard-home .topbar-theme-btn,.dashboard-home .topbar-nav,.dashboard-home .topbar-avatar{display:none!important}
+    body.dashboard-home .menu-btn{color:#f5f7fa}
+    body.dashboard-home .user-name{margin-left:auto!important;padding:7px 0;color:#f5f7fa}
+    body.dashboard-home .app-sidebar{display:none}
+    body.dashboard-home .section-page{padding-left:0}
+    body.dashboard-home .bottom-nav{position:fixed;left:0;right:0;bottom:0;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));height:74px;padding:0 10px env(safe-area-inset-bottom,0px);background:#090c10;border-top:1px solid #20252b;backdrop-filter:none;z-index:25}
+    body.dashboard-home .nav-item{gap:5px;color:#f0f2f4;font-size:13px}
+    body.dashboard-home .nav-item svg{width:19px;height:19px}
+    body.dashboard-home .nav-item.active{color:#13b6e7}
+    body.dashboard-home:has(#themeToggle) .bottom-nav{background:#090c10;border-top-color:#20252b}
+    body.dashboard-home:has(#themeToggle) .nav-item{color:#f0f2f4}
+    body.dashboard-home:has(#themeToggle) .nav-item.active{color:#13b6e7}
+    body.dashboard-home .pro-shell{width:min(1406px,calc(100% - 64px));margin:18px auto 28px;display:block}
+    body.dashboard-home .pro-header,body.dashboard-home .kpi-strip{display:none}
+    body.dashboard-home .dashboard-home-grid{display:grid;grid-template-columns:minmax(0,.51fr) minmax(0,1fr);gap:clamp(28px,4.35vw,70px);align-items:start}
+    body.dashboard-home .dashboard-home-left{display:flex;flex-direction:column;gap:16px;min-width:0}
+    body.dashboard-home .summary-card{height:190px;min-height:0;padding:37px 20px 14px;border:1px solid #15191e;border-radius:12px;background:#11161d;box-shadow:none}
+    body.dashboard-home .summary-chart-art{opacity:.27}
+    body.dashboard-home .summary-card .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+    body.dashboard-home .summary-card .stat-value{font-size:clamp(18px,1.8vw,25px);font-weight:600;white-space:nowrap}
+    body.dashboard-home .summary-card .stat-label{margin-top:7px;color:#eef1f4;font-size:11px;letter-spacing:.04em}
+    body.dashboard-home .summary-card .signal{height:6px;margin:27px auto 0;background:#e8e9eb}
+    body.dashboard-home .summary-card .signal-label{margin-top:8px;color:#f3f5f6;font-size:11px}
+    body.dashboard-home .summary-card .summary-native-balances,
+    body.dashboard-home .summary-card #summaryDataStatus:not(.is-error){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    body.dashboard-home .summary-card #summaryDataStatus.is-error{position:absolute;left:10px;right:10px;bottom:2px;margin:0;font-size:10px;color:#fca5a5}
+    body.dashboard-home .dashboard-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    body.dashboard-home .dashboard-shortcuts .outline-btn{height:64px;border:1px solid #161b21;border-radius:11px;background:#11161d;color:#eef1f4;font-size:12px;letter-spacing:.02em}
+    body.dashboard-home .dashboard-shortcuts .outline-btn:hover{border-color:#13b6e7;background:#111a21;color:#fff}
+    body.dashboard-home .dashboard-hidden-actions[hidden]{display:none!important}
+    body.dashboard-home .dashboard-home-left .btc-card{height:280px;border:1px solid #15191e;border-radius:12px;background:#050607;box-shadow:none}
+    body.dashboard-home .trades-area{min-width:0;padding:0}
+    body.dashboard-home .trade-tabs{height:47px;margin:0 0 17px;border-bottom:1px solid #1b2026}
+    body.dashboard-home .trade-tab{border-bottom-width:3px;color:#8c9299;font-size:14px}
+    body.dashboard-home .trade-tab.active{border-bottom-color:#13b6e7;color:#f2f4f6;font-weight:600}
+    body.dashboard-home .trade-tab .hourglass{font-size:17px;filter:grayscale(1) brightness(1.7)}
+    body.dashboard-home .empty-trades{height:96px;border:1px solid #171c22;border-radius:11px;background:#11161d;color:#818991;font-size:11px}
+    body.dashboard-home.dark-mode{--page:#050607;--top:#0a0d11;background:#050607;color:#f2f4f6}
+    body.dashboard-home.dark-mode .topbar{background:#0a0d11}
+    body.dashboard-home.dark-mode .bottom-nav{background:#090c10}
+    body.dashboard-home.dark-mode:has(#themeToggle) .bottom-nav{background:#090c10;border-top-color:#20252b}
+    @media(min-width:981px){body.dashboard-home .section-page{padding-left:0}body.dashboard-home .bottom-nav{display:grid!important}body.dashboard-home{padding-bottom:84px}}
+    @media(max-width:980px){
+      body.dashboard-home .pro-shell{width:min(720px,calc(100% - 36px));margin-top:16px}
+      body.dashboard-home .dashboard-home-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+      body.dashboard-home .dashboard-home-left .btc-card{height:230px}
+      body.dashboard-home .trades-area{grid-row:2}
+    }
+    @media(max-width:560px){
+      body.dashboard-home .topbar{height:60px;padding-left:14px;padding-right:14px;gap:12px}
+      body.dashboard-home .brand{font-size:15px}
+      body.dashboard-home .user-name{max-width:45vw;font-size:13px}
+      body.dashboard-home .pro-shell{width:calc(100% - 24px);margin-top:14px}
+      body.dashboard-home .dashboard-home-grid{gap:20px}
+      body.dashboard-home .dashboard-home-left{gap:12px}
+      body.dashboard-home .summary-card{height:184px;padding:34px 12px 12px}
+      body.dashboard-home .summary-card .stat-value{font-size:clamp(16px,5vw,21px)}
+      body.dashboard-home .summary-card .stat-label{font-size:10px}
+      body.dashboard-home .summary-card .signal{width:84%;margin-top:25px}
+      body.dashboard-home .dashboard-shortcuts{gap:10px}
+      body.dashboard-home .dashboard-shortcuts .outline-btn{height:54px;font-size:11px}
+      body.dashboard-home .dashboard-home-left .btc-card{height:180px}
+      body.dashboard-home .trade-tabs{margin-bottom:12px}
+      body.dashboard-home .empty-trades{height:90px}
+      body.dashboard-home .bottom-nav{height:68px;padding-bottom:env(safe-area-inset-bottom)}
+    }
+
   </style>
   <link rel="stylesheet" href="synergy-design.css">
 </head>
-<body style="visibility:hidden">
+<body class="dashboard-home" style="visibility:hidden">
   <header class="topbar synergy-app-topbar">
     <button class="menu-btn" id="menuOpen" type="button" aria-label="Open menu" aria-controls="drawer" aria-expanded="false">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
@@ -637,92 +707,66 @@
   </aside>
 
   <section class="section-page active" id="tradingPage"><main class="pro-shell">
-    <div class="pro-header">
-      <div>
-        <h1>Portfolio Overview</h1>
-        <p>Real-time account valuation, open positions, and active wallets</p>
-      </div>
-    </div>
-
-    <section class="kpi-strip" aria-label="Financial summary">
-      <div class="kpi-card">
-        <div class="kpi-top"><span class="kpi-label">Portfolio Total</span><span class="kpi-badge">USD Est.</span></div>
-        <div class="kpi-value" id="summaryTotal">—</div>
-        <div id="summaryNativeBalances" class="kpi-sub" aria-live="polite">Loading wallet balances…</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-top"><span class="kpi-label">Confirmed Deposits</span></div>
-        <div class="kpi-value" id="summaryDeposit">—</div>
-        <p id="summaryDataStatus" class="kpi-sub" aria-live="polite">Loading financial summary…</p>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-top"><span class="kpi-label">Net Profit</span></div>
-        <div class="kpi-value" id="summaryProfit">—</div>
-        <p class="kpi-sub">Cumulative closed PnL</p>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-top"><span class="kpi-label">Signal Strength</span><span class="kpi-badge">0%</span></div>
-        <div class="kpi-value" style="font-size:18px;margin-top:4px">Standard</div>
-        <div class="kpi-track"><div class="kpi-track-fill"></div></div>
-      </div>
-    </section>
-
-    <div class="pro-workspace">
-      <div class="pro-col">
-        <section class="pro-panel" aria-label="BTCUSD Market Overview">
-          <div class="pro-panel-head">
-            <h2>Market Watch · BTC / USD</h2>
+    <div class="dashboard-home-grid">
+      <div class="dashboard-home-left">
+        <section class="summary-card" aria-label="Account summary">
+          <svg class="summary-chart-art" viewBox="0 0 500 220" preserveAspectRatio="none" aria-hidden="true">
+            <g stroke-width="2">
+              <path d="M5 70v42m22-65v56m22-18v39m22-73v48m22 13v37m22-90v65m22-43v49m22-13v51m22-104v62m22 7v43m22-70v49m22 21v40m22-105v68m22-42v45m22-14v43m22-91v65m22-31v51m22 12v45m22-119v70m22-50v58m22-23v43m22-93v63m22-32v54m22-73v46" stroke="#1b9c84" opacity=".8"/>
+              <path d="M5 83h10v20H5zm44-14h10v25H49zm66 15h10v21h-10zm44 16h10v25h-10zm44-33h10v23h-10zm66 15h10v23h-10zm44 23h10v20h-10zm44-24h10v27h-10zm66 23h10v24h-10zm44-42h10v23h-10zm44 17h10v24h-10z" fill="#df3c5a" opacity=".72"/>
+            </g>
+          </svg>
+          <div class="stats">
+            <div><div class="stat-value" id="summaryDeposit">—</div><div class="stat-label">DEPOSIT</div></div>
+            <div><div class="stat-value" id="summaryProfit">—</div><div class="stat-label">PROFIT</div></div>
+            <div><div class="stat-value" id="summaryTotal">—</div><div class="stat-label">TOTAL</div></div>
           </div>
-          <div class="btc-card">
-            <!-- Official TradingView embed: live BTC/USD market information; no API key required. -->
-            <div class="tradingview-widget-container">
-              <div class="tradingview-widget-container__widget"></div>
-              <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
-              {
-                "symbol": "COINBASE:BTCUSD",
-                "width": "100%",
-                "height": "100%",
-                "locale": "en",
-                "dateRange": "1D",
-                "colorTheme": "dark",
-                "isTransparent": false,
-                "autosize": true,
-                "largeChartUrl": ""
-              }
-              </script>
-            </div>
-          </div>
+          <div class="signal" aria-hidden="true"><span></span></div>
+          <div class="signal-label">SIGNAL STRENGTH (0%)</div>
+          <p id="summaryNativeBalances" class="summary-native-balances" aria-live="polite">Loading wallet balances…</p>
+          <p id="summaryDataStatus" class="kpi-sub" aria-live="polite">Loading financial summary…</p>
         </section>
 
-        <section class="pro-panel trades-area" aria-label="Trades">
-          <div class="pro-panel-head">
-            <h2>Positions &amp; Copy Activity</h2>
+        <div class="dashboard-shortcuts" aria-label="Quick actions">
+          <button class="outline-btn" id="addFunds" type="button">Add Funds</button>
+          <button class="outline-btn" id="myTraders" type="button">My Traders (0)</button>
+        </div>
+        <div class="dashboard-hidden-actions" hidden>
+          <button id="tradeNowBtn" type="button">Trade Markets</button>
+          <button id="withdrawFundsBtn" type="button">Withdraw</button>
+          <button id="viewMarketsBtn" type="button">All Markets</button>
+        </div>
+
+        <div class="btc-card" aria-label="Bitcoin market overview">
+          <!-- Official TradingView embed: live BTC/USD market information; no API key required. -->
+          <div class="tradingview-widget-container">
+            <div class="tradingview-widget-container__widget"></div>
+            <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+            {
+              "symbol": "COINBASE:BTCUSD",
+              "width": "100%",
+              "height": "100%",
+              "locale": "en",
+              "dateRange": "1D",
+              "colorTheme": "dark",
+              "isTransparent": false,
+              "autosize": true,
+              "largeChartUrl": ""
+            }
+            </script>
           </div>
-          <div class="trade-tabs">
-            <button class="trade-tab active" id="openTab"><span class="hourglass">⌛</span>Open</button>
-            <button class="trade-tab" id="closedTab"><span class="hourglass">⌛</span>Closed</button>
-          </div>
-          <div class="empty-trades" id="tradeMessage">NO OPEN TRADES</div>
-          <div class="copied-trades-list" id="copiedTradesList"></div>
-          <div class="active-copy-subs" id="activeCopySubs"></div>
-        </section>
+        </div>
       </div>
 
-      <div class="pro-col">
-        <section class="pro-panel" aria-label="Quick actions">
-          <div class="pro-panel-head">
-            <h2>Quick Actions</h2>
-          </div>
-          <div class="pro-actions-grid">
-            <button class="pro-btn-primary" id="tradeNowBtn" type="button">Trade Markets (BTC / Assets)</button>
-            <button class="outline-btn" id="addFunds" type="button">Add Funds</button>
-            <button class="outline-btn" id="myTraders" type="button">My Traders (0)</button>
-            <button class="outline-btn" id="withdrawFundsBtn" type="button">Withdraw</button>
-            <button class="outline-btn" id="viewMarketsBtn" type="button">All Markets</button>
-          </div>
-        </section>
-
-      </div>
+      <section class="trades-area" aria-label="Trades">
+        <div class="trade-tabs">
+          <button class="trade-tab active" id="openTab"><span class="hourglass">⌛</span>Open</button>
+          <button class="trade-tab" id="closedTab"><span class="hourglass">⌛</span>Closed</button>
+        </div>
+        <div class="empty-trades" id="tradeMessage">NO OPEN TRADES</div>
+        <div class="copied-trades-list" id="copiedTradesList"></div>
+        <div class="active-copy-subs" id="activeCopySubs"></div>
+      </section>
     </div>
   </main></section>
 
