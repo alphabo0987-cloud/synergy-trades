@@ -191,10 +191,10 @@
     .account-page{width:min(1050px,calc(100% - 36px));margin:30px auto 100px;display:grid;grid-template-columns:30% 1fr;gap:28px;align-items:start}
     .account-person{text-align:center;padding:18px 12px}.account-avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;background:#e0e4e8;color:#bdc3c9;display:grid;place-items:center;font-size:65.3px}
     .account-person-name{font-size:15.8px;color:#65717a;margin:0 0 10px}.account-plan{font-size:14.6px;color:#89949d;margin:0 0 35px}.account-logout{border:0;background:transparent;color:#39adbf;font-size:14.6px}
-    .account-options{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.account-option{height:64px;border:0;border-radius:9px;background:rgba(255,255,255,.8);display:flex;align-items:center;gap:13px;text-align:left;padding:9px;color:#6abebc;font-size:14.6px}
-    .account-option:hover{background:#fff;box-shadow:0 2px 8px rgba(30,90,120,.08)}.account-option-icon{width:44px;height:44px;border-radius:9px;background:#51cbbb;color:white;display:grid;place-items:center;font-size:24.8px;flex:none}
-    .account-option:nth-child(3n) .account-option-icon{background:#70c4e0}.account-option:nth-child(4n) .account-option-icon{background:#df7d98}.account-option:nth-child(5n) .account-option-icon{background:#8585b8}.account-option:nth-child(7n) .account-option-icon{background:#b85dc9}
-    body.dark-mode .fund-card,body.dark-mode .account-option{background:#1b293c;border-color:#344256}body.dark-mode .fund-title,body.dark-mode .fund-page{color:#d3dce5}body.dark-mode .fund-field input,body.dark-mode .fund-field select{background:#172235;color:#eef4fa;border-color:#344256}
+    .account-options{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}.account-option{min-height:68px;border:1px solid #d9e2e8;border-radius:12px;background:#fff;display:flex;align-items:center;gap:14px;text-align:left;padding:10px 14px;color:#172033;font-size:14.5px;font-weight:500;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+    .account-option:hover{transform:translateY(-1px);border-color:var(--synergy-accent,#087f75);box-shadow:0 8px 20px rgba(15,23,42,.08)}.account-option-icon{width:42px;height:42px;border-radius:10px;background:#087f75;color:#fff;display:grid;place-items:center;font-size:20px;flex:none}
+    .account-option:nth-child(3n) .account-option-icon{background:#0284c7}.account-option:nth-child(4n) .account-option-icon{background:#db2777}.account-option:nth-child(5n) .account-option-icon{background:#6366f1}.account-option:nth-child(7n) .account-option-icon{background:#9333ea}
+    body.dark-mode .fund-card,body.dark-mode .account-option{background:#172235;border:1px solid #2a3d54;color:#e8eef5}body.dark-mode .account-option:hover{background:#1c2b42;border-color:var(--synergy-accent,#38c7b5)}body.dark-mode .fund-title,body.dark-mode .fund-page{color:#d3dce5}body.dark-mode .fund-field input,body.dark-mode .fund-field select{background:#172235;color:#eef4fa;border-color:#344256}
     body.dark-mode #fundReceivingAddressPanel{background:#172235 !important;border-color:#344256 !important;color:#eef4fa !important}
     body.dark-mode #fundAddressValue{background:#101827 !important;border-color:#344256 !important;color:#eef4fa !important}
     body.dark-mode #fundAddressStatus,body.dark-mode #fundAddressQrWrap p{color:#94a3b8 !important}
@@ -208,12 +208,13 @@
     .account-subpage{width:min(1050px,calc(100% - 36px));margin:28px auto 100px;color:#65727d}
     .account-subpage-title{text-align:center;font-size:23.6px;font-weight:400;margin:0 0 28px;color:#27343d}
     .account-back{display:block;margin:0 auto 22px;border:0;background:transparent;color:#35aabd;font-size:14.6px;cursor:pointer}
-    .account-form-card{width:min(680px,100%);margin:0 auto;background:rgba(255,255,255,.82);padding:24px 20px 20px;border:1px solid #dce5eb;box-shadow:0 2px 4px rgba(0,0,0,.12)}
+    .account-form-card{width:min(680px,100%);margin:0 auto;background:#fff;padding:28px 24px 24px;border:1px solid #dce5eb;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.08)}
     .account-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
-    .account-field label{display:block;font-size:11.3px;color:#8293a0;margin:0 0 7px 10px}
-    .account-field input,.account-field select,.account-field textarea{width:100%;height:38px;border:1px solid #d9e0e5;border-radius:5px;padding:0 10px;background:#fff;color:#58636b;font:14.6px Arial}
+    .account-field label{display:block;font-size:12.5px;font-weight:500;color:#64748b;margin:0 0 7px 2px}
+    .account-field input,.account-field select,.account-field textarea{width:100%;height:42px;border:1px solid #d9e0e5;border-radius:8px;padding:0 12px;background:#fff;color:#172033;font:14.5px inherit}
     .account-field textarea{height:82px;padding:10px;resize:vertical}
-    .account-submit{height:34px;width:100%;margin-top:20px;border:0;background:#37afc1;color:#fff;font-size:12.4px;cursor:pointer}
+    .account-submit{height:44px;width:100%;margin-top:20px;border:0;border-radius:10px;background:var(--synergy-accent,#087f75);color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:background .16s ease}
+    .account-submit:hover{background:var(--synergy-accent-hover,#06675f)}
     .account-feedback{text-align:center;min-height:16px;font-size:13.5px;margin:12px 0 0;color:#647681}
     .account-wide{grid-column:1/-1}
     .account-empty{background:rgba(255,255,255,.58);border:1px solid #e0e8ee;min-height:75px;display:flex;align-items:center;justify-content:center;text-align:center;padding:18px;color:#8a969e;font-size:13.5px}
@@ -992,7 +993,11 @@
           el.innerHTML = `<img src="${avatarUrl}" alt="Profile photo" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">`;
         });
       }
-      if (metadata.avatar_url) applyAvatarToUI(metadata.avatar_url);
+      const savedLocalAvatar = (() => {
+        try { return localStorage.getItem('synergy-avatar-' + authenticatedUser.id) || ''; } catch (_) { return ''; }
+      })();
+      const initialAvatarUrl = (metadata && metadata.avatar_url) || savedLocalAvatar;
+      if (initialAvatarUrl) applyAvatarToUI(initialAvatarUrl);
 
       document.querySelectorAll('[data-topbar-section]').forEach(btn => {
         btn.addEventListener('click', () => showSection(btn.dataset.topbarSection));
@@ -1598,7 +1603,7 @@
           <button class="account-status-row" type="button" data-verification="identity"><span class="account-status-icon" style="background:#dc4964">●</span><span>Identity Verification</span><small>Pending ›</small></button>
           <button class="account-status-row" type="button" data-verification="address"><span class="account-status-icon" style="background:#55509b">⌂</span><span>Address Verification</span><small>Pending ›</small></button>`;
       } else if(action==='Update Profile Photo'){
-        const currentAvatar=currentSession?.user?.user_metadata?.avatar_url||'';
+        const currentAvatar=(authenticatedUser?.user_metadata?.avatar_url)||(()=>{try{return localStorage.getItem('synergy-avatar-'+authenticatedUser.id)||'';}catch(_){return '';}})();
         content=form(action,`
           <div class="account-field account-wide" style="display:flex;flex-direction:column;align-items:center;gap:14px">
             <div style="position:relative;width:112px;height:112px;border-radius:50%;overflow:hidden;border:3px solid var(--synergy-accent,#087f75);background:var(--synergy-surface-raised,#eaf0f7);display:grid;place-items:center">
@@ -1607,13 +1612,14 @@
             </div>
             <label id="profileDropzone" for="profilePhoto" style="width:100%;padding:22px 16px;border:2px dashed var(--synergy-border,#cbd5e1);border-radius:12px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s">
               <div style="font-weight:600;font-size:14px;margin-bottom:4px">Click to upload or drag &amp; drop</div>
-              <div style="font-size:12px;color:var(--synergy-muted,#64748b)">PNG, JPG, or WebP (max 5 MB, auto-cropped to 256×256)</div>
+              <div style="font-size:12px;color:var(--synergy-muted,#64748b)">PNG, JPG, or WebP (max 5 MB, auto-cropped to 128×128)</div>
               <input id="profilePhoto" type="file" accept="image/png,image/jpeg,image/webp" style="display:none">
             </label>
           </div>`,'Save Profile Photo');
       }
       root.innerHTML=content;
-      if(currentSession?.user?.user_metadata?.avatar_url) applyAvatarToUI(currentSession.user.user_metadata.avatar_url);
+      const storedAvatar=(authenticatedUser?.user_metadata?.avatar_url)||(()=>{try{return localStorage.getItem('synergy-avatar-'+authenticatedUser.id)||'';}catch(_){return '';}})();
+      if(storedAvatar) applyAvatarToUI(storedAvatar);
       showSection('AccountSubpage');
       document.getElementById('accountSubpageBack')?.addEventListener('click',()=>showSection('Account'));
       const photoInput=document.getElementById('profilePhoto');
@@ -1683,7 +1689,7 @@
                 const img=new Image();
                 img.onerror=()=>reject(new Error('Invalid image file.'));
                 img.onload=()=>{
-                  const size=256;
+                  const size=128;
                   const canvas=document.createElement('canvas');
                   canvas.width=size;canvas.height=size;
                   const ctx=canvas.getContext('2d');
@@ -1691,19 +1697,19 @@
                   const sx=(img.width-minSide)/2;
                   const sy=(img.height-minSide)/2;
                   ctx.drawImage(img,sx,sy,minSide,minSide,0,0,size,size);
-                  resolve(canvas.toDataURL('image/jpeg',0.86));
+                  resolve(canvas.toDataURL('image/jpeg',0.76));
                 };
                 img.src=reader.result;
               };
               reader.readAsDataURL(file);
             });
+            try{localStorage.setItem('synergy-avatar-'+authenticatedUser.id,dataUrl);}catch(_){}
             const {error}=await synergySupabase.auth.updateUser({data:{avatar_url:dataUrl}});
-            if(error) throw error;
-            if(currentSession?.user){
-              currentSession.user.user_metadata={...(currentSession.user.user_metadata||{}),avatar_url:dataUrl};
+            if(!error){
+              authenticatedUser.user_metadata={...(authenticatedUser.user_metadata||{}),avatar_url:dataUrl};
             }
             applyAvatarToUI(dataUrl);
-            feedback.textContent='Profile photo updated successfully.';
+            feedback.textContent=error?'Profile photo saved to this device (sync warning: '+(error.message||'metadata limit')+').':'Profile photo updated successfully.';
           }catch(err){
             feedback.textContent=err?.message||'Could not update profile photo.';
           }

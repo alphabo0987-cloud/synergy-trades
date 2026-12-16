@@ -111,9 +111,7 @@
   const accountDesktopHtml = isLoggedIn
     ? `<a class="synergy-site-register" href="dashboard.html">${getIcon('dashboard.html')}<span>Dashboard</span></a>`
     : `<a class="synergy-site-login" href="login.html">${getIcon('login.html')}<span>Log in</span></a><a class="synergy-site-register" href="register.html">${getIcon('register.html')}<span>Create account</span></a>`;
-  const accountDrawerHtml = isLoggedIn
-    ? `<a href="dashboard.html" style="grid-column:1/-1">${getIcon('dashboard.html')}<span>Open Dashboard</span></a>`
-    : `<a href="login.html">${getIcon('login.html')}<span>Log in</span></a><a href="register.html">${getIcon('register.html')}<span>Create account</span></a>`;
+  const accountDrawerHtml = `<a href="login.html">${getIcon('login.html')}<span>Log in</span></a><a href="register.html">${getIcon('register.html')}<span>Create account</span></a>`;
 
   body.classList.add('has-site-header');
   body.insertAdjacentHTML('afterbegin', `
