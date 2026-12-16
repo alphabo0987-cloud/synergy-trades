@@ -67,7 +67,8 @@ begin
   select id, currency_code into v_wallet
   from public.wallets
   where user_id = v_user_id and upper(currency_code) = upper(coalesce(p_currency, 'USDT'))
-  limit 1;
+  limit 1
+  for update;
   if not found then raise exception 'No % wallet found', upper(coalesce(p_currency, 'USDT')); end if;
 
   select coalesce(available_balance, balance, total_balance, 0) into v_balance
@@ -95,3 +96,56 @@ end;
 $$;
 
 grant execute on function public.place_user_trade(text, text, text, numeric, integer, integer, numeric, numeric, numeric, text, text) to authenticated;
+
+create or replace function public.close_user_trade(
+  p_trade_id uuid,
+  p_exit_price numeric
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_user_id uuid := auth.uid();
+  v_trade record;
+  v_pct_move numeric := 0;
+  v_pnl numeric := 0;
+  v_payout numeric := 0;
+begin
+  if v_user_id is null then raise exception 'Authentication required'; end if;
+  if p_exit_price is null or p_exit_price <= 0 then raise exception 'Valid exit price is required'; end if;
+
+  select * into v_trade from public.user_trades
+  where id = p_trade_id and user_id = v_user_id
+  for update;
+
+  if not found then raise exception 'Trade not found'; end if;
+  if v_trade.status <> 'open' then
+    return jsonb_build_object('success', true, 'already_closed', true, 'payout', 0);
+  end if;
+
+  if v_trade.entry_price is not null and v_trade.entry_price > 0 then
+    v_pct_move := case when v_trade.side = 'buy'
+      then (p_exit_price - v_trade.entry_price) / v_trade.entry_price
+      else (v_trade.entry_price - p_exit_price) / v_trade.entry_price
+    end;
+    v_pnl := round(v_trade.amount_usd * v_pct_move * coalesce(v_trade.leverage, 1), 8);
+  end if;
+
+  v_payout := greatest(round(v_trade.amount_usd + v_pnl, 8), 0);
+
+  update public.user_trades
+  set status = 'closed', exit_price = p_exit_price, pnl = v_pnl, closed_at = now()
+  where id = v_trade.id;
+
+  if v_payout > 0 then
+    insert into public.wallet_transactions (wallet_id, transaction_type, direction, amount, description, created_by)
+    values (v_trade.wallet_id, 'trade_close', 'credit', v_payout, 'Closed ' || upper(v_trade.side) || ' ' || upper(v_trade.symbol), v_user_id);
+  end if;
+
+  return jsonb_build_object('success', true, 'pnl', v_pnl, 'payout', v_payout);
+end;
+$$;
+
+grant execute on function public.close_user_trade(uuid, numeric) to authenticated;

@@ -137,10 +137,13 @@ Deno.serve(async (req) => {
     }
 
     const closedAt = new Date().toISOString();
-    await supabase
+    const { error: masterCloseErr } = await supabase
       .from('master_trades')
       .update({ status: 'closed', exit_price: price, closed_at: closedAt })
       .eq('id', masterTrade.id);
+    if (masterCloseErr) {
+      return json({ error: masterCloseErr.message }, 500);
+    }
 
     const { data: openTrades, error: openErr } = await supabase
       .from('copied_trades')
@@ -160,23 +163,55 @@ Deno.serve(async (req) => {
         : (entryPrice - exitPrice) / entryPrice;
       const pnl = Number((Number(ct.amount) * pctMove).toFixed(8));
 
-      await supabase
+      const { error: ctErr } = await supabase
         .from('copied_trades')
         .update({ status: 'closed', exit_price: exitPrice, pnl, closed_at: closedAt })
         .eq('id', ct.id);
+      if (ctErr) {
+        return json({ error: ctErr.message }, 500);
+      }
 
-      const { data: sub } = await supabase
+      const { data: sub, error: subErr } = await supabase
         .from('copy_subscriptions')
-        .select('id, allocated_amount, current_equity, stop_loss_pct, status')
+        .select('id, user_id, wallet_id, allocated_amount, current_equity, stop_loss_pct, status')
         .eq('id', ct.subscription_id)
         .single();
+      if (subErr) {
+        return json({ error: subErr.message }, 500);
+      }
 
       if (sub && sub.status === 'active') {
         const nextEquity = Math.max(Number((Number(sub.current_equity) + pnl).toFixed(8)), 0);
-        await supabase
-          .from('copy_subscriptions')
-          .update({ current_equity: nextEquity })
-          .eq('id', sub.id);
+        const slPct = Number(sub.stop_loss_pct);
+        const slFloor = Number.isFinite(slPct) && slPct > 0
+          ? Number(sub.allocated_amount) * (1 - slPct / 100)
+          : -1;
+
+        if (slFloor >= 0 && nextEquity <= slFloor) {
+          const { error: stopErr } = await supabase
+            .from('copy_subscriptions')
+            .update({ current_equity: nextEquity, status: 'stopped', stopped_at: closedAt })
+            .eq('id', sub.id);
+          if (stopErr) return json({ error: stopErr.message }, 500);
+
+          if (nextEquity > 0) {
+            const { error: txErr } = await supabase.from('wallet_transactions').insert({
+              wallet_id: sub.wallet_id,
+              transaction_type: 'copy_settlement',
+              direction: 'credit',
+              amount: nextEquity,
+              description: `Stop-loss settlement from ${trader.name}`,
+              created_by: sub.user_id,
+            });
+            if (txErr) return json({ error: txErr.message }, 500);
+          }
+        } else {
+          const { error: eqErr } = await supabase
+            .from('copy_subscriptions')
+            .update({ current_equity: nextEquity })
+            .eq('id', sub.id);
+          if (eqErr) return json({ error: eqErr.message }, 500);
+        }
       }
     }
 
@@ -187,7 +222,7 @@ Deno.serve(async (req) => {
     const lossesCount = Number(trader.losses_count || 0) + (isWin ? 0 : 1);
     const winRate = Number(((winsCount / totalTrades) * 100).toFixed(2));
 
-    await supabase
+    const { error: trErr } = await supabase
       .from('traders')
       .update({
         trades_count: totalTrades,
@@ -196,6 +231,9 @@ Deno.serve(async (req) => {
         win_rate: winRate,
       })
       .eq('id', trader.id);
+    if (trErr) {
+      return json({ error: trErr.message }, 500);
+    }
 
     return json({ success: true, event: 'close', closed_count: (openTrades || []).length });
   }

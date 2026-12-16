@@ -70,7 +70,8 @@ begin
   select id, currency_code into v_wallet
   from public.wallets
   where user_id = v_user_id and upper(currency_code) = upper(coalesce(p_currency, 'USDT'))
-  limit 1;
+  limit 1
+  for update;
   if not found then raise exception 'No % wallet found', upper(coalesce(p_currency, 'USDT')); end if;
 
   select coalesce(available_balance, balance, total_balance, 0) into v_balance
@@ -120,7 +121,8 @@ begin
   select id, currency_code into v_wallet
   from public.wallets
   where user_id = v_user_id and upper(currency_code) = upper(coalesce(p_currency, 'USDT'))
-  limit 1;
+  limit 1
+  for update;
   if not found then raise exception 'No % wallet found', upper(coalesce(p_currency, 'USDT')); end if;
 
   select coalesce(available_balance, balance, total_balance, 0) into v_balance
@@ -142,3 +144,90 @@ $$;
 
 grant execute on function public.request_withdrawal(numeric, text, text, text, text) to authenticated;
 grant execute on function public.create_stake(text, numeric, integer, text, text) to authenticated;
+
+create or replace function public.admin_review_withdrawal(
+  p_withdrawal_id uuid,
+  p_decision text,
+  p_admin_note text default null
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_admin_id uuid := auth.uid();
+  v_w record;
+  v_decision text := lower(coalesce(p_decision, ''));
+begin
+  if v_admin_id is null then raise exception 'Authentication required'; end if;
+  if not exists (select 1 from public.admin_roles where user_id = v_admin_id and active = true) then
+    raise exception 'Administrator role required';
+  end if;
+  if v_decision not in ('approved', 'rejected') then
+    raise exception 'Decision must be approved or rejected';
+  end if;
+
+  select * into v_w from public.withdrawals where id = p_withdrawal_id for update;
+  if not found then raise exception 'Withdrawal request not found'; end if;
+  if v_w.status <> 'pending' then
+    return jsonb_build_object('success', true, 'already_reviewed', true, 'status', v_w.status);
+  end if;
+
+  update public.withdrawals
+  set status = v_decision, reviewed_at = now()
+  where id = v_w.id;
+
+  if v_decision = 'rejected' then
+    insert into public.wallet_transactions (wallet_id, transaction_type, direction, amount, description, created_by)
+    values (
+      v_w.wallet_id,
+      'withdrawal_refund',
+      'credit',
+      v_w.amount,
+      'Refund for rejected withdrawal' || coalesce(': ' || nullif(trim(p_admin_note), ''), ''),
+      v_admin_id
+    );
+  end if;
+
+  return jsonb_build_object('success', true, 'status', v_decision, 'refunded', v_decision = 'rejected', 'amount', v_w.amount);
+end;
+$$;
+
+create or replace function public.unstake_position(
+  p_stake_id uuid
+)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_user_id uuid := auth.uid();
+  v_stake record;
+begin
+  if v_user_id is null then raise exception 'Authentication required'; end if;
+
+  select * into v_stake from public.staking_positions
+  where id = p_stake_id and user_id = v_user_id
+  for update;
+
+  if not found then raise exception 'Staking position not found'; end if;
+  if v_stake.status <> 'active' then
+    return jsonb_build_object('success', true, 'already_completed', true, 'payout', 0);
+  end if;
+  if now() < v_stake.unlocks_at then
+    raise exception 'Stake is still locked until %', v_stake.unlocks_at;
+  end if;
+
+  update public.staking_positions set status = 'completed' where id = v_stake.id;
+
+  insert into public.wallet_transactions (wallet_id, transaction_type, direction, amount, description, created_by)
+  values (v_stake.wallet_id, 'staking_unlock', 'credit', v_stake.amount, 'Unlocked ' || upper(v_stake.coin) || ' stake', v_user_id);
+
+  return jsonb_build_object('success', true, 'payout', v_stake.amount, 'coin', v_stake.coin);
+end;
+$$;
+
+grant execute on function public.admin_review_withdrawal(uuid, text, text) to authenticated;
+grant execute on function public.unstake_position(uuid) to authenticated;

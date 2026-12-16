@@ -824,12 +824,6 @@
       <button type="button" class="menu-primary" id="btcDirectionsProceed">CONTINUE TO BITCOIN RECEIVING ADDRESS</button>
     </div>
   </section>
-  <section class="section-page" id="cryptoPaymentPage" aria-label="Crypto payment">
-    <div class="payment-wrap"><h1 id="cryptoPayHeading">PAY $0.00</h1><p class="payment-sub">Send Crypto</p><div class="payment-card"><p id="cryptoAmount">0.00000000 BTC</p><label for="paymentCurrency" style="display:block;text-align:left;font-size:13.5px;color:#75818a;margin:20px 0 8px">Select Payment Method</label><select id="paymentCurrency" style="width:100%;height:44px;border:1px solid #d5dce0;padding:0 10px"><option>Bitcoin (BTC BTC/Bitcoin)</option><option>Ethereum (ETH)</option><option>USDT (TRC20)</option></select><p class="payment-feedback" id="cryptoPaymentFeedback">Payment instructions are a demo preview.</p><button class="menu-primary" id="showWalletPayment">CONTINUE</button></div></div>
-  </section>
-  <section class="section-page" id="walletPaymentPage" aria-label="Wallet payment instructions">
-    <div class="payment-wrap"><div class="payment-card"><p id="walletSendAmount">SEND 0.00000000 BTC</p><p>TO THE WALLET ADDRESS BELOW OR SCAN THE QR CODE WITH YOUR WALLET APP</p><div class="payment-address" id="demoWalletAddress">Demo wallet address — connect a payment provider to receive a real address.</div><p style="font-size:13.5px;color:#74818a">Only send the selected cryptocurrency to its matching network address.</p><div class="payment-qr" aria-label="Decorative QR placeholder"></div><p>Awaiting Payment</p><button class="menu-primary" id="copyWalletAddress">CLICK TO COPY WALLET ADDRESS</button><label class="menu-primary" style="display:block;margin-top:12px;cursor:pointer">UPLOAD PAYMENT PROOF<input type="file" id="paymentProof" accept="image/*,.pdf" hidden></label><button class="payment-choice" id="waitConfirmation">WAIT FOR CONFIRMATION</button><p class="payment-feedback" id="walletFeedback" aria-live="polite"></p></div></div>
-  </section>
 
   <nav class="bottom-nav" aria-label="Main navigation">
     <button class="nav-item active" data-section="Trading">
@@ -1410,8 +1404,8 @@
       }
     });
     document.getElementById('fundCurrency').addEventListener('change',updateFundNetwork);
-    function openFundPage(){
-      document.getElementById('fundCurrency').value='USDT';
+    function openFundPage(contextLabel='',currency='USDT'){
+      document.getElementById('fundCurrency').value=currency||'USDT';
       updateFundNetwork();
       document.getElementById('fundAmount').value='';
       document.getElementById('fundTxRef').value='';
@@ -1639,8 +1633,10 @@
       event.preventDefault();
       showSection('Staking');
     });
+    let pendingStakeKey=null;
     document.getElementById('stakeForm').addEventListener('submit',async event=>{
       event.preventDefault();
+      const btn=event.target.querySelector('button[type="submit"]');
       const amount=Number(document.getElementById('stakeAmount').value);
       const lockDays=Number(document.getElementById('stakePeriod').value);
       const feedback=document.getElementById('stakeFeedback');
@@ -1648,6 +1644,8 @@
         feedback.textContent='Enter an amount greater than zero.';
         return;
       }
+      if(!pendingStakeKey)pendingStakeKey=crypto.randomUUID();
+      if(btn){btn.disabled=true;btn.textContent='Submitting…';}
       feedback.textContent='Submitting stake…';
       try{
         const {error}=await synergySupabase.rpc('create_stake',{
@@ -1655,14 +1653,17 @@
           p_amount:amount,
           p_lock_days:lockDays,
           p_currency:'USDT',
-          p_idempotency_key:crypto.randomUUID()
+          p_idempotency_key:pendingStakeKey
         });
         if(error)throw error;
+        pendingStakeKey=null;
         feedback.textContent=`Staked ${amount} USDT in ${selectedStakeCoin} for ${lockDays} days.`;
         document.getElementById('stakeAmount').value='';
-        await loadAuthenticatedWallets();
+        await loadUserWalletData();
       }catch(err){
         feedback.textContent=err.message||'Could not submit stake.';
+      }finally{
+        if(btn){btn.disabled=false;btn.textContent='Proceed';}
       }
     });
 
@@ -1711,15 +1712,10 @@
       document.getElementById('planPaymentAmount').textContent=`$${chosenPlan.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
       showSection('PlanPayment');
     }));
-    document.getElementById('depositCryptoChoice').addEventListener('click',()=>{openFundPage(`Fund ${chosenPlan.name}`);});
+    document.getElementById('depositCryptoChoice').addEventListener('click',()=>{openFundPage(`Fund ${chosenPlan.name}`,'USDT');});
     document.getElementById('bitcoinChoice').addEventListener('click',()=>{showSection('BitcoinDirections');});
     document.getElementById('btcDirectionsBack').addEventListener('click',()=>showSection('PlanPayment'));
-    document.getElementById('btcDirectionsProceed').addEventListener('click',()=>{document.getElementById('fundCurrency').value='BTC';updateFundNetwork();loadOfficialReceivingAddress();openFundPage('Deposit via Bitcoin (BTC)');});
-    function formatCryptoAmount(){const amount=chosenPlan.price/48200;document.getElementById('cryptoPayHeading').textContent=`PAY $${chosenPlan.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;document.getElementById('cryptoAmount').textContent=`${amount.toFixed(8)} BTC`;document.getElementById('walletSendAmount').textContent=`SEND ${amount.toFixed(8)} BTC`;}
-    document.getElementById('showWalletPayment').addEventListener('click',()=>{formatCryptoAmount();showSection('WalletPayment');});
-    document.getElementById('copyWalletAddress').addEventListener('click',async()=>{const address=document.getElementById('demoWalletAddress').textContent;try{await navigator.clipboard.writeText(address);document.getElementById('walletFeedback').textContent='Address copied.';}catch(e){document.getElementById('walletFeedback').textContent='Copy is unavailable in this browser.';}});
-    document.getElementById('paymentProof').addEventListener('change',e=>{document.getElementById('walletFeedback').textContent=e.target.files.length?`Selected file: ${e.target.files[0].name}.`:'';});
-    document.getElementById('waitConfirmation').addEventListener('click',()=>{document.getElementById('walletFeedback').textContent='Awaiting payment confirmation.';});
+    document.getElementById('btcDirectionsProceed').addEventListener('click',()=>{openFundPage('Deposit via Bitcoin (BTC)','BTC');});
     const withdrawMethodFieldTemplates={
       'Crypto':'<label for="withdrawWallet">Wallet address</label><input id="withdrawWallet" type="text" placeholder="Enter your crypto wallet address" required>',
       'Bank':'<label for="withdrawWallet">Bank name, account name &amp; account number</label><input id="withdrawWallet" type="text" placeholder="Bank name · Account name · Account number" required>',
@@ -1764,8 +1760,10 @@
       status.textContent=`${data.length} withdrawal request(s) loaded.`;
     }
     loadUserWithdrawals();
+    let pendingWithdrawKey=null;
     document.getElementById('withdrawForm').addEventListener('submit',async e=>{
       e.preventDefault();
+      const btn=e.target.querySelector('button[type="submit"]');
       const method=document.getElementById('withdrawMethod').value;
       const amount=Number(document.getElementById('withdrawAmount').value);
       const address=document.getElementById('withdrawWallet').value.trim();
@@ -1773,6 +1771,8 @@
       const fb=document.getElementById('withdrawFeedback');
       if(!Number.isFinite(amount)||amount<=0){fb.textContent='Enter an amount greater than zero.';return;}
       if(address.length<4){fb.textContent='Enter valid destination details.';return;}
+      if(!pendingWithdrawKey)pendingWithdrawKey=crypto.randomUUID();
+      if(btn){btn.disabled=true;btn.textContent='SUBMITTING…';}
       fb.textContent='Submitting withdrawal request…';
       try{
         const {error}=await synergySupabase.rpc('request_withdrawal',{
@@ -1780,14 +1780,17 @@
           p_address:address,
           p_account:account,
           p_currency:'USDT',
-          p_idempotency_key:crypto.randomUUID()
+          p_idempotency_key:pendingWithdrawKey
         });
         if(error)throw error;
+        pendingWithdrawKey=null;
         fb.textContent=`Withdrawal request for ${amount} USDT via ${method} submitted (status: pending).`;
         document.getElementById('withdrawForm').reset();
         await Promise.all([loadUserWalletData(),loadUserWithdrawals()]);
       }catch(err){
         fb.textContent=err.message||'Could not submit withdrawal request.';
+      }finally{
+        if(btn){btn.disabled=false;btn.textContent='SUBMIT WITHDRAWAL REQUEST';}
       }
     });
 
@@ -1800,14 +1803,20 @@
       document.getElementById('tradeTpWrap').style.display=timed?'none':'block';
       document.getElementById('tradeSlWrap').style.display=timed?'none':'block';
     }));
+    let pendingTradeKey=null;
     async function submitDirectTrade(side){
       const fb=document.getElementById('tradeExecFeedback');
+      const buyBtn=document.getElementById('tradeBuyBtn');
+      const sellBtn=document.getElementById('tradeSellBtn');
       const amount=Number(document.getElementById('tradeAmountUsd').value);
       const leverage=Number(document.getElementById('tradeLeverage').value)||25;
       const duration=Number(document.getElementById('tradeDuration').value)||5;
       const tpRaw=document.getElementById('tradeTakeProfit').value.trim();
       const slRaw=document.getElementById('tradeStopLoss').value.trim();
       if(!Number.isFinite(amount)||amount<=0){fb.textContent='Enter a trade amount greater than zero.';return;}
+      if(!pendingTradeKey)pendingTradeKey=crypto.randomUUID();
+      if(buyBtn)buyBtn.disabled=true;
+      if(sellBtn)sellBtn.disabled=true;
       fb.textContent=`Submitting ${side.toUpperCase()} order…`;
       try{
         const {error}=await synergySupabase.rpc('place_user_trade',{
@@ -1821,14 +1830,18 @@
           p_stop_loss:activeTradeMode==='untimed'&&slRaw?Number(slRaw):null,
           p_entry_price:Number(activeMarketCoin?.price)||null,
           p_currency:'USDT',
-          p_idempotency_key:crypto.randomUUID()
+          p_idempotency_key:pendingTradeKey
         });
         if(error)throw error;
+        pendingTradeKey=null;
         fb.textContent=`${side.toUpperCase()} ${activeMarketCoin?.symbol||'BTCUSD'} order opened for $${amount.toFixed(2)}.`;
         document.getElementById('tradeAmountUsd').value='';
-        await Promise.all([loadCopyTradingData(),loadAuthenticatedWallets()]);
+        await Promise.all([loadCopyTradingData(),loadUserWalletData()]);
       }catch(err){
         fb.textContent=err.message||'Could not place trade.';
+      }finally{
+        if(buyBtn)buyBtn.disabled=false;
+        if(sellBtn)sellBtn.disabled=false;
       }
     }
     document.getElementById('tradeBuyBtn').addEventListener('click',()=>submitDirectTrade('buy'));
@@ -1976,16 +1989,16 @@
 
     // My Traders: edit image paths and verified performance figures in this array.
     const fallbackTraders = [
-      {id:null, slug:'juan-pablo-vieira', name:'Juan Pablo Vieira', image:'images/juan-pablo-vieira.jpg', bio:'Juan Pablo Vieira is a Colombian financial trader, educator, and the founder of JP Tactical Trading. He is widely known in Colombia for winning top trader recognition from the Bolsa de Valores de Colombia (BVC) and for appearing in media commentary on financial markets and currency movements.', trades:'142', wins:'108', followers:'3,410', losses:'34', winRate:'76.1%', profitShare:'20%'},
-      {id:null, slug:'augusto-backes', name:'Augusto Backes', image:'images/augusto-backes.jpg', bio:'Augusto Backes is an investor, content creator, and YouTuber known primarily for daily market analysis on cryptocurrencies, U.S. stocks, and macroeconomics.', trades:'198', wins:'145', followers:'5,120', losses:'53', winRate:'73.2%', profitShare:'20%'},
-      {id:null, slug:'kathy-lien', name:'Kathy Lien', image:'images/kathy-lien.jpg', bio:'Kathy Lien is a trader, market strategist, and published author known for her work in foreign exchange (FX) and global macro markets.', trades:'312', wins:'246', followers:'8,940', losses:'66', winRate:'78.8%', profitShare:'20%'},
-      {id:null, slug:'anthony-pompliano', name:'Anthony Pompliano', image:'images/anthony-pompliano.jpg', bio:'Anthony Pompliano, also known as “Pomp,” is an American entrepreneur, investor, author, and financial-media host focused on Bitcoin, technology, AI, and finance.', trades:'164', wins:'121', followers:'12,450', losses:'43', winRate:'73.8%', profitShare:'25%'},
-      {id:null, slug:'christopher-mackay', name:'Christopher John Mackay', image:'images/christopher-mackay.jpg', bio:'Christopher John Mackay is an Australian investor and business executive who serves as Portfolio Manager and Executive Director Investments & Capital at MFF Capital Investments Limited and as a Director of SGH Ltd.', trades:'220', wins:'178', followers:'6,300', losses:'42', winRate:'80.9%', profitShare:'20%'},
-      {id:null, slug:'sergei-sergienko', name:'Sergei Sergienko', image:'images/sergei-sergienko.jpg', bio:'Sergei Sergienko is a Russian-born Australian entrepreneur, cryptocurrency investor, and tech executive best known as the founder and CEO of Chrono.tech.', trades:'185', wins:'133', followers:'4,180', losses:'52', winRate:'71.9%', profitShare:'20%'},
-      {id:null, slug:'alistair-crooks', name:'Alistair “Ali” Crooks', image:'images/alistair-crooks.jpg', bio:'Alistair “Ali” Crooks is a UK-based trader, FCA-regulated money manager, and trading coach who has traded financial markets since 2002 and founded Traders Support Club.', trades:'275', wins:'214', followers:'7,620', losses:'61', winRate:'77.8%', profitShare:'20%'},
-      {id:null, slug:'jason-graystone', name:'Jason Graystone', image:'images/jason-graystone.jpg', bio:'Jason Graystone is a British entrepreneur, investor, currency/forex trader, author, and podcast host based in the Greater London area.', trades:'204', wins:'157', followers:'5,890', losses:'47', winRate:'77.0%', profitShare:'20%'},
-      {id:null, slug:'martin-luk', name:'Martin Luk', image:'images/martin-luk.jpg', bio:'Martin Luk is a Hong Kong-based trader known for momentum and pullback trading in U.S. stocks. He placed first in the Stock Division of the 2025 U.S. Investing Championship, with a reported 969.8% return.', trades:'290', wins:'238', followers:'9,810', losses:'52', winRate:'82.1%', profitShare:'25%'},
-      {id:null, slug:'waqar-zaka', name:'Waqar Zaka', image:'images/waqar-zaka.jpg', bio:'Waqar Zaka is a Pakistani television host, media entrepreneur, and cryptocurrency trader. Since 2016, he has focused heavily on cryptocurrency education, futures trading, and blockchain technology, building a multi-million follower base across YouTube and Facebook.', trades:'248', wins:'181', followers:'11,200', losses:'67', winRate:'73.0%', profitShare:'20%'}
+      {id:null, slug:'juan-pablo-vieira', name:'Juan Pablo Vieira', image:'images/juan-pablo-vieira.jpg', bio:'Juan Pablo Vieira is a Colombian financial trader, educator, and the founder of JP Tactical Trading. He is widely known in Colombia for winning top trader recognition from the Bolsa de Valores de Colombia (BVC) and for appearing in media commentary on financial markets and currency movements.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'augusto-backes', name:'Augusto Backes', image:'images/augusto-backes.jpg', bio:'Augusto Backes is an investor, content creator, and YouTuber known primarily for daily market analysis on cryptocurrencies, U.S. stocks, and macroeconomics.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'kathy-lien', name:'Kathy Lien', image:'images/kathy-lien.jpg', bio:'Kathy Lien is a trader, market strategist, and published author known for her work in foreign exchange (FX) and global macro markets.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'anthony-pompliano', name:'Anthony Pompliano', image:'images/anthony-pompliano.jpg', bio:'Anthony Pompliano, also known as “Pomp,” is an American entrepreneur, investor, author, and financial-media host focused on Bitcoin, technology, AI, and finance.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'christopher-mackay', name:'Christopher John Mackay', image:'images/christopher-mackay.jpg', bio:'Christopher John Mackay is an Australian investor and business executive who serves as Portfolio Manager and Executive Director Investments & Capital at MFF Capital Investments Limited and as a Director of SGH Ltd.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'sergei-sergienko', name:'Sergei Sergienko', image:'images/sergei-sergienko.jpg', bio:'Sergei Sergienko is a Russian-born Australian entrepreneur, cryptocurrency investor, and tech executive best known as the founder and CEO of Chrono.tech.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'alistair-crooks', name:'Alistair “Ali” Crooks', image:'images/alistair-crooks.jpg', bio:'Alistair “Ali” Crooks is a UK-based trader, FCA-regulated money manager, and trading coach who has traded financial markets since 2002 and founded Traders Support Club.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'jason-graystone', name:'Jason Graystone', image:'images/jason-graystone.jpg', bio:'Jason Graystone is a British entrepreneur, investor, currency/forex trader, author, and podcast host based in the Greater London area.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'martin-luk', name:'Martin Luk', image:'images/martin-luk.jpg', bio:'Martin Luk is a Hong Kong-based trader known for momentum and pullback trading in U.S. stocks. He placed first in the Stock Division of the 2025 U.S. Investing Championship, with a reported 969.8% return.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'},
+      {id:null, slug:'waqar-zaka', name:'Waqar Zaka', image:'images/waqar-zaka.jpg', bio:'Waqar Zaka is a Pakistani television host, media entrepreneur, and cryptocurrency trader. Since 2016, he has focused heavily on cryptocurrency education, futures trading, and blockchain technology, building a multi-million follower base across YouTube and Facebook.', trades:'—', wins:'—', followers:'—', losses:'—', winRate:'—', profitShare:'20%'}
     ];
     let myTraders = [...fallbackTraders];
     let activeSubscriptions = [];
@@ -2033,7 +2046,7 @@
         });
         if (error) throw error;
         showModal('Copy Trading Stopped', `Settled ${Number(data?.payout || 0).toFixed(2)} ${data?.currency || 'USDT'} back to your wallet.`);
-        await Promise.all([loadCopyTradingData(), loadAuthenticatedWallets()]);
+        await Promise.all([loadCopyTradingData(), loadUserWalletData()]);
       } catch (err) {
         showModal('Unable to Stop', err.message || 'Could not stop copy trading.');
         btn.disabled = false; btn.textContent = 'Stop';

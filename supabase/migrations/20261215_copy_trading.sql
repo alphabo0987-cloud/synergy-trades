@@ -156,7 +156,8 @@ begin
   select id, currency_code into v_wallet
   from public.wallets
   where user_id = v_user_id and upper(currency_code) = upper(coalesce(p_currency, 'USDT'))
-  limit 1;
+  limit 1
+  for update;
 
   if not found then
     raise exception 'No % wallet found for this account', upper(coalesce(p_currency, 'USDT'));
