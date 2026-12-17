@@ -202,10 +202,9 @@
     ['vi', 'Tiếng Việt'],
     ['cy', 'Cymraeg'],
     ['xh', 'isiXhosa'],
-    ['yi', 'ייִדיש'],
-    ['yo', 'Yorùbá'],
-    ['zu', 'isiZulu']
+    ['yi', 'ייִדיש']
   ];
+  const supportedLanguageCodes = new Set(languages.map(([code]) => code));
   const langOptionsHtml = languages.map(([code, label]) => `<option value="${code}">${label}</option>`).join('');
   const globeIcon = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
 
@@ -426,7 +425,7 @@
   }
 
   function applySiteLanguage(lang, userTriggered = false) {
-    const target = lang || 'en';
+    const target = supportedLanguageCodes.has(lang) ? lang : 'en';
     langSelects.forEach(sel => { sel.value = target; });
     try { localStorage.setItem('synergy-lang', target); } catch (_) {}
     document.documentElement.lang = target === 'zh-CN' ? 'zh-Hans' : target.split('-')[0];

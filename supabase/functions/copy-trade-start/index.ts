@@ -161,7 +161,7 @@ Deno.serve(async (req) => {
     const { data: balances, error: balancesError } = walletIds.length
       ? await supabase
         .from('wallet_balances')
-        .select('wallet_id, available_balance, balance, total_balance')
+        .select('wallet_id, balance')
         .in('wallet_id', walletIds)
       : { data: [], error: null };
     if (balancesError) throw new Error(`Could not verify wallet balances: ${balancesError.message}`);
@@ -170,7 +170,7 @@ Deno.serve(async (req) => {
     const currencies = new Set<string>();
     for (const wallet of wallets || []) {
       const row = balancesByWallet.get(String(wallet.id));
-      const balance = Number(row?.available_balance ?? row?.balance ?? row?.total_balance ?? 0);
+      const balance = Number(row?.balance ?? 0);
       if (!Number.isFinite(balance) || balance < 0) {
         throw new Error(`The available balance for ${wallet.currency_code} could not be verified.`);
       }
