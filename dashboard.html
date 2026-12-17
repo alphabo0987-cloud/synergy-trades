@@ -194,6 +194,7 @@
     .fund-field{margin-bottom:20px}.fund-field label{display:block;font-size:11.3px;color:#8497a6;margin:0 0 8px 12px}
     .fund-field input,.fund-field select{width:100%;height:37px;border:1px solid #d8dfe4;border-radius:6px;background:#fff;padding:0 9px;font:14.6px Arial;color:#555}
     .fund-proceed{width:100%;height:30px;margin-top:4px;border:0;border-radius:1px;background:#37afc1;color:#fff;font-size:12.4px}
+    .fund-step[hidden]{display:none}.fund-amount-input{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;height:46px;border:1px solid #d8dfe4;border-radius:6px;background:#fff;padding:0 10px}.fund-amount-input span{color:#53616b;font-size:14px}.fund-amount-input input{height:42px;border:0;padding:0 6px;background:transparent}.fund-step .fund-title{margin-bottom:12px}.fund-step-subtitle{text-align:center;color:#8da0b5;margin:0 0 34px}.fund-estimate{text-align:center;margin:0 0 24px;color:#303b43;font-size:16px}.fund-step-status{min-height:18px;margin:12px 0 0;color:#75818a;font-size:12.4px;line-height:1.45}.fund-back{display:block;margin:0 0 18px;padding:8px 0;border:0;background:transparent;color:#35aabd;font-size:13.5px;cursor:pointer}.fund-note{display:block;margin:7px 4px 0;color:#75818a;font-size:12px;line-height:1.45}.fund-payment-amount{text-align:center;margin:0 0 22px;color:#303b43;font-size:20px}.fund-awaiting-payment{text-align:center;color:#3bb4c5;font-size:13.5px;margin:8px 0 18px}
     .fund-feedback{text-align:center;font-size:13.5px;min-height:16px;margin:12px 0 0;color:#66737d}
     .account-page{width:min(1050px,calc(100% - 36px));margin:30px auto 100px;display:grid;grid-template-columns:30% 1fr;gap:28px;align-items:start}
     .account-person{text-align:center;padding:18px 12px}.account-avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;background:#e0e4e8;color:#bdc3c9;display:grid;place-items:center;font-size:65.3px}
@@ -201,7 +202,7 @@
     .account-options{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}.account-option{min-height:68px;border:1px solid #d9e2e8;border-radius:12px;background:#fff;display:flex;align-items:center;gap:14px;text-align:left;padding:10px 14px;color:#172033;font-size:14.5px;font-weight:500;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
     .account-option:hover{transform:translateY(-1px);border-color:var(--synergy-accent,#087f75);box-shadow:0 8px 20px rgba(15,23,42,.08)}.account-option-icon{width:42px;height:42px;border-radius:10px;background:#087f75;color:#fff;display:grid;place-items:center;font-size:20px;flex:none}
     .account-option:nth-child(3n) .account-option-icon{background:#0284c7}.account-option:nth-child(4n) .account-option-icon{background:#db2777}.account-option:nth-child(5n) .account-option-icon{background:#6366f1}.account-option:nth-child(7n) .account-option-icon{background:#9333ea}
-    body.dark-mode .fund-card,body.dark-mode .account-option{background:#172235;border:1px solid #2a3d54;color:#e8eef5}body.dark-mode .account-option:hover{background:#1c2b42;border-color:var(--synergy-accent,#38c7b5)}body.dark-mode .fund-title,body.dark-mode .fund-page{color:#d3dce5}body.dark-mode .fund-field input,body.dark-mode .fund-field select{background:#172235;color:#eef4fa;border-color:#344256}
+    body.dark-mode .fund-card,body.dark-mode .account-option{background:#172235;border:1px solid #2a3d54;color:#e8eef5}body.dark-mode .account-option:hover{background:#1c2b42;border-color:var(--synergy-accent,#38c7b5)}body.dark-mode .fund-title,body.dark-mode .fund-page{color:#d3dce5}body.dark-mode .fund-field input,body.dark-mode .fund-field select{background:#172235;color:#eef4fa;border-color:#344256}body.dark-mode .fund-amount-input{background:#172235;border-color:#344256}body.dark-mode .fund-amount-input input{background:transparent;border:0}body.dark-mode .fund-amount-input span,body.dark-mode .fund-estimate{color:#d3dce5}body.dark-mode .fund-note,body.dark-mode .fund-step-status{color:#94a3b8}body.dark-mode .fund-payment-amount{color:#eef4fa}
     body.dark-mode #fundReceivingAddressPanel{background:#172235 !important;border-color:#344256 !important;color:#eef4fa !important}
     body.dark-mode #fundAddressValue{background:#101827 !important;border-color:#344256 !important;color:#eef4fa !important}
     body.dark-mode #fundAddressStatus,body.dark-mode #fundAddressQrWrap p{color:#94a3b8 !important}
@@ -902,37 +903,58 @@
 
   <section class="section-page" id="fundPage" aria-label="Fund Account">
     <div class="fund-page">
-      <h1 class="fund-title">Fund Account</h1>
-      <form class="fund-card" id="fundForm">
-        <div class="fund-field"><label for="fundTargetAccount">Account</label><select id="fundTargetAccount" name="target_account"><option value="trading_balance_deposit">Trading Balance Deposit</option><option value="holding_balance">Holding Balance</option><option value="staking_balance">Staking Balance</option></select></div>
-        <div class="fund-field"><label for="fundCurrency">Cryptocurrency</label><select id="fundCurrency" name="currency" required>
-          <option value="BTC">Bitcoin (BTC)</option>
-          <option value="ETH">Ethereum (ETH)</option>
-          <option value="XRP">XRP (XRP)</option>
-          <option value="BNB">BNB (BNB)</option>
-          <option value="USDT">Tether (USDT)</option>
-        </select></div>
-        <div class="fund-field"><label for="fundNetwork">Blockchain network</label><select id="fundNetwork" name="network" disabled>
-          <option value="BITCOIN">Bitcoin</option>
-        </select></div>
-        <section id="fundReceivingAddressPanel" class="fund-field" aria-live="polite" style="padding:14px;border:1px solid #d8e2e8;border-radius:8px;background:#f7fbfd">
-          <strong style="display:block;margin-bottom:8px">Official receiving address</strong>
-          <p id="fundAddressStatus" style="margin:0;color:#64748b;font-size:14.6px">Checking deposit availability…</p>
-          <div id="fundAddressValue" style="display:none;overflow-wrap:anywhere;padding:10px;background:#fff;border:1px solid #dce5ea;border-radius:6px;font-family:monospace"></div>
-          <div id="fundAddressQrWrap" style="display:none;margin:14px auto 8px;text-align:center">
-            <div id="fundAddressQr" role="img" aria-label="QR code for the official cryptocurrency receiving address" style="display:inline-block;padding:10px;background:#fff;border:1px solid #dce5ea;border-radius:6px;min-width:180px;min-height:180px"></div>
-            <p style="margin:7px 0 0;color:#64748b;font-size:12.4px">Scan with a wallet app. Confirm the coin and network before sending.</p>
-          </div>
-          <button id="copyFundAddress" type="button" style="display:none;margin-top:9px;padding:9px 13px;border:1px solid #42b7c8;border-radius:6px;background:#fff;color:#239bad">Copy address</button>
-          <p id="fundAddressNetworkWarning" style="display:none;margin:9px 0 0;color:#a16207;font-size:13.5px">Only send the selected cryptocurrency on the exact network shown above. Sending on another network may result in permanent loss.</p>
-        </section>
-        <div class="fund-field"><label for="fundAmount">Amount sent (in selected cryptocurrency)</label><input id="fundAmount" name="amount" type="number" min="0.00000001" step="any" placeholder="Enter crypto amount" required></div>
-        <div class="fund-field"><label for="fundTxRef">Blockchain transaction ID / hash</label><input id="fundTxRef" name="tx_ref" type="text" minlength="10" maxlength="150" autocomplete="off" placeholder="Paste your transaction hash" required></div>
-        <div class="fund-field"><label for="fundEvidence">Payment evidence image (optional)</label><input id="fundEvidence" name="evidence" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG, or WebP up to 5 MB. You can also add or replace an image from deposit history.</small></div>
-        <p class="fund-feedback" style="text-align:left;margin:0 0 16px">All verified deposits are converted to USDT and credited to your USDT wallet. Submitting this form creates a pending request only. Do not submit a transaction until you have sent funds to the correct official receiving address.</p>
-        <button class="fund-proceed" id="fundSubmitButton" type="submit">Submit Deposit</button>
-        <p class="fund-feedback" id="fundFeedback" aria-live="polite"></p>
-      </form>
+      <section class="fund-step" id="fundAmountStep">
+        <h1 class="fund-title">Fund Account</h1>
+        <form class="fund-card" id="fundAmountForm">
+          <div class="fund-field"><label for="fundUsdAmount">Amount</label><div class="fund-amount-input"><span>USD</span><input id="fundUsdAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div>
+          <div class="fund-field"><label for="fundTargetAccount">Account</label><select id="fundTargetAccount" name="target_account"><option value="trading_balance_deposit">Trading Balance Deposit</option></select><small class="fund-note">Approved deposits are credited to your USDT wallet.</small></div>
+          <button class="fund-proceed" id="fundAmountProceed" type="submit">Proceed</button>
+          <p class="fund-feedback" id="fundAmountFeedback" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="fund-step" id="fundMethodStep" hidden>
+        <button class="fund-back" id="fundMethodBack" type="button">← Back to amount</button>
+        <h1 class="fund-title" id="fundPayHeading">PAY $0.00</h1>
+        <p class="fund-step-subtitle">Send Crypto</p>
+        <div class="fund-card">
+          <p class="fund-estimate" id="fundCryptoEstimate">Loading live exchange rate…</p>
+          <div class="fund-field"><label for="fundCurrency">Select Payment Method</label><select id="fundCurrency" name="currency" required>
+            <option value="BTC">Bitcoin (BTC · Bitcoin)</option>
+            <option value="ETH">Ethereum (ETH · ERC-20)</option>
+            <option value="USDT">Tether USD (USDT · ERC-20)</option>
+            <option value="BNB">Binance Coin (BNB · BNB Smart Chain)</option>
+            <option value="XRP">XRP (XRP Ledger)</option>
+          </select></div>
+          <select id="fundNetwork" name="network" hidden aria-hidden="true" tabindex="-1"></select>
+          <p class="fund-step-status" id="fundQuoteStatus" role="status" aria-live="polite">Getting a live crypto price…</p>
+          <button class="fund-proceed" id="fundMethodProceed" type="button" disabled>Proceed</button>
+        </div>
+      </section>
+      <section class="fund-step" id="fundPaymentStep" hidden>
+        <button class="fund-back" id="fundPaymentBack" type="button">← Back to methods</button>
+        <h1 class="fund-title">Send Crypto</h1>
+        <p class="fund-payment-amount" id="fundPaymentAmount"></p>
+        <form class="fund-card" id="fundForm">
+          <section id="fundReceivingAddressPanel" class="fund-field" aria-live="polite" style="padding:14px;border:1px solid #d8e2e8;border-radius:8px;background:#f7fbfd">
+            <strong style="display:block;margin-bottom:8px">Official receiving address</strong>
+            <p id="fundAddressStatus" style="margin:0;color:#64748b;font-size:14.6px">Checking deposit availability…</p>
+            <div id="fundAddressValue" style="display:none;overflow-wrap:anywhere;padding:10px;background:#fff;border:1px solid #dce5ea;border-radius:6px;font-family:monospace"></div>
+            <div id="fundAddressQrWrap" style="display:none;margin:14px auto 8px;text-align:center">
+              <div id="fundAddressQr" role="img" aria-label="QR code for the official cryptocurrency receiving address" style="display:inline-block;padding:10px;background:#fff;border:1px solid #dce5ea;border-radius:6px;min-width:180px;min-height:180px"></div>
+              <p style="margin:7px 0 0;color:#64748b;font-size:12.4px">Scan with a wallet app. Confirm the coin and network before sending.</p>
+            </div>
+            <button id="copyFundAddress" type="button" style="display:none;margin-top:9px;padding:9px 13px;border:1px solid #42b7c8;border-radius:6px;background:#fff;color:#239bad">Copy address</button>
+            <p id="fundAddressNetworkWarning" style="display:none;margin:9px 0 0;color:#a16207;font-size:13.5px">Only send the selected cryptocurrency on the exact network shown above. Sending on another network may result in permanent loss.</p>
+          </section>
+          <p class="fund-awaiting-payment" id="fundAwaitingStatus">Awaiting payment</p>
+          <div class="fund-field"><label for="fundAmount">Amount to send</label><input id="fundAmount" name="amount" type="number" min="0.00000001" step="any" readonly required></div>
+          <div class="fund-field"><label for="fundTxRef">Blockchain transaction ID / hash</label><input id="fundTxRef" name="tx_ref" type="text" minlength="10" maxlength="150" autocomplete="off" placeholder="Paste your transaction hash after sending" required></div>
+          <div class="fund-field"><label for="fundEvidence">Upload payment proof (optional)</label><input id="fundEvidence" name="evidence" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG, or WebP up to 5 MB. You can also add or replace an image from deposit history.</small></div>
+          <p class="fund-feedback" style="text-align:left;margin:0 0 16px">All verified deposits are converted to USDT and credited to your USDT wallet. Submitting creates a pending request only; funds are credited after independent verification and approval.</p>
+          <button class="fund-proceed" id="fundSubmitButton" type="submit" disabled>Submit Deposit Request</button>
+          <p class="fund-feedback" id="fundFeedback" aria-live="polite"></p>
+        </form>
+      </section>
     </div>
   </section>
 
@@ -1659,16 +1681,68 @@
       BNB: { value: 'BNB_SMART_CHAIN', label: 'BNB Smart Chain (BEP-20)' },
       USDT: { value: 'ETHEREUM', label: 'Ethereum (ERC-20)' }
     };
+    const fundPriceIdByCurrency={BTC:'bitcoin',ETH:'ethereum',XRP:'ripple',BNB:'binancecoin',USDT:'tether'};
+    let selectedFundUsdAmount=0;
+    let activeFundQuote=null;
+    let fundPriceRequest=0;
+    function showFundStep(stepId){
+      ['fundAmountStep','fundMethodStep','fundPaymentStep'].forEach(id=>{
+        document.getElementById(id).hidden=id!==stepId;
+      });
+      if(stepId==='fundMethodStep'){
+        document.getElementById('fundPayHeading').textContent=`PAY $${selectedFundUsdAmount.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+        void refreshFundEstimate();
+      }
+    }
+    async function refreshFundEstimate(){
+      const requestId=++fundPriceRequest;
+      const currency=document.getElementById('fundCurrency').value;
+      const coinId=fundPriceIdByCurrency[currency];
+      const status=document.getElementById('fundQuoteStatus');
+      const button=document.getElementById('fundMethodProceed');
+      const estimate=document.getElementById('fundCryptoEstimate');
+      activeFundQuote=null;
+      button.disabled=true;
+      estimate.textContent='Getting live exchange rate…';
+      status.textContent=`Loading a live ${currency}/USD price…`;
+      if(!coinId||!Number.isFinite(selectedFundUsdAmount)||selectedFundUsdAmount<=0){
+        status.textContent='Enter a valid USD amount and select a supported cryptocurrency.';
+        return;
+      }
+      try{
+        const response=await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(coinId)}&vs_currencies=usd`,{headers:{accept:'application/json'}});
+        if(!response.ok)throw new Error('Live crypto prices are temporarily unavailable.');
+        const data=await response.json();
+        const price=Number(data?.[coinId]?.usd);
+        if(!Number.isFinite(price)||price<=0)throw new Error(`A valid live USD price is unavailable for ${currency}.`);
+        const amount=Number((selectedFundUsdAmount/price).toFixed(8));
+        if(!Number.isFinite(amount)||amount<=0)throw new Error('The USD amount is too small to quote in this cryptocurrency.');
+        if(requestId!==fundPriceRequest||currency!==document.getElementById('fundCurrency').value)return;
+        activeFundQuote={currency,usdAmount:selectedFundUsdAmount,priceUsd:price,cryptoAmount:amount};
+        estimate.textContent=`${amount.toFixed(8)} ${currency}`;
+        status.textContent=`Live estimate at $${price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:8})} USD per ${currency}. Final credit depends on independent payment verification.`;
+        button.disabled=false;
+      }catch(error){
+        if(requestId!==fundPriceRequest)return;
+        estimate.textContent='Crypto amount unavailable';
+        status.textContent=error.message||'Unable to load a live crypto price. Try again.';
+      }
+    }
     function updateFundNetwork(){
       const currency=document.getElementById('fundCurrency').value;
       const network=fundNetworkByCurrency[currency];
       const select=document.getElementById('fundNetwork');
       select.innerHTML='';
+      if(!network){
+        activeFundAddress=null;
+        document.getElementById('fundSubmitButton').disabled=true;
+        return Promise.resolve(false);
+      }
       const option=document.createElement('option');
       option.value=network.value;
       option.textContent=network.label;
       select.appendChild(option);
-      loadFundReceivingAddress();
+      return loadFundReceivingAddress();
     }
     // These five rails have server-side verification paths deployed. The server still
     // independently verifies every transaction before any administrator can approve a credit.
@@ -1680,7 +1754,9 @@
       'XRP|XRP_LEDGER'
     ]);
     let activeFundAddress = null;
+    let fundAddressRequest=0;
     async function loadFundReceivingAddress(){
+      const requestId=++fundAddressRequest;
       const currency=document.getElementById('fundCurrency').value;
       const network=fundNetworkByCurrency[currency]?.value;
       const status=document.getElementById('fundAddressStatus');
@@ -1701,15 +1777,16 @@
       status.textContent='Checking whether deposits are currently available…';
       if (!CLIENT_VERIFIED_DEPOSIT_RAILS.has(`${currency}|${network}`)) {
         status.textContent=`${currency} deposits on ${fundNetworkByCurrency[currency]?.label || network} are not accepting payments yet. The independent payment verifier must be completed before this option can be activated. Please do not send funds.`;
-        return;
+        return false;
       }
       try{
         const {data,error}=await synergySupabase.rpc('get_active_deposit_addresses');
         if(error) throw error;
+        if(requestId!==fundAddressRequest)return false;
         const match=(data||[]).find(row=>row.currency===currency && row.network===network);
-        if(!match){
+        if(!match||typeof match.wallet_address!=='string'||!match.wallet_address.trim()){
           status.textContent=`${currency} deposits are not yet accepting payments. Please do not send funds. This option will become available after payment verification is activated.`;
-          return;
+          return false;
         }
         activeFundAddress=match.wallet_address;
         status.textContent=`Send ${currency} using ${fundNetworkByCurrency[currency].label} only:`;
@@ -1738,9 +1815,12 @@
           addressBox.appendChild(tag);
         }
         submitButton.disabled=false;
+        return true;
       }catch(error){
+        if(requestId!==fundAddressRequest)return false;
         console.error('Receiving address lookup failed:',error);
         status.textContent='Unable to load the official receiving address. Please refresh or contact support. Do not send funds.';
+        return false;
       }
     }
     document.getElementById('copyFundAddress').addEventListener('click',async()=>{
@@ -1752,29 +1832,89 @@
         document.getElementById('fundAddressStatus').textContent='Copy failed. Please select and copy the address manually.';
       }
     });
-    document.getElementById('fundCurrency').addEventListener('change',updateFundNetwork);
+    document.getElementById('fundCurrency').addEventListener('change',()=>{
+      void updateFundNetwork();
+      if(!document.getElementById('fundMethodStep').hidden)void refreshFundEstimate();
+    });
     function openFundPage(contextLabel='',currency='USDT'){
-      document.getElementById('fundCurrency').value=currency||'USDT';
-      updateFundNetwork();
+      const selectedCurrency=fundNetworkByCurrency[currency]?currency:'USDT';
+      document.getElementById('fundAmountForm').reset();
+      document.getElementById('fundForm').reset();
+      document.getElementById('fundCurrency').value=selectedCurrency;
+      selectedFundUsdAmount=0;
+      activeFundQuote=null;
+      activeFundAddress=null;
+      fundPriceRequest++;
+      fundAddressRequest++;
+      document.getElementById('fundUsdAmount').value='';
       document.getElementById('fundAmount').value='';
-      document.getElementById('fundTxRef').value='';
-      document.getElementById('fundEvidence').value='';
       document.getElementById('fundFeedback').textContent='';
+      document.getElementById('fundAmountFeedback').textContent='';
+      document.getElementById('fundQuoteStatus').textContent='Enter an amount to get a live crypto estimate.';
+      document.getElementById('fundCryptoEstimate').textContent='Crypto amount estimate';
       document.getElementById('fundSubmitButton').disabled=true;
-      document.getElementById('fundSubmitButton').textContent='Submit Deposit';
+      document.getElementById('fundSubmitButton').textContent='Submit Deposit Request';
+      showFundStep('fundAmountStep');
       showSection('Fund');
     }
+    document.getElementById('fundAmountForm').addEventListener('submit',event=>{
+      event.preventDefault();
+      const amount=Number(document.getElementById('fundUsdAmount').value);
+      const feedback=document.getElementById('fundAmountFeedback');
+      if(!Number.isFinite(amount)||amount<=0){
+        feedback.textContent='Enter a USD amount greater than zero.';
+        return;
+      }
+      selectedFundUsdAmount=amount;
+      feedback.textContent='';
+      showFundStep('fundMethodStep');
+    });
+    document.getElementById('fundMethodBack').addEventListener('click',()=>showFundStep('fundAmountStep'));
+    document.getElementById('fundPaymentBack').addEventListener('click',()=>showFundStep('fundMethodStep'));
+    document.getElementById('fundMethodProceed').addEventListener('click',async event=>{
+      const button=event.currentTarget;
+      const currencySelect=document.getElementById('fundCurrency');
+      const backButton=document.getElementById('fundMethodBack');
+      button.disabled=true;
+      button.textContent='Checking payment details…';
+      currencySelect.disabled=true;
+      backButton.disabled=true;
+      try{
+        let quote=activeFundQuote;
+        if(!quote||quote.currency!==document.getElementById('fundCurrency').value||quote.usdAmount!==selectedFundUsdAmount){
+          await refreshFundEstimate();
+          quote=activeFundQuote;
+        }
+        if(!quote)throw new Error('A live crypto estimate is required before proceeding.');
+        const addressAvailable=await updateFundNetwork();
+        if(!addressAvailable)throw new Error('No verified receiving address is available for this method. Do not send funds.');
+        document.getElementById('fundAmount').value=quote.cryptoAmount.toFixed(8);
+        document.getElementById('fundPaymentAmount').textContent=`Send ${quote.cryptoAmount.toFixed(8)} ${quote.currency}`;
+        document.getElementById('fundAwaitingStatus').textContent='Awaiting payment';
+        document.getElementById('fundFeedback').textContent='';
+        showFundStep('fundPaymentStep');
+      }catch(error){
+        document.getElementById('fundQuoteStatus').textContent=error.message||'Unable to prepare payment details.';
+      }finally{
+        button.textContent='Proceed';
+        button.disabled=!activeFundQuote;
+        currencySelect.disabled=false;
+        backButton.disabled=false;
+      }
+    });
     document.getElementById('myTraders').addEventListener('click',openMyTraders);
     document.getElementById('fundForm').addEventListener('submit',async event=>{
       event.preventDefault();
       const currency=document.getElementById('fundCurrency').value;
       const network=document.getElementById('fundNetwork').value;
       const amount=Number(document.getElementById('fundAmount').value);
+      const quote=activeFundQuote;
       const txRef=document.getElementById('fundTxRef').value.trim();
       const evidenceFile=document.getElementById('fundEvidence').files?.[0]||null;
       const feedback=document.getElementById('fundFeedback');
       const submitButton=document.getElementById('fundSubmitButton');
       if(!Number.isFinite(amount)||amount<=0){feedback.textContent='Enter a crypto amount greater than zero.';return;}
+      if(!quote||quote.currency!==currency||quote.cryptoAmount!==amount){feedback.textContent='The payment estimate has changed. Return to methods and refresh the live quote.';return;}
       if(!txRef||txRef.length<10||txRef.length>150){feedback.textContent='Enter a valid transaction ID / hash (10–150 characters).';return;}
       if(evidenceFile&&!['image/jpeg','image/png','image/webp'].includes(evidenceFile.type)){feedback.textContent='Choose a JPEG, PNG, or WebP payment image.';return;}
       if(evidenceFile&&evidenceFile.size>5*1024*1024){feedback.textContent='Payment evidence images must be 5 MB or smaller.';return;}
@@ -1811,11 +1951,10 @@
         console.error('Crypto deposit submission failed:',error);
         feedback.textContent=error.message||'Unable to submit the deposit request. Please try again.';
       }finally{
-        submitButton.disabled=false;
-        submitButton.textContent='Submit Deposit';
+        submitButton.disabled=!activeFundAddress;
+        submitButton.textContent='Submit Deposit Request';
       }
     });
-    updateFundNetwork();
 
     function openAccountSubpage(action){
       const root=document.getElementById('accountSubpageContent');
