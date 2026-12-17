@@ -69,9 +69,25 @@ async function init(){
 }
  if(!roleRows?.length){showGate('Access denied. This account does not have an active administrator role.');return;}
  showApp();await refreshAll();
+ startAdminIdleTimeout();
  db.auth.onAuthStateChange((event)=>{if(event==='SIGNED_OUT')location.replace('admin-login.html')});
 }
 async function refreshAll(){await Promise.all([loadUsers(),loadWallets(),loadTransactions()]);$('lastUpdated').textContent='Updated '+new Date().toLocaleTimeString();}
+let adminIdleTimer=null;
+function startAdminIdleTimeout(){
+ const timeoutMinutes=10;
+ const timeoutMs=timeoutMinutes*60*1000;
+ const resetIdleTimer=()=>{
+  if(adminIdleTimer)clearTimeout(adminIdleTimer);
+  adminIdleTimer=setTimeout(async()=>{
+   try{await db.auth.signOut();}catch(error){console.error('Admin idle sign-out failed:',error);}
+   location.replace('admin-login.html');
+  },timeoutMs);
+ };
+ ['pointerdown','keydown','touchstart','mousemove','scroll'].forEach(eventName=>document.addEventListener(eventName,resetIdleTimer,{passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)resetIdleTimer();});
+ resetIdleTimer();
+}
 async function loadUsers(){const body=$('usersBody');body.innerHTML='<tr><td colspan="5" class="empty">Loading…</td></tr>';const [profilesResult,countResult]=await Promise.all([db.from('profiles').select('*').order('created_at',{ascending:false}).limit(500),db.from('profiles').select('*',{count:'exact',head:true})]);const {data,error}=profilesResult;if(error){body.innerHTML=`<tr><td colspan="5" class="empty">${esc(error.message)}</td></tr>`;feedback('usersFeedback','Could not load profiles. Check the profiles SELECT policy.','error');return;}profiles=data||[];if(countResult.error){$('statUsers').textContent='Unavailable';console.error('Registered profile count error:',countResult.error);feedback('usersFeedback','Profiles loaded, but the exact registered-profile count is unavailable.','error');}else{$('statUsers').textContent=Number.isFinite(countResult.count)?countResult.count:'Unavailable';}renderUsers();renderWallets();fillWalletSelect();feedback('usersFeedback',`${profiles.length} profile record(s) loaded.`);}
 function renderUsers(){const q=$('userSearch').value.trim().toLowerCase();const rows=profiles.filter(p=>JSON.stringify(p).toLowerCase().includes(q));$('usersBody').innerHTML=rows.map(p=>{const uid=val(p,['id','user_id']);return `<tr><td class="user-id">${esc(uid)}</td><td>${esc(val(p,['full_name','name','display_name','first_name']))}</td><td><span class="pill">${esc(val(p,['account_status','status']))}</span></td><td>${esc(val(p,['verification_status','kyc_status']))}</td><td>${esc(dateText(val(p,['created_at'])))}</td></tr>`}).join('')||'<tr><td colspan="5" class="empty">No matching profiles.</td></tr>';}
 async function loadWallets(){const body=$('walletsBody');body.innerHTML='<tr><td colspan="8" class="empty">Loading…</td></tr>';const [w,b,usdCount]=await Promise.all([db.from('wallets').select('*').order('currency_code').limit(1000),db.from('wallet_balances').select('*').limit(2000),db.from('wallets').select('*',{count:'exact',head:true}).ilike('currency_code','USD')]);if(w.error){body.innerHTML=`<tr><td colspan="8" class="empty">${esc(w.error.message)}</td></tr>`;feedback('walletsFeedback','Could not load wallets.','error');return;}wallets=w.data||[];const ownerIds=[...new Set(wallets.map(wallet=>wallet.user_id).filter(Boolean).map(String))];const ownerProfileErrors=await loadWalletOwnerProfiles(ownerIds);const balances=b.error?[]:(b.data||[]);const byId=new Map(balances.map(x=>[String(val(x,['wallet_id','id'])),x]));balancesByWallet=byId;if(usdCount.error){$('statWallets').textContent='Unavailable';console.error('USD wallet count error:',usdCount.error);}else{$('statWallets').textContent=Number.isFinite(usdCount.count)?usdCount.count:'Unavailable';}renderWallets(byId);fillWalletSelect(byId);renderTransactions();const messages=[b.error?'Wallets loaded; balance view unavailable: '+b.error.message:`${wallets.length} wallet(s) loaded.`];if(ownerProfileErrors.length)messages.push('Some wallet owner profiles could not be loaded; unmatched wallets are shown as Unknown customer.');feedback('walletsFeedback',messages.join(' '),b.error||ownerProfileErrors.length?'error':'');}
