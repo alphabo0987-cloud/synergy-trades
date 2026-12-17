@@ -1360,6 +1360,91 @@
         }
       });
 
+      const dashboardIdleTimeoutMs = 15 * 60 * 1000;
+      const dashboardActivityKey = `synergy-dashboard-last-activity-${authenticatedUser.id}`;
+      let dashboardLastActivityAt = Date.now();
+      let dashboardIdleTimer = null;
+      let dashboardSessionExpired = false;
+      let dashboardActivityStorageWarningShown = false;
+
+      try {
+        const savedActivityAt = Number(localStorage.getItem(dashboardActivityKey));
+        if (Number.isFinite(savedActivityAt) && savedActivityAt > 0) {
+          dashboardLastActivityAt = Math.min(savedActivityAt, Date.now());
+        } else {
+          localStorage.setItem(dashboardActivityKey, String(dashboardLastActivityAt));
+        }
+      } catch (error) {
+        console.warn('Could not read dashboard activity time; using this tab only.', error);
+      }
+
+      async function expireDashboardSession() {
+        if (dashboardSessionExpired) return;
+        dashboardSessionExpired = true;
+        window.clearTimeout(dashboardIdleTimer);
+        try {
+          localStorage.removeItem(dashboardActivityKey);
+        } catch (error) {
+          console.warn('Could not clear the saved dashboard activity time.', error);
+        }
+        try {
+          const { error } = await synergySupabase.auth.signOut({ scope: 'local' });
+          if (error) console.error('Could not sign out the inactive dashboard session.', error);
+        } catch (error) {
+          console.error('Could not sign out the inactive dashboard session.', error);
+        } finally {
+          window.location.replace('login.html');
+        }
+      }
+
+      function scheduleDashboardIdleTimeout() {
+        window.clearTimeout(dashboardIdleTimer);
+        const remainingMs = dashboardIdleTimeoutMs - (Date.now() - dashboardLastActivityAt);
+        if (remainingMs <= 0) {
+          void expireDashboardSession();
+          return;
+        }
+        dashboardIdleTimer = window.setTimeout(() => {
+          if (Date.now() - dashboardLastActivityAt >= dashboardIdleTimeoutMs) {
+            void expireDashboardSession();
+          } else {
+            scheduleDashboardIdleTimeout();
+          }
+        }, remainingMs);
+      }
+
+      function recordDashboardActivity(event) {
+        if (dashboardSessionExpired) return;
+        const now = Date.now();
+        if (event.type === 'pointermove' && now - dashboardLastActivityAt < 1000) return;
+        dashboardLastActivityAt = now;
+        try {
+          localStorage.setItem(dashboardActivityKey, String(now));
+        } catch (error) {
+          if (!dashboardActivityStorageWarningShown) {
+            dashboardActivityStorageWarningShown = true;
+            console.warn('Could not synchronize dashboard activity across tabs.', error);
+          }
+        }
+        scheduleDashboardIdleTimeout();
+      }
+
+      ['pointerdown', 'pointermove', 'keydown', 'touchstart', 'wheel', 'scroll'].forEach(eventName => {
+        document.addEventListener(eventName, recordDashboardActivity, {capture: true, passive: true});
+      });
+      window.addEventListener('storage', event => {
+        if (event.key !== dashboardActivityKey || !event.newValue || dashboardSessionExpired) return;
+        const sharedActivityAt = Number(event.newValue);
+        if (Number.isFinite(sharedActivityAt) && sharedActivityAt > dashboardLastActivityAt) {
+          dashboardLastActivityAt = sharedActivityAt;
+          scheduleDashboardIdleTimeout();
+        }
+      });
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) scheduleDashboardIdleTimeout();
+      });
+      scheduleDashboardIdleTimeout();
+
       // Read-only wallet integration: balances are calculated from the ledger,
       // so the browser never writes or changes financial records.
       let currentWallets = [];
