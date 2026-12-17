@@ -25,6 +25,10 @@
     .account{margin-left:auto;display:flex;align-items:center;gap:18px;color:#d3dbe4;font-size:14.6px}
     .account-balance{font-variant-numeric:tabular-nums}
     .account-link{max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#c5ced8}
+    .account-profile-link{display:grid;place-items:center;flex:none;border-radius:50%;text-decoration:none}
+    .account-profile-avatar{position:relative;width:34px;height:34px;display:grid;place-items:center;overflow:hidden;border:1px solid rgba(148,163,184,.45);border-radius:50%;background:#1b293c;color:#b8c5d5}
+    .account-profile-avatar svg{width:22px;height:22px;fill:currentColor}
+    .account-profile-avatar img,.drawer-avatar img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
     main{width:min(1280px,calc(100% - 56px));min-height:calc(100vh - 139px);margin:0 auto;padding:32px 0 112px}
     .content-panel{padding:24px;border:1px solid #263951;border-radius:16px;background:linear-gradient(145deg,#101b2b,#0e1929);box-shadow:0 18px 50px rgba(0,0,0,.18)}
     #assetsView{border:0;border-radius:0;background:transparent;box-shadow:none;padding:24px 16px}
@@ -114,6 +118,9 @@
     .account-drawer.open{transform:translateX(0)}
     .drawer-profile{position:relative;display:flex;align-items:flex-end;height:170px;padding:0 30px 24px;color:#fff;background:linear-gradient(145deg,rgba(10,40,80,.12),rgba(130,30,10,.32)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=80') center/cover}
     body.dark-mode .drawer-profile{height:194px;padding:0 40px 28px;background:linear-gradient(12deg,transparent 0 47%,rgba(218,91,65,.95) 47.5% 61%,transparent 61.5%),linear-gradient(52deg,transparent 0 55%,rgba(201,151,98,.94) 55.5% 68%,transparent 68.5%),linear-gradient(132deg,transparent 0 35%,#85170e 35.5% 100%),linear-gradient(133deg,#dfe1e2 0 25%,#f2f1ed 25.5% 41%,#8d1b11 41.5% 100%)}
+    .drawer-avatar{position:absolute;top:24px;left:28px;width:58px;height:58px;display:grid;place-items:center;overflow:hidden;border:2px solid rgba(255,255,255,.75);border-radius:50%;background:#edf0f3;color:#697783}
+    .drawer-avatar svg{width:38px;height:38px;fill:currentColor}
+    body.dark-mode .drawer-avatar{top:22px;left:40px;width:64px;height:64px}
     .drawer-user{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15.8px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.4)}
     .drawer-close{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
     .drawer-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -130,12 +137,12 @@
     body.menu-open{overflow:hidden}
     .bottom-nav{position:fixed;z-index:5;inset:auto 0 0;width:100%;min-height:96px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #15191e;background:#000;padding:8px max(12px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(12px,env(safe-area-inset-left))}
     .bottom-nav a,.bottom-nav button{min-width:0;display:grid;place-content:center;justify-items:center;gap:10px;border:0;border-radius:10px;background:transparent;color:#fff;font-size:15px;cursor:pointer}
-    .bottom-nav svg{width:24px;height:24px;fill:currentColor}
+    .bottom-nav svg{display:block;width:24px;height:24px;fill:currentColor}
     .bottom-nav .trade-nav-icon{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
     .bottom-nav [aria-current="page"]{color:#10b5e5}
     @media(max-width:700px){main{width:min(680px,calc(100% - 30px));padding:22px 0 104px}.content-panel{padding:18px}.market-heading{align-items:flex-start;flex-direction:column;gap:10px}.market-kicker{font-size:12.4px}.asset-row{grid-template-columns:38px minmax(0,1fr) minmax(120px,.5fr) 36px;gap:10px;padding:9px 12px}.asset-icon{width:34px;height:34px}}
     @media(max-width:640px){.filters select,.search-input{font-size:18px;min-height:44px}}
-    @media(max-width:430px){.topbar-inner{padding:0 14px}.account{gap:10px}main{width:calc(100% - 20px);padding-top:16px}.content-panel{padding:14px;border-radius:13px}.filters{grid-template-columns:1fr 1fr;gap:8px}.search-row{flex-wrap:wrap}.search-input{flex-basis:100%}.pagination{margin-left:auto}.asset-row{grid-template-columns:34px minmax(0,1fr) minmax(85px,.48fr) 32px;gap:7px;padding:8px}.asset-icon{width:30px;height:30px}.asset-symbol,.asset-price{font-size:14.6px}.asset-name,.asset-change{font-size:11.3px}.star-button{width:30px;height:32px;font-size:20.3px}.market-heading p{font-size:13.5px}.market-kicker{white-space:normal}}
+    @media(max-width:430px){.topbar-inner{padding:0 12px;gap:12px}.brand{font-size:16px}.account{gap:8px}.account-balance{display:none}.account-link{max-width:64px;font-size:12px}.account-profile-avatar{width:28px;height:28px}main{width:calc(100% - 20px);padding-top:16px}.content-panel{padding:14px;border-radius:13px}.filters{grid-template-columns:1fr 1fr;gap:8px}.search-row{flex-wrap:wrap}.search-input{flex-basis:100%}.pagination{margin-left:auto}.asset-row{grid-template-columns:34px minmax(0,1fr) minmax(85px,.48fr) 32px;gap:7px;padding:8px}.asset-icon{width:30px;height:30px}.asset-symbol,.asset-price{font-size:14.6px}.asset-name,.asset-change{font-size:11.3px}.star-button{width:30px;height:32px;font-size:20.3px}.market-heading p{font-size:13.5px}.market-kicker{white-space:normal}}
     @media(max-width:360px){.account-balance{display:none}.bottom-nav a,.bottom-nav button{font-size:10.1px}}
     body.light-mode{color-scheme:light;--page:#f4f7fb;--panel:#fff;--line:#dbe4ef;--ink:#111827;--muted:#64748b}
     body.light-mode .topbar{background:#fff;border-color:#dbe4ef}
@@ -204,6 +211,7 @@
       <a class="brand" href="index.html">SynergyechoTrade</a>
       <div class="account">
         <span class="account-balance" id="accountBalance" aria-label="USD wallet balance">—</span>
+        <a class="account-profile-link" id="accountProfileLink" href="login.html" aria-label="Open profile" title="Open profile"><span class="account-profile-avatar" id="topbarProfileAvatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></span></a>
         <a class="account-link" id="accountLink" href="login.html">Sign in</a>
         <button type="button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme" style="display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9999px;border:1px solid rgba(148,163,184,.35);background:rgba(148,163,184,.12);color:inherit;cursor:pointer;padding:0;flex:none"><svg class="moon-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg><svg class="sun-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
       </div>
@@ -213,6 +221,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
   <aside class="account-drawer" id="accountDrawer" aria-label="Account navigation" aria-hidden="true" inert>
     <div class="drawer-profile">
+      <div class="drawer-avatar" id="drawerAvatar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/></svg></div>
       <span class="drawer-user" id="drawerUserName">Account</span>
       <button class="drawer-close" id="menuClose" type="button" aria-label="Close menu">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
@@ -606,18 +615,31 @@
       }
     }
     async function loadAccount(){
-      const name=$('#accountLink'),balance=$('#accountBalance');
-      if(!db){name.textContent='Sign in';name.href='login.html';balance.textContent='—';balance.title=providerErrors.account||'Account service is unavailable.';return;}
+      const name=$('#accountLink'),balance=$('#accountBalance'),profile=$('#accountProfileLink');
+      if(!db){name.textContent='Sign in';name.href='login.html';profile.href='login.html';balance.textContent='—';balance.title=providerErrors.account||'Account service is unavailable.';return;}
       try{
         const{data,error}=await db.auth.getSession();
         if(error)throw error;
         activeUser=data.session?.user||null;
-        if(!activeUser){name.textContent='Sign in';name.href='login.html';balance.textContent='—';return;}
+        if(!activeUser){name.textContent='Sign in';name.href='login.html';profile.href='login.html';balance.textContent='—';return;}
         const metadata=activeUser.user_metadata||{};
         name.textContent=metadata.full_name||metadata.name||activeUser.email?.split('@')[0]||'Account';
         $('#drawerUserName').textContent=name.textContent;
         name.href='dashboard.html';
         name.title=activeUser.email||name.textContent;
+        profile.href='dashboard.html#account';
+        const savedAvatar=(()=>{try{return localStorage.getItem('synergy-avatar-'+activeUser.id)||'';}catch(_){return '';}})();
+        const avatarUrl=metadata.avatar_url||savedAvatar;
+        if(avatarUrl){
+          ['#drawerAvatar','#topbarProfileAvatar'].forEach(selector=>{
+            const avatar=$(selector),image=document.createElement('img');
+            image.src=avatarUrl;
+            image.alt='';
+            image.referrerPolicy='no-referrer';
+            image.addEventListener('error',()=>image.remove(),{once:true});
+            avatar.appendChild(image);
+          });
+        }
         const{data:wallets,error:walletError}=await db.from('wallets').select('id,currency_code').eq('user_id',activeUser.id);
         if(walletError)throw walletError;
         if(!wallets?.length){balance.textContent='$0.00';balance.title='No account wallets are linked.';return;}

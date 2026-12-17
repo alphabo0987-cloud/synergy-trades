@@ -195,7 +195,22 @@
     .fund-field input,.fund-field select{width:100%;height:37px;border:1px solid #d8dfe4;border-radius:6px;background:#fff;padding:0 9px;font:14.6px Arial;color:#555}
     .fund-proceed{width:100%;height:30px;margin-top:4px;border:0;border-radius:1px;background:#37afc1;color:#fff;font-size:12.4px}
     .fund-step[hidden]{display:none}.fund-amount-input{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;height:46px;border:1px solid #d8dfe4;border-radius:6px;background:#fff;padding:0 10px}.fund-amount-input span{color:#53616b;font-size:14px}.fund-amount-input input{height:42px;border:0;padding:0 6px;background:transparent}.fund-account-display{width:100%;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;border:1px solid #d8dfe4;border-radius:6px;background:#fff;color:#344252;font:14.6px Arial,sans-serif}.fund-account-selected{display:inline-flex;align-items:center;gap:6px;color:#087f75;font:600 11px Arial,sans-serif}.fund-account-selected svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.fund-step .fund-title{margin-bottom:12px}.fund-step-subtitle{text-align:center;color:#8da0b5;margin:0 0 34px}.fund-estimate{text-align:center;margin:0 0 24px;color:#303b43;font-size:16px}.fund-step-status{min-height:18px;margin:12px 0 0;color:#75818a;font-size:12.4px;line-height:1.45}.fund-back{display:block;margin:0 0 18px;padding:8px 0;border:0;background:transparent;color:#35aabd;font-size:13.5px;cursor:pointer}.fund-note{display:block;margin:7px 4px 0;color:#75818a;font-size:12px;line-height:1.45}.fund-payment-amount{text-align:center;margin:0 0 22px;color:#303b43;font-size:20px}.fund-awaiting-payment{text-align:center;color:#3bb4c5;font-size:13.5px;margin:8px 0 18px}
-    .fund-currency-picker{position:relative}
+    .fund-account-select{width:100%;min-height:46px;padding:0 12px;border:1px solid #d8dfe4;border-radius:8px;background:#fff;color:#344252;font:14.6px Arial,sans-serif}
+    .fund-account-select:focus-visible{outline:3px solid rgba(8,127,117,.25);outline-offset:2px}
+    .fund-currency-picker,.fund-account-picker{position:relative}
+    .fund-account-source{display:none!important}
+    .fund-account-trigger{width:100%;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;border:1px solid var(--synergy-border,#d8dfe4);border-radius:8px;background:var(--synergy-surface,#fff);color:var(--synergy-ink,#172235);font:14px "Outfit",system-ui,sans-serif;text-align:left;transition:border-color .15s,box-shadow .15s}
+    .fund-account-trigger:hover,.fund-account-trigger[aria-expanded="true"]{border-color:var(--synergy-accent,#087f75)}
+    .fund-account-trigger:focus-visible{outline:3px solid var(--synergy-focus,rgba(8,127,117,.3));outline-offset:2px}
+    .fund-account-trigger svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+    .fund-account-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+    .fund-account-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:45;max-height:min(200px,40vh);overflow-y:auto;overscroll-behavior:contain;padding:6px;border:1px solid #d7e0eb;border-radius:10px;background:#fff;box-shadow:0 12px 28px rgba(0,0,0,.24)}
+    .fund-account-menu[hidden]{display:none!important}
+    .fund-account-option{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 10px;border:0;border-radius:7px;background:transparent;color:#172235;text-align:left;font:14px "Outfit",system-ui,sans-serif;cursor:pointer}
+    .fund-account-option>svg{width:17px;height:17px;flex:none;fill:none;stroke:#087f75;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+    .fund-account-option:hover,.fund-account-option:focus-visible{outline:none;background:#eaf0f7}
+    .fund-account-option[aria-checked="true"]{background:rgba(8,127,117,.12);color:#087f75}
+    .fund-account-option[aria-checked="true"]>svg{opacity:1}
     .fund-currency-source{display:none!important}
     .fund-currency-trigger{width:100%;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;border:1px solid var(--synergy-border,#d8dfe4);border-radius:8px;background:var(--synergy-surface,#fff);color:var(--synergy-ink,#172235);font:14px "Outfit",system-ui,sans-serif;text-align:left;transition:border-color .15s,box-shadow .15s}
     .fund-currency-trigger:hover,.fund-currency-trigger[aria-expanded="true"]{border-color:var(--synergy-accent,#087f75)}
@@ -213,7 +228,12 @@
     .fund-currency-option[aria-checked="true"]{background:var(--synergy-accent-soft,rgba(8,127,117,.12))}
     .fund-currency-option[aria-checked="true"]>svg{opacity:1}
     .support-chat-launcher{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:24;width:54px;height:54px;display:grid;place-items:center;border:0;border-radius:50%;background:#1268e8;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:transform .15s,background .15s}.support-chat-launcher:hover{transform:translateY(-2px);background:#0757ce}.support-chat-launcher svg{width:25px;height:25px;fill:currentColor}.support-chat-launcher[hidden]{display:none}
-    body.dark-mode .fund-account-display{background:#172235;border-color:#344256;color:#eef4fa}body.dark-mode .fund-account-selected{color:#5bd8c8}
+    body.dark-mode .fund-account-display,body.dark-mode .fund-account-select{background:#172235;border-color:#344256;color:#eef4fa}body.dark-mode .fund-account-selected{color:#5bd8c8}
+    body.dark-mode .fund-account-trigger{background:#172235;border-color:#344256;color:#eef4fa}
+    body.dark-mode .fund-account-menu{background:#172235;border-color:#344256}
+    body.dark-mode .fund-account-option{color:#eef4fa}
+    body.dark-mode .fund-account-option:hover,body.dark-mode .fund-account-option:focus-visible{background:#1c2b42}
+    body.dark-mode .fund-account-option[aria-checked="true"]{background:rgba(56,199,181,.14);color:#5bd8c8}
     @media(max-width:520px){.support-chat-launcher{right:14px;bottom:calc(80px + env(safe-area-inset-bottom,0px));width:50px;height:50px}}
     .fund-feedback{text-align:center;font-size:13.5px;min-height:16px;margin:12px 0 0;color:#66737d}
     .account-page{width:min(1050px,calc(100% - 36px));margin:30px auto 100px;display:grid;grid-template-columns:30% 1fr;gap:28px;align-items:start}
@@ -811,7 +831,7 @@
   <section class="section-page" id="stakingPage">
     <div class="staking-dashboard">
       <div class="left-column">
-        <div class="mining-summary"><div class="balance">$0.00</div><div class="caption">STAKING BALANCE</div></div>
+        <div class="mining-summary"><div class="balance" id="stakingBalanceValue">$0.00</div><div class="caption">STAKING BALANCE</div></div>
         <div class="mining-actions"><button class="outline-btn" id="stakingDeposit">DEPOSIT</button><button class="outline-btn" id="stakingPlans">PLANS</button></div>
       </div>
       <div class="staking-list">
@@ -928,12 +948,24 @@
         <form class="fund-card" id="fundAmountForm">
           <div class="fund-field"><label for="fundUsdAmount">Amount</label><div class="fund-amount-input"><span>USD</span><input id="fundUsdAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div>
           <div class="fund-field">
-            <span class="fund-field-label">Deposit account</span>
-            <div class="fund-account-display">
-              <span>Trading Balance Deposit</span>
-              <span class="fund-account-selected"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>Selected</span>
+            <span class="fund-field-label" id="fundDestinationAccountLabel">Deposit account</span>
+            <div class="fund-account-picker" id="fundAccountPicker">
+              <select id="fundDestinationAccount" class="fund-account-source" name="destination_account" aria-hidden="true" tabindex="-1">
+                <option value="trading">Trading Balance Deposit</option>
+                <option value="holding">Holding Balance</option>
+                <option value="staking">Staking Balance</option>
+              </select>
+              <button class="fund-account-trigger" id="fundAccountTrigger" type="button" aria-labelledby="fundDestinationAccountLabel fundDestinationAccountValue" aria-haspopup="menu" aria-expanded="false" aria-controls="fundAccountMenu">
+                <span id="fundDestinationAccountValue">Trading Balance Deposit</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+              </button>
+              <div class="fund-account-menu" id="fundAccountMenu" role="menu" aria-labelledby="fundDestinationAccountLabel" hidden>
+                <button class="fund-account-option" type="button" role="menuitemradio" aria-checked="true" tabindex="0" data-fund-account="trading"><span>Trading Balance Deposit</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></button>
+                <button class="fund-account-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-fund-account="holding"><span>Holding Balance</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></button>
+                <button class="fund-account-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-fund-account="staking"><span>Staking Balance</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></button>
+              </div>
             </div>
-            <small class="fund-note">Approved deposits are credited to your USDT wallet.</small>
+            <small class="fund-note">Verified deposits are credited to the selected account after administrator approval.</small>
           </div>
           <button class="fund-proceed" id="fundAmountProceed" type="submit">Proceed</button>
           <p class="fund-feedback" id="fundAmountFeedback" aria-live="polite"></p>
@@ -993,7 +1025,7 @@
           <div class="fund-field"><label for="fundAmount">Amount to send</label><input id="fundAmount" name="amount" type="number" min="0.00000001" step="any" readonly required></div>
           <div class="fund-field"><label for="fundTxRef">Blockchain transaction ID / hash</label><input id="fundTxRef" name="tx_ref" type="text" minlength="10" maxlength="150" autocomplete="off" placeholder="Paste your transaction hash after sending" required></div>
           <div class="fund-field"><label for="fundEvidence">Upload payment proof (optional)</label><input id="fundEvidence" name="evidence" type="file" accept="image/jpeg,image/png,image/webp"><small>JPEG, PNG, or WebP up to 5 MB. You can also add or replace an image from deposit history.</small></div>
-          <p class="fund-feedback" style="text-align:left;margin:0 0 16px">All verified deposits are converted to USDT and credited to your USDT wallet. Submitting creates a pending request only; funds are credited after independent verification and approval.</p>
+          <p class="fund-feedback" style="text-align:left;margin:0 0 16px">All verified deposits are converted to USDT and credited to your <strong id="fundPaymentDestination">Trading Balance</strong>. Submitting creates a pending request only; funds are credited after independent verification and approval.</p>
           <button class="fund-proceed" id="fundSubmitButton" type="submit" disabled>Submit Deposit Request</button>
           <p class="fund-feedback" id="fundFeedback" aria-live="polite"></p>
         </form>
@@ -1333,6 +1365,11 @@
       let currentWallets = [];
       let currentTransactions = [];
       let currentBalances = new Map();
+      let currentAccountBalances = new Map();
+      let copyEligibilityUsdRates = null;
+      let copyEligibilityBalanceUsd = null;
+      let copyEligibilityReady = false;
+      let accountBalancesReady = false;
       let walletDataReady = false;
       const walletGrid = document.getElementById('userWalletGrid');
       const walletStatus = document.getElementById('walletDataStatus');
@@ -1345,7 +1382,23 @@
       const depositRequestStatus = document.getElementById('depositRequestStatus');
       const safeText = (value) => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
       const moneyText = (amount, currency) => `${safeText(currency)} ${Number(amount || 0).toLocaleString('en-US',{minimumFractionDigits:currency === 'USDT' ? 2 : 2,maximumFractionDigits:currency === 'USDT' ? 8 : 2})}`;
+      const accountTypeLabels = {trading:'Trading Balance',holding:'Holding Balance',staking:'Staking Balance'};
       const historyPageSize = 500;
+      function refreshCopyEligibilityBalance(){
+        copyEligibilityReady=false;
+        copyEligibilityBalanceUsd=null;
+        if(!walletDataReady||!copyEligibilityUsdRates)return;
+        let totalUsd=0;
+        for(const wallet of currentWallets){
+          const balance=Number(currentBalances.get(String(wallet.id))?.balance??0);
+          const rate=Number(copyEligibilityUsdRates[String(wallet.currency_code||'').toUpperCase()]);
+          if(!Number.isFinite(balance)||balance<0||!Number.isFinite(rate)||rate<=0)return;
+          totalUsd+=balance*rate;
+        }
+        if(!Number.isFinite(totalUsd))return;
+        copyEligibilityBalanceUsd=totalUsd;
+        copyEligibilityReady=true;
+      }
       function renderWithdrawalSources() {
         const source = document.getElementById('withdrawAccount');
         const currencySelect = document.getElementById('withdrawCurrency');
@@ -1353,33 +1406,44 @@
         const submit = document.getElementById('withdrawSubmit');
         if (!source || !currencySelect || !status || !submit) return;
 
-        const previousCurrency = source.value;
+        const previousSource = source.value;
         const eligibleWallets = currentWallets.filter(wallet => ['USD','USDT'].includes(String(wallet.currency_code || '').toUpperCase()));
-        source.innerHTML = eligibleWallets.map(wallet => {
+        const walletOptions = eligibleWallets.map(wallet => {
           const currency = String(wallet.currency_code).toUpperCase();
           const balanceRow = currentBalances.get(String(wallet.id));
           const balance = Number(balanceRow?.available_balance ?? balanceRow?.balance ?? balanceRow?.total_balance ?? 0);
           const available = Number.isFinite(balance) ? balance : 0;
-          return `<option value="${currency}">${currency} Wallet (${moneyText(available,currency)} available)</option>`;
-        }).join('');
-
-        const selectedCurrency = eligibleWallets.some(wallet => String(wallet.currency_code).toUpperCase() === previousCurrency)
-          ? previousCurrency
-          : String(eligibleWallets[0]?.currency_code || '').toUpperCase();
-        source.value = selectedCurrency;
+          return {value:`trading:${currency}`,label:`${accountTypeLabels.trading} · ${currency} (${moneyText(available,currency)} available)`};
+        });
+        const accountOptions = accountBalancesReady
+          ? ['holding','staking'].map(accountType => {
+            const amount = Number(currentAccountBalances.get(accountType)?.amount ?? 0);
+            return {
+              value:`${accountType}:USDT`,
+              label:`${accountTypeLabels[accountType]} · USDT (${moneyText(amount,'USDT')} available)`
+            };
+          })
+          : [];
+        const eligibleOptions = [...walletOptions,...accountOptions];
+        source.innerHTML = eligibleOptions.map(option => `<option value="${option.value}">${safeText(option.label)}</option>`).join('');
+        const selectedSource = eligibleOptions.some(option => option.value === previousSource)
+          ? previousSource
+          : eligibleOptions[0]?.value || '';
+        source.value = selectedSource;
+        const selectedCurrency = selectedSource.split(':')[1] || '';
         currencySelect.innerHTML = selectedCurrency
           ? `<option value="${selectedCurrency}">${safeText(selectedCurrency)}</option>`
           : '<option value="">—</option>';
         currencySelect.value = selectedCurrency;
         source.disabled = !walletDataReady || !eligibleWallets.length;
-        submit.disabled = !walletDataReady || !eligibleWallets.length;
+        submit.disabled = !walletDataReady || !eligibleOptions.length;
 
         if (!walletDataReady) {
           status.textContent = 'Loading live USD and USDT wallet balances…';
-        } else if (!eligibleWallets.length) {
+        } else if (!eligibleOptions.length) {
           status.textContent = 'No USD or USDT wallet is available for withdrawals.';
         } else {
-          status.textContent = 'Withdrawal requests are charged to the selected wallet balance.';
+          status.textContent = 'Trading withdrawals use your wallet ledger; Holding and Staking withdrawals use their selected account balance.';
         }
       }
       async function fetchAllHistoryRows(queryPage) {
@@ -1396,8 +1460,6 @@
         const order = ['USD','USDT','EUR','GBP'];
         if (!currentWallets.length) {
           if (walletGrid) walletGrid.innerHTML = '<p class="user-wallet-empty">No wallets were found for this account yet.</p>';
-          if (holdingWalletGrid) holdingWalletGrid.innerHTML = '<p class="user-wallet-empty">No wallets were found for this account yet.</p>';
-          return;
         }
         const sorted = [...currentWallets].sort((a,b) => order.indexOf(a.currency_code) - order.indexOf(b.currency_code));
         const cards = sorted.map(w => {
@@ -1407,21 +1469,26 @@
           const amountText = moneyText(balance,w.currency_code || '');
           return `<article class="user-wallet-card"><div class="user-wallet-currency">${currency} WALLET</div><div class="user-wallet-amount">${amountText}</div></article>`;
         }).join('');
-        if (walletGrid) walletGrid.innerHTML = cards;
-        if (holdingWalletGrid) holdingWalletGrid.innerHTML = cards;
-        const holdingUsd=sorted.reduce((sum,w)=>{const code=String(w.currency_code||'').toUpperCase();if(code!=='USD'&&code!=='USDT')return sum;const row=currentBalances.get(String(w.id));const b=row?(row.balance??row.available_balance??row.total_balance??0):0;return sum+Number(b||0);},0);
+        if (walletGrid) walletGrid.innerHTML = cards || '<p class="user-wallet-empty">No trading wallets were found for this account yet.</p>';
+        const holdingAmount = Number(currentAccountBalances.get('holding')?.amount ?? 0);
+        const stakingAmount = Number(currentAccountBalances.get('staking')?.amount ?? 0);
+        if (holdingWalletGrid) {
+          holdingWalletGrid.innerHTML = `<article class="user-wallet-card"><div class="user-wallet-currency">HOLDING BALANCE</div><div class="user-wallet-amount">${moneyText(holdingAmount,'USDT')}</div></article>`;
+        }
+        const holdingUsd = holdingAmount;
         const holdingTotal = document.getElementById('holdingPortfolioValue');
         if (holdingTotal) holdingTotal.textContent=usdFormatter.format(holdingUsd);
         const summary = document.getElementById('holdingWalletSummary');
-        const hasHolding=sorted.some(w => Number(currentBalances.get(String(w.id))?.balance ?? currentBalances.get(String(w.id))?.available_balance ?? currentBalances.get(String(w.id))?.total_balance ?? 0) > 0);
+        const hasHolding=holdingAmount>0;
         if (summary) {
           if (hasHolding) {
-            const holdingUsd=sorted.reduce((sum,w)=>{const code=String(w.currency_code||'').toUpperCase();if(code!=='USD'&&code!=='USDT')return sum;const row=currentBalances.get(String(w.id));const b=row?(row.balance??row.available_balance??row.total_balance??0):0;return sum+Number(b||0);},0);
             summary.innerHTML=`<strong>${usdFormatter.format(holdingUsd)}</strong><br>USD · Holding Balance`;
           } else {
             summary.innerHTML='<strong>$0.00</strong><br>USD · Holding Balance';
           }
         }
+        const stakingBalanceValue = document.getElementById('stakingBalanceValue');
+        if (stakingBalanceValue) stakingBalanceValue.textContent=usdFormatter.format(stakingAmount);
         const empty = document.getElementById('holdingEmptyState');
         if (empty) {
           if (hasHolding) empty.textContent='Your current wallet holdings are shown above.';
@@ -1456,6 +1523,9 @@
       const usdFormatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
       async function loadUserFinancialSummary() {
+        copyEligibilityUsdRates=null;
+        copyEligibilityReady=false;
+        copyEligibilityBalanceUsd=null;
         summaryDataStatus.classList.remove('is-error');
         if (!walletDataReady) {
           summaryDeposit.textContent = 'Unavailable';
@@ -1491,6 +1561,9 @@
           if (!Number.isFinite(Number(rates.EUR)) || !Number.isFinite(Number(rates.GBP)) || !Number.isFinite(usdtPrice) || usdtPrice <= 0) {
             throw new Error('One or more required currency prices were not returned. Summary values are withheld rather than estimated.');
           }
+          copyEligibilityUsdRates={USD:1,USDT:usdtPrice,EUR:1/Number(rates.EUR),GBP:1/Number(rates.GBP)};
+          refreshCopyEligibilityBalance();
+          if(!copyEligibilityReady)throw new Error('Available wallet balances could not be verified for copy trading.');
           const toUsd = (amount, currency) => {
             const code = String(currency || '').toUpperCase();
             const value = Number(amount || 0);
@@ -1507,14 +1580,15 @@
           summaryDeposit.textContent = usdFormatter.format(confirmedDepositsUsd);
 
           // Total is the current value of all this user's wallet balances, not deposits plus profit.
-          const totalWalletUsd = currentWallets.reduce((sum, wallet) => {
-            const row = currentBalances.get(String(wallet.id));
-            const balance = row ? (row.balance ?? row.available_balance ?? row.total_balance ?? 0) : 0;
-            return sum + toUsd(balance, wallet.currency_code);
-          }, 0);
+          const accountBalanceTotalUsd=['holding','staking'].reduce((sum,accountType)=>{
+            const amount=Number(currentAccountBalances.get(accountType)?.amount??0);
+            if(!Number.isFinite(amount)||amount<0)throw new Error(`Invalid ${accountType} account balance.`);
+            return sum+toUsd(amount,'USDT');
+          },0);
+          const totalWalletUsd = copyEligibilityBalanceUsd + accountBalanceTotalUsd;
           summaryTotal.textContent = usdFormatter.format(totalWalletUsd);
           const holdingPortfolioValue = document.getElementById('holdingPortfolioValue');
-          if (holdingPortfolioValue) holdingPortfolioValue.textContent = usdFormatter.format(totalWalletUsd);
+          if (holdingPortfolioValue) holdingPortfolioValue.textContent = usdFormatter.format(toUsd(currentAccountBalances.get('holding')?.amount??0,'USDT'));
 
           // Show positive balances in their original currencies so very small USD totals remain understandable.
           const nativeBalanceParts = currentWallets.map(wallet => {
@@ -1526,6 +1600,10 @@
             const formatted = balance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: decimals});
             return `${currency} ${formatted}`;
           }).filter(Boolean);
+          for(const accountType of ['holding','staking']){
+            const amount=Number(currentAccountBalances.get(accountType)?.amount??0);
+            if(Number.isFinite(amount)&&amount>0)nativeBalanceParts.push(`${accountTypeLabels[accountType]} ${moneyText(amount,'USDT')}`);
+          }
           summaryNativeBalances.textContent = nativeBalanceParts.length
             ? `Wallets: ${nativeBalanceParts.join(' · ')}`
             : 'No funded wallets yet';
@@ -1537,6 +1615,9 @@
           summaryDataStatus.textContent = `USD estimates · FX reference date: ${rateDate}. Profit is unavailable until verified trading-profit records are connected.`;
         } catch (error) {
           console.error('Financial summary could not be loaded:', error);
+          copyEligibilityUsdRates=null;
+          copyEligibilityReady=false;
+          copyEligibilityBalanceUsd=null;
           summaryDeposit.textContent = 'Unavailable';
           summaryTotal.textContent = 'Unavailable';
           summaryNativeBalances.textContent = 'Native wallet balances unavailable';
@@ -1548,12 +1629,15 @@
 
       async function loadUserWalletData() {
         walletDataReady = false;
+        refreshCopyEligibilityBalance();
+        accountBalancesReady = false;
         renderWithdrawalSources();
         setWalletStatus('Refreshing wallet data…');
         transactionStatus.textContent = '';
         const { data: walletsData, error: walletsError } = await synergySupabase
           .from('wallets').select('id,user_id,currency_code').eq('user_id', authenticatedUser.id);
         if (walletsError) {
+          currentAccountBalances = new Map();
           if (walletGrid) walletGrid.innerHTML = '<p class="user-wallet-empty">Unable to load wallets. Please refresh and try again.</p>';
           setWalletStatus(`Wallet loading error: ${walletsError.message}`);
           const withdrawalSourceStatus=document.getElementById('withdrawSourceStatus');
@@ -1562,12 +1646,35 @@
           transactionStatus.textContent = `Wallet transaction history error: ${walletsError.message}`;
           return;
         }
+        const {data:accountBalanceRows,error:accountBalanceError}=await synergySupabase
+          .from('balances').select('account_type,amount').eq('user_id',authenticatedUser.id);
+        const invalidAccountBalance=(accountBalanceRows||[]).find(row=>
+          !['trading','holding','staking','deposit'].includes(String(row.account_type))
+          ||!Number.isFinite(Number(row.amount))
+          ||Number(row.amount)<0
+        );
+        if(accountBalanceError||invalidAccountBalance){
+          currentAccountBalances=new Map();
+          const message=accountBalanceError?.message||(invalidAccountBalance?`Invalid ${invalidAccountBalance.account_type} account balance returned by the server.`:'Account balances could not be loaded.');
+          if(holdingWalletStatus)holdingWalletStatus.textContent=`Account balance loading error: ${message}`;
+          const withdrawalSourceStatus=document.getElementById('withdrawSourceStatus');
+          if(withdrawalSourceStatus)withdrawalSourceStatus.textContent=`Account balance loading error: ${message}`;
+          if(walletGrid)walletGrid.innerHTML='<p class="user-wallet-empty">Account balances are unavailable. Please refresh and try again.</p>';
+          if(holdingWalletGrid)holdingWalletGrid.innerHTML='<p class="user-wallet-empty">Account balances are unavailable. Please refresh and try again.</p>';
+          const stakingBalanceValue=document.getElementById('stakingBalanceValue');
+          if(stakingBalanceValue)stakingBalanceValue.textContent='Unavailable';
+          setWalletStatus(`Account balance loading error: ${message}`);
+          return;
+        }
+        currentAccountBalances=new Map((accountBalanceRows||[]).map(row=>[String(row.account_type),row]));
+        accountBalancesReady=true;
         currentWallets = (walletsData || []).filter(w => String(w.currency_code || '').toUpperCase() !== 'NGN');
         const walletIds = currentWallets.map(w => w.id);
         if (!walletIds.length) {
           currentTransactions = [];
           walletDataReady = true;
           currentBalances = new Map();
+          refreshCopyEligibilityBalance();
           renderWithdrawalSources();
           renderUserWallets(); renderUserTransactions();
           setWalletStatus('No wallets are linked to this account.');
@@ -1590,6 +1697,7 @@
         }
         currentBalances = new Map((balancesData || []).map(row => [String(row.wallet_id), row]));
         walletDataReady = true;
+        refreshCopyEligibilityBalance();
         renderWithdrawalSources();
 
         let txData;
@@ -1651,7 +1759,7 @@
         let data;
         try {
           data = await fetchAllHistoryRows((from, to) => synergySupabase.from('deposits')
-            .select('id,currency,network,amount,status,tx_ref,created_at,credited_amount,admin_note,evidence_path')
+            .select('id,currency,network,amount,status,tx_ref,created_at,credited_amount,admin_note,evidence_path,destination_account')
             .eq('user_id', authenticatedUser.id)
             .order('created_at', { ascending: false })
             .order('id', { ascending: false })
@@ -1670,12 +1778,13 @@
         userDepositRequests.innerHTML = data.map(d => {
           const date = d.created_at ? new Date(d.created_at).toLocaleString() : 'Date unavailable';
           const status = String(d.status || 'pending').toUpperCase();
+          const destination=accountTypeLabels[d.destination_account]||accountTypeLabels.trading;
           const note = d.admin_note ? `<div style="font-size:13.5px;color:#64748b;margin-top:4px">Note: ${safeText(d.admin_note)}</div>` : '';
           const credited = d.status === 'confirmed' && d.credited_amount != null ? `<div style="font-size:13.5px;color:#16824b;margin-top:4px">Credited: ${moneyText(d.credited_amount,'USDT')}</div>` : '';
           const evidenceControl = d.status === 'pending'
             ? `<div class="deposit-evidence-control"><label class="deposit-evidence-button">${d.evidence_path ? 'Replace image evidence' : 'Add payment image'}<input type="file" data-deposit-evidence="${safeText(d.id)}" accept="image/jpeg,image/png,image/webp" aria-label="Add or replace payment evidence image"></label><span class="deposit-evidence-note">${d.evidence_path ? 'Image attached' : 'Optional · JPEG, PNG, or WebP up to 5 MB'}</span></div>`
             : d.evidence_path ? '<div class="deposit-evidence-control"><span class="deposit-evidence-note">Payment image attached</span></div>' : '';
-          return `<div class="history-row deposit-history-row"><div class="history-date">${safeText(date)}</div><div class="history-description"><strong>${safeText(d.currency)} · ${safeText(d.network)}</strong><br>${moneyText(d.amount,d.currency)}<div class="deposit-tx-reference">Reference: ${safeText(d.tx_ref || '—')}</div>${note}${credited}${evidenceControl}</div><div class="history-status">${safeText(status)}</div></div>`;
+          return `<div class="history-row deposit-history-row"><div class="history-date">${safeText(date)}</div><div class="history-description"><strong>${safeText(d.currency)} · ${safeText(d.network)}</strong><br>${moneyText(d.amount,d.currency)}<div class="deposit-tx-reference">Account: ${safeText(destination)}</div><div class="deposit-tx-reference">Reference: ${safeText(d.tx_ref || '—')}</div>${note}${credited}${evidenceControl}</div><div class="history-status">${safeText(status)}</div></div>`;
         }).join('');
         depositRequestStatus.textContent = `${data.length} deposit request(s) loaded. Pending requests are not wallet credits.`;
       }
@@ -1738,6 +1847,11 @@
     const fundCurrencyTrigger=document.getElementById('fundCurrencyTrigger');
     const fundCurrencyMenu=document.getElementById('fundCurrencyMenu');
     const fundCurrencyOptions=[...fundCurrencyMenu.querySelectorAll('[data-fund-currency]')];
+    const fundAccountSelect=document.getElementById('fundDestinationAccount');
+    const fundAccountPicker=document.getElementById('fundAccountPicker');
+    const fundAccountTrigger=document.getElementById('fundAccountTrigger');
+    const fundAccountMenu=document.getElementById('fundAccountMenu');
+    const fundAccountOptions=[...fundAccountMenu.querySelectorAll('[data-fund-account]')];
     function syncFundCurrencyPicker(){
       const selectedCurrency=fundCurrencySelect.value;
       const selectedOption=fundCurrencySelect.selectedOptions[0];
@@ -1793,11 +1907,69 @@
         fundCurrencyOptions[nextIndex].focus();
       }
     });
+    function syncFundAccountPicker(){
+      const selectedAccount=fundAccountSelect.value;
+      const selectedOption=fundAccountSelect.selectedOptions[0];
+      document.getElementById('fundDestinationAccountValue').textContent=selectedOption?.textContent.trim()||'Select an account';
+      fundAccountOptions.forEach(option=>{
+        const selected=option.dataset.fundAccount===selectedAccount;
+        option.setAttribute('aria-checked',String(selected));
+        option.tabIndex=selected?0:-1;
+      });
+    }
+    function closeFundAccountMenu(restoreFocus=false){
+      fundAccountMenu.hidden=true;
+      fundAccountTrigger.setAttribute('aria-expanded','false');
+      if(restoreFocus)fundAccountTrigger.focus();
+    }
+    function openFundAccountMenu(focusSelected=false){
+      fundAccountMenu.hidden=false;
+      fundAccountTrigger.setAttribute('aria-expanded','true');
+      if(focusSelected)fundAccountOptions.find(option=>option.dataset.fundAccount===fundAccountSelect.value)?.focus();
+    }
+    fundAccountTrigger.addEventListener('click',()=>{
+      if(fundAccountMenu.hidden)openFundAccountMenu(true);
+      else closeFundAccountMenu(true);
+    });
+    fundAccountTrigger.addEventListener('keydown',event=>{
+      if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+        event.preventDefault();
+        openFundAccountMenu(true);
+      }
+    });
+    fundAccountMenu.addEventListener('click',event=>{
+      const option=event.target.closest('[data-fund-account]');
+      if(!option)return;
+      fundAccountSelect.value=option.dataset.fundAccount;
+      syncFundAccountPicker();
+      fundAccountSelect.dispatchEvent(new Event('change',{bubbles:true}));
+      closeFundAccountMenu(true);
+    });
+    fundAccountMenu.addEventListener('keydown',event=>{
+      const currentIndex=fundAccountOptions.indexOf(document.activeElement);
+      let nextIndex=null;
+      if(event.key==='ArrowDown')nextIndex=(currentIndex+1)%fundAccountOptions.length;
+      else if(event.key==='ArrowUp')nextIndex=(currentIndex-1+fundAccountOptions.length)%fundAccountOptions.length;
+      else if(event.key==='Home')nextIndex=0;
+      else if(event.key==='End')nextIndex=fundAccountOptions.length-1;
+      else if(event.key==='Escape'){
+        event.preventDefault();
+        closeFundAccountMenu(true);
+        return;
+      }
+      if(nextIndex!==null){
+        event.preventDefault();
+        fundAccountOptions[nextIndex].focus();
+      }
+    });
     document.addEventListener('click',event=>{
       if(!fundCurrencyPicker.contains(event.target))closeFundCurrencyMenu();
+      if(!fundAccountPicker.contains(event.target))closeFundAccountMenu();
     });
     syncFundCurrencyPicker();
+    syncFundAccountPicker();
     let selectedFundUsdAmount=0;
+    let selectedFundAccountType='trading';
     let activeFundQuote=null;
     let fundPriceRequest=0;
     function showFundStep(stepId){
@@ -1956,6 +2128,11 @@
       const selectedCurrency=fundNetworkByCurrency[currency]?currency:'USDT';
       document.getElementById('fundAmountForm').reset();
       document.getElementById('fundForm').reset();
+      const context=String(contextLabel).toLowerCase();
+      selectedFundAccountType=context.includes('staking')?'staking':context.includes('holding')?'holding':'trading';
+      fundAccountSelect.value=selectedFundAccountType;
+      syncFundAccountPicker();
+      closeFundAccountMenu();
       document.getElementById('fundCurrency').value=selectedCurrency;
       syncFundCurrencyPicker();
       closeFundCurrencyMenu();
@@ -1984,6 +2161,8 @@
         return;
       }
       selectedFundUsdAmount=amount;
+      selectedFundAccountType=document.getElementById('fundDestinationAccount').value;
+      document.getElementById('fundPaymentDestination').textContent=accountTypeLabels[selectedFundAccountType]||accountTypeLabels.trading;
       feedback.textContent='';
       showFundStep('fundMethodStep');
     });
@@ -2042,14 +2221,15 @@
       submitButton.textContent='Submitting…';
       feedback.textContent='Submitting your pending deposit request…';
       try{
-        const {data,error}=await synergySupabase.rpc('submit_crypto_deposit',{
+        const {data,error}=await synergySupabase.rpc('submit_crypto_deposit_for_account',{
           p_currency:currency,
           p_network:network,
           p_amount:amount,
-          p_tx_ref:txRef
+          p_tx_ref:txRef,
+          p_destination_account:selectedFundAccountType
         });
         if(error) throw error;
-        if(!data||data.success!==true||!data.deposit_id) throw new Error('The server did not confirm the deposit request. Please refresh and check your deposit history before trying again.');
+        if(!data||data.success!==true||!data.deposit_id||data.destination_account!==selectedFundAccountType) throw new Error('The server did not confirm the deposit destination. Please refresh and check your deposit history before trying again.');
         let evidenceStatus='none';
         if(evidenceFile){
           feedback.textContent='Deposit request saved. Uploading payment evidence image…';
@@ -2064,10 +2244,13 @@
         document.getElementById('fundAmount').value='';
         document.getElementById('fundTxRef').value='';
         document.getElementById('fundEvidence').value='';
-        window.location.assign(`deposit-success.html?reference=${encodeURIComponent(data.deposit_id)}&evidence=${evidenceStatus}`);
+        window.location.assign(`deposit-success.html?reference=${encodeURIComponent(data.deposit_id)}&evidence=${evidenceStatus}&account=${encodeURIComponent(data.destination_account)}`);
       }catch(error){
         console.error('Crypto deposit submission failed:',error);
-        feedback.textContent=error.message||'Unable to submit the deposit request. Please try again.';
+        const accountRoutingUnavailable=error.code==='PGRST202'||/could not find function public\.submit_crypto_deposit_for_account/i.test(String(error.message||''));
+        feedback.textContent=accountRoutingUnavailable
+          ?'Deposit request was not saved because account routing is not enabled on the server yet. If you already sent funds, do not send again; keep the transaction hash and contact support.'
+          :error.message||'Unable to submit the deposit request. Please try again.';
       }finally{
         submitButton.disabled=!activeFundAddress;
         submitButton.textContent='Submit Deposit Request';
@@ -2308,7 +2491,8 @@
       selectedStakeCoin=ticker;
       document.getElementById('stakeFormTitle').textContent=`STAKE ${ticker}`;
       document.getElementById('stakeFormQuestion').textContent=`how much ${ticker} would you like to stake?`;
-      document.getElementById('stakeFormBalance').textContent='$0.00';
+      const stakingBalance=Number(currentAccountBalances.get('staking')?.amount??0);
+      document.getElementById('stakeFormBalance').textContent=Number.isFinite(stakingBalance)?usdFormatter.format(stakingBalance):'Unavailable';
       document.getElementById('stakeAmount').value='';
       document.getElementById('stakeFeedback').textContent='';
       document.getElementById('stakePeriod').value='30';
@@ -2334,11 +2518,12 @@
       if(btn){btn.disabled=true;btn.textContent='Submitting…';}
       feedback.textContent='Submitting stake…';
       try{
-        const {error}=await synergySupabase.rpc('create_stake',{
+        const {error}=await synergySupabase.rpc('create_stake_from_account',{
           p_coin:selectedStakeCoin,
           p_amount:amount,
           p_lock_days:lockDays,
           p_currency:'USDT',
+          p_account_type:'staking',
           p_idempotency_key:pendingStakeKey
         });
         if(error)throw error;
@@ -2346,6 +2531,7 @@
         feedback.textContent=`Staked ${amount} USDT in ${selectedStakeCoin} for ${lockDays} days.`;
         document.getElementById('stakeAmount').value='';
         await loadUserWalletData();
+        await loadUserFinancialSummary();
         await loadUserStakingPositions(stakingUserId);
       }catch(err){
         feedback.textContent=err.message||'Could not submit stake.';
@@ -2521,7 +2707,7 @@
     document.getElementById('withdrawalDetailsBack').addEventListener('click',()=>showWithdrawalView('withdrawalMethodView'));
     document.querySelectorAll('[data-withdrawal-method]').forEach(button=>button.addEventListener('click',()=>selectWithdrawalMethod(button.dataset.withdrawalMethod)));
     document.getElementById('withdrawAccount').addEventListener('change',()=>{
-      const currency=document.getElementById('withdrawAccount').value;
+      const currency=(document.getElementById('withdrawAccount').value||'').split(':')[1]||'';
       document.getElementById('withdrawCurrency').innerHTML=currency
         ?`<option value="${safeText(currency)}">${safeText(currency)}</option>`
         :'<option value="">—</option>';
@@ -2537,7 +2723,7 @@
       let data;
       try{
         data=await fetchAllHistoryRows((from,to)=>synergySupabase.from('withdrawals')
-        .select('id,created_at,amount,status')
+        .select('id,created_at,amount,status,source_account')
           .eq('user_id',authenticatedUser.id)
           .order('created_at',{ascending:false})
           .order('id',{ascending:false})
@@ -2557,7 +2743,7 @@
         const date=w.created_at?new Date(w.created_at).toLocaleString():'Date unavailable';
         const amount=Number(w.amount);
         const amountText=Number.isFinite(amount)?amount.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:8}):'Amount unavailable';
-        return `<div class="history-row"><div class="history-date">${safeText(date)}</div><div class="history-description"><strong>Withdrawal · ${safeText(amountText)}</strong></div><div class="history-status">${safeText(String(w.status||'pending').toUpperCase())}</div></div>`;
+        return `<div class="history-row"><div class="history-date">${safeText(date)}</div><div class="history-description"><strong>Withdrawal · ${safeText(amountText)} ${safeText(w.source_account||'Trading Balance')}</strong></div><div class="history-status">${safeText(String(w.status||'pending').toUpperCase())}</div></div>`;
       }).join('');
       status.textContent=`${data.length} withdrawal request(s) loaded.`;
       return true;
@@ -2569,14 +2755,14 @@
       e.preventDefault();
       const btn=document.getElementById('withdrawSubmit');
       const method=selectedWithdrawalMethod;
-      const currency=document.getElementById('withdrawAccount').value;
+      const [accountType,currency]=(document.getElementById('withdrawAccount').value||'').split(':');
       const amount=Number(document.getElementById('withdrawAmount').value);
       const details=[...document.querySelectorAll('#withdrawMethodFields [data-destination-field]')]
         .map(input=>({label:input.dataset.destinationLabel,value:input.value.trim()}));
       const address=details.map(field=>`${field.label}: ${field.value}`).join(' · ');
-      const account=`${currency} Wallet (${method})`;
+      const account=accountType;
       const fb=document.getElementById('withdrawFeedback');
-      if(!method||!currency){fb.textContent='Select a withdrawal method and wallet.';return;}
+      if(!method||!currency||!accountType){fb.textContent='Select a withdrawal method and account.';return;}
       if(!Number.isFinite(amount)||amount<=0){fb.textContent='Enter an amount greater than zero.';return;}
       if(details.some(field=>!field.value)||address.length<8){fb.textContent='Complete all required destination details.';return;}
       if(!pendingWithdrawKey)pendingWithdrawKey=crypto.randomUUID();
@@ -2593,8 +2779,10 @@
         if(error)throw error;
         pendingWithdrawKey=null;
         document.getElementById('withdrawForm').reset();
-        const [,historyLoaded]=await Promise.all([loadUserWalletData(),loadUserWithdrawals()]);
-        if(historyLoaded)document.getElementById('withdrawalHistoryStatus').textContent=`Withdrawal request for ${moneyText(amount,currency)} via ${method} submitted and is pending review.`;
+        await loadUserWalletData();
+        await loadUserFinancialSummary();
+        const historyLoaded=await loadUserWithdrawals();
+        if(historyLoaded)document.getElementById('withdrawalHistoryStatus').textContent=`Withdrawal request for ${moneyText(amount,currency)} from ${accountTypeLabels[accountType]||accountTypeLabels.trading} via ${method} submitted and is pending review.`;
         showWithdrawalView('withdrawalListView');
       }catch(err){
         fb.textContent=err.message||'Could not submit withdrawal request.';
@@ -2942,6 +3130,14 @@
         showModal('Copy Trading Setup Required', `No active trader record is available for ${trader.name} yet.`);
         return;
       }
+      if(!copyEligibilityReady){
+        showModal('Eligibility Could Not Be Verified','Your available wallet balance could not be verified. Please refresh your wallet balances and try again.');
+        return;
+      }
+      if(copyEligibilityBalanceUsd<200){
+        showModal('Copy Trader','You need at least $200.00 in your account to copy this Trader, this amount will not be deducted from your account');
+        return;
+      }
       selectedCopyTrader = trader;
       document.getElementById('copyModalTitle').textContent = `Copy ${trader.name}`;
       document.getElementById('copyModalSubtitle').textContent = `Profit share: ${trader.profitShare || '20%'}. Choose the amount you want to allocate from your wallet to this trader.`;
@@ -2987,12 +3183,11 @@
         await Promise.all([loadCopyTradingData(), loadUserWalletData()]);
       } catch (err) {
         const errorMessage=typeof err?.message==='string'?err.message:'Could not start copy trading.';
-        const verifiedBalance=errorMessage.match(/Verified balance:\s*(.+)$/i)?.[1];
         if(/minimum available account balance/i.test(errorMessage)){
           copyModalBackdrop.classList.remove('show');
           showModal(
             'Copy Trader',
-            `You need at least $200.00 in available wallet balances to copy this trader. This is a minimum-balance requirement, not a fee.${verifiedBalance?` Verified balance: ${verifiedBalance}.`:''} Your chosen allocation is a separate amount.`,
+            'You need at least $200.00 in your account to copy this Trader, this amount will not be deducted from your account',
             'OK'
           );
         }else{

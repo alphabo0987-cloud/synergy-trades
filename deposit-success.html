@@ -75,9 +75,10 @@
       <p class="success-intro" id="success-intro">Please wait while we check the request reference.</p>
       <div class="success-details" id="success-details" hidden>
         <div class="success-detail"><span class="success-label">Reference</span><strong class="success-value success-reference" id="deposit-reference">Loading…</strong></div>
+        <div class="success-detail"><span class="success-label">Account</span><strong class="success-value" id="deposit-account">Trading Balance</strong></div>
         <div class="success-detail"><span class="success-label">Status</span><strong class="success-value">PENDING</strong></div>
       </div>
-      <p class="success-note" id="success-note" hidden>No wallet balance has been credited yet. The payment must be independently verified and approved before funds are added.</p>
+      <p class="success-note" id="success-note" hidden>No balance has been credited yet. The payment must be independently verified and approved before funds are added to the selected account.</p>
       <p class="success-evidence-note" id="success-evidence-note" hidden></p>
       <div class="success-actions">
         <a class="success-button" href="dashboard.html">Return to dashboard</a>
@@ -89,12 +90,15 @@
   <script>
     const reference = new URLSearchParams(window.location.search).get('reference') || '';
     const evidenceStatus = new URLSearchParams(window.location.search).get('evidence');
+    const accountType = new URLSearchParams(window.location.search).get('account') || 'trading';
+    const accountLabels = {trading:'Trading Balance',holding:'Holding Balance',staking:'Staking Balance'};
     const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
     const hasReference = uuidPattern.test(reference);
     if (hasReference) {
       document.getElementById('success-title').textContent = 'Deposit request submitted';
       document.getElementById('success-intro').textContent = 'Your deposit request was received successfully. We will verify the payment before updating your account.';
       document.getElementById('deposit-reference').textContent = reference;
+      document.getElementById('deposit-account').textContent = accountLabels[accountType] || accountLabels.trading;
       document.getElementById('success-icon').hidden = false;
       document.getElementById('success-details').hidden = false;
       document.getElementById('success-note').hidden = false;
