@@ -112,8 +112,9 @@
     .drawer-backdrop.show{opacity:1;visibility:visible}
     .account-drawer{position:fixed;inset:0 auto 0 0;z-index:30;width:min(303px,88vw);overflow-y:auto;padding:0;background:#101b2b;color:#e7edf4;box-shadow:8px 0 28px rgba(0,0,0,.3);transform:translateX(-105%);transition:transform .25s}
     .account-drawer.open{transform:translateX(0)}
-    .drawer-profile{position:relative;display:flex;align-items:flex-end;min-height:145px;padding:24px 24px 20px;background:linear-gradient(145deg,#102a42,#087f75)}
-    .drawer-user{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px;font-weight:600}
+    .drawer-profile{position:relative;display:flex;align-items:flex-end;height:170px;padding:0 30px 24px;color:#fff;background:linear-gradient(145deg,rgba(10,40,80,.12),rgba(130,30,10,.32)),url('https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=700&q=80') center/cover}
+    body.dark-mode .drawer-profile{height:194px;padding:0 40px 28px;background:linear-gradient(12deg,transparent 0 47%,rgba(218,91,65,.95) 47.5% 61%,transparent 61.5%),linear-gradient(52deg,transparent 0 55%,rgba(201,151,98,.94) 55.5% 68%,transparent 68.5%),linear-gradient(132deg,transparent 0 35%,#85170e 35.5% 100%),linear-gradient(133deg,#dfe1e2 0 25%,#f2f1ed 25.5% 41%,#8d1b11 41.5% 100%)}
+    .drawer-user{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15.8px;font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.4)}
     .drawer-close{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
     .drawer-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
     .drawer-links{display:grid;padding:8px 0 20px}
@@ -242,7 +243,7 @@
       <span>Toggle theme</span>
     </button>
     <button type="button" data-view="assets">Assets</button>
-    <button type="button" data-view="openTrades">Trade</button>
+    <button type="button" data-view="openTrades">Open Trades</button>
     <button type="button" data-view="closedTrades">Closed Trades</button>
     <button type="button" data-view="watchlist">Star</button>
   </aside>
@@ -329,8 +330,8 @@
     <button type="button" data-view="assets" aria-current="page" aria-label="Assets">
       <svg viewBox="0 0 24 24"><path d="M4 4h3v16H4zm6 6h3v10h-3zm6-9h3v19h-3z"/></svg><span>Assets</span>
     </button>
-    <button type="button" data-view="openTrades" aria-label="Trade">
-      <svg class="trade-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h12v13H3zM16 8h5v12h-5z"/></svg><span>Trade</span>
+    <button type="button" data-view="openTrades" aria-label="Open Trades">
+      <svg class="trade-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h12v13H3zM16 8h5v12h-5z"/></svg><span>Open Trades</span>
     </button>
     <button type="button" data-view="closedTrades" aria-label="Closed Trades">
       <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1 14-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10z"/></svg><span>Closed Trades</span>

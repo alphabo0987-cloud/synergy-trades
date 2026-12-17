@@ -191,10 +191,30 @@
     .fund-page{width:min(616px,calc(100% - 32px));margin:50px auto 100px;color:#697783}
     .fund-title{text-align:center;font-size:24.8px;font-weight:400;margin:0 0 34px;color:#697783}
     .fund-card{background:rgba(255,255,255,.72);border:1px solid #d9e2e8;box-shadow:0 2px 4px rgba(0,0,0,.16);padding:28px 18px 54px}
-    .fund-field{margin-bottom:20px}.fund-field label{display:block;font-size:11.3px;color:#8497a6;margin:0 0 8px 12px}
+    .fund-field{margin-bottom:20px}.fund-field label,.fund-field-label{display:block;font-size:11.3px;color:#8497a6;margin:0 0 8px 12px}
     .fund-field input,.fund-field select{width:100%;height:37px;border:1px solid #d8dfe4;border-radius:6px;background:#fff;padding:0 9px;font:14.6px Arial;color:#555}
     .fund-proceed{width:100%;height:30px;margin-top:4px;border:0;border-radius:1px;background:#37afc1;color:#fff;font-size:12.4px}
-    .fund-step[hidden]{display:none}.fund-amount-input{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;height:46px;border:1px solid #d8dfe4;border-radius:6px;background:#fff;padding:0 10px}.fund-amount-input span{color:#53616b;font-size:14px}.fund-amount-input input{height:42px;border:0;padding:0 6px;background:transparent}.fund-step .fund-title{margin-bottom:12px}.fund-step-subtitle{text-align:center;color:#8da0b5;margin:0 0 34px}.fund-estimate{text-align:center;margin:0 0 24px;color:#303b43;font-size:16px}.fund-step-status{min-height:18px;margin:12px 0 0;color:#75818a;font-size:12.4px;line-height:1.45}.fund-back{display:block;margin:0 0 18px;padding:8px 0;border:0;background:transparent;color:#35aabd;font-size:13.5px;cursor:pointer}.fund-note{display:block;margin:7px 4px 0;color:#75818a;font-size:12px;line-height:1.45}.fund-payment-amount{text-align:center;margin:0 0 22px;color:#303b43;font-size:20px}.fund-awaiting-payment{text-align:center;color:#3bb4c5;font-size:13.5px;margin:8px 0 18px}
+    .fund-step[hidden]{display:none}.fund-amount-input{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;height:46px;border:1px solid #d8dfe4;border-radius:6px;background:#fff;padding:0 10px}.fund-amount-input span{color:#53616b;font-size:14px}.fund-amount-input input{height:42px;border:0;padding:0 6px;background:transparent}.fund-account-display{width:100%;min-height:42px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;border:1px solid #d8dfe4;border-radius:6px;background:#fff;color:#344252;font:14.6px Arial,sans-serif}.fund-account-selected{display:inline-flex;align-items:center;gap:6px;color:#087f75;font:600 11px Arial,sans-serif}.fund-account-selected svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.fund-step .fund-title{margin-bottom:12px}.fund-step-subtitle{text-align:center;color:#8da0b5;margin:0 0 34px}.fund-estimate{text-align:center;margin:0 0 24px;color:#303b43;font-size:16px}.fund-step-status{min-height:18px;margin:12px 0 0;color:#75818a;font-size:12.4px;line-height:1.45}.fund-back{display:block;margin:0 0 18px;padding:8px 0;border:0;background:transparent;color:#35aabd;font-size:13.5px;cursor:pointer}.fund-note{display:block;margin:7px 4px 0;color:#75818a;font-size:12px;line-height:1.45}.fund-payment-amount{text-align:center;margin:0 0 22px;color:#303b43;font-size:20px}.fund-awaiting-payment{text-align:center;color:#3bb4c5;font-size:13.5px;margin:8px 0 18px}
+    .fund-currency-picker{position:relative}
+    .fund-currency-source{display:none!important}
+    .fund-currency-trigger{width:100%;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 12px;border:1px solid var(--synergy-border,#d8dfe4);border-radius:8px;background:var(--synergy-surface,#fff);color:var(--synergy-ink,#172235);font:14px "Outfit",system-ui,sans-serif;text-align:left;transition:border-color .15s,box-shadow .15s}
+    .fund-currency-trigger:hover,.fund-currency-trigger[aria-expanded="true"]{border-color:var(--synergy-accent,#087f75)}
+    .fund-currency-trigger:focus-visible{outline:3px solid var(--synergy-focus,rgba(8,127,117,.3));outline-offset:2px}
+    .fund-currency-trigger svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+    .fund-currency-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+    .fund-currency-menu{position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:45;max-height:min(280px,45vh);overflow-y:auto;overscroll-behavior:contain;padding:6px;border:1px solid var(--synergy-border,#d7e0eb);border-radius:10px;background:var(--synergy-surface,#fff);box-shadow:0 12px 28px rgba(0,0,0,.24)}
+    .fund-currency-menu[hidden]{display:none!important}
+    .fund-currency-option{width:100%;min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 10px;border:0;border-radius:7px;background:transparent;color:var(--synergy-ink,#0b1220);text-align:left;cursor:pointer}
+    .fund-currency-option>span{display:grid;gap:2px}
+    .fund-currency-option strong{font-size:13.5px;font-weight:600}
+    .fund-currency-option small{color:var(--synergy-muted,#64748b);font-size:11.5px}
+    .fund-currency-option>svg{width:17px;height:17px;flex:none;fill:none;stroke:var(--synergy-accent,#087f75);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+    .fund-currency-option:hover,.fund-currency-option:focus-visible{outline:none;background:var(--synergy-surface-raised,#eaf0f7)}
+    .fund-currency-option[aria-checked="true"]{background:var(--synergy-accent-soft,rgba(8,127,117,.12))}
+    .fund-currency-option[aria-checked="true"]>svg{opacity:1}
+    .support-chat-launcher{position:fixed;right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:24;width:54px;height:54px;display:grid;place-items:center;border:0;border-radius:50%;background:#1268e8;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:transform .15s,background .15s}.support-chat-launcher:hover{transform:translateY(-2px);background:#0757ce}.support-chat-launcher svg{width:25px;height:25px;fill:currentColor}.support-chat-launcher[hidden]{display:none}
+    body.dark-mode .fund-account-display{background:#172235;border-color:#344256;color:#eef4fa}body.dark-mode .fund-account-selected{color:#5bd8c8}
+    @media(max-width:520px){.support-chat-launcher{right:14px;bottom:calc(80px + env(safe-area-inset-bottom,0px));width:50px;height:50px}}
     .fund-feedback{text-align:center;font-size:13.5px;min-height:16px;margin:12px 0 0;color:#66737d}
     .account-page{width:min(1050px,calc(100% - 36px));margin:30px auto 100px;display:grid;grid-template-columns:30% 1fr;gap:28px;align-items:start}
     .account-person{text-align:center;padding:18px 12px}.account-avatar{width:96px;height:96px;border-radius:50%;margin:0 auto 18px;background:#e0e4e8;color:#bdc3c9;display:grid;place-items:center;font-size:65.3px}
@@ -907,7 +927,14 @@
         <h1 class="fund-title">Fund Account</h1>
         <form class="fund-card" id="fundAmountForm">
           <div class="fund-field"><label for="fundUsdAmount">Amount</label><div class="fund-amount-input"><span>USD</span><input id="fundUsdAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div></div>
-          <div class="fund-field"><label for="fundTargetAccount">Account</label><select id="fundTargetAccount" name="target_account"><option value="trading_balance_deposit">Trading Balance Deposit</option></select><small class="fund-note">Approved deposits are credited to your USDT wallet.</small></div>
+          <div class="fund-field">
+            <span class="fund-field-label">Deposit account</span>
+            <div class="fund-account-display">
+              <span>Trading Balance Deposit</span>
+              <span class="fund-account-selected"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg>Selected</span>
+            </div>
+            <small class="fund-note">Approved deposits are credited to your USDT wallet.</small>
+          </div>
           <button class="fund-proceed" id="fundAmountProceed" type="submit">Proceed</button>
           <p class="fund-feedback" id="fundAmountFeedback" aria-live="polite"></p>
         </form>
@@ -918,13 +945,29 @@
         <p class="fund-step-subtitle">Send Crypto</p>
         <div class="fund-card">
           <p class="fund-estimate" id="fundCryptoEstimate">Loading live exchange rate…</p>
-          <div class="fund-field"><label for="fundCurrency">Select Payment Method</label><select id="fundCurrency" name="currency" required>
-            <option value="BTC">Bitcoin (BTC · Bitcoin)</option>
-            <option value="ETH">Ethereum (ETH · ERC-20)</option>
-            <option value="USDT">Tether USD (USDT · ERC-20)</option>
-            <option value="BNB">Binance Coin (BNB · BNB Smart Chain)</option>
-            <option value="XRP">XRP (XRP Ledger)</option>
-          </select></div>
+          <div class="fund-field">
+            <span class="fund-field-label" id="fundCurrencyLabel">Select Payment Method</span>
+            <div class="fund-currency-picker" id="fundCurrencyPicker">
+              <select id="fundCurrency" class="fund-currency-source" name="currency" aria-hidden="true" tabindex="-1">
+                <option value="BTC">Bitcoin (BTC · Bitcoin)</option>
+                <option value="ETH">Ethereum (ETH · ERC-20)</option>
+                <option value="USDT" selected>Tether USD (USDT · ERC-20)</option>
+                <option value="BNB">Binance Coin (BNB · BNB Smart Chain)</option>
+                <option value="XRP">XRP (XRP Ledger)</option>
+              </select>
+              <button class="fund-currency-trigger" id="fundCurrencyTrigger" type="button" aria-labelledby="fundCurrencyLabel fundCurrencyValue" aria-haspopup="menu" aria-expanded="false" aria-controls="fundCurrencyMenu">
+                <span id="fundCurrencyValue">Tether USD (USDT · ERC-20)</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7 5 5 5-5"/></svg>
+              </button>
+              <div class="fund-currency-menu" id="fundCurrencyMenu" role="menu" aria-labelledby="fundCurrencyLabel" hidden>
+                <button class="fund-currency-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-fund-currency="BTC"><span><strong>Bitcoin</strong><small>BTC · Bitcoin</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></button>
+                <button class="fund-currency-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-fund-currency="ETH"><span><strong>Ethereum</strong><small>ETH · ERC-20</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></button>
+                <button class="fund-currency-option" type="button" role="menuitemradio" aria-checked="true" tabindex="0" data-fund-currency="USDT"><span><strong>Tether USD</strong><small>USDT · ERC-20</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></button>
+                <button class="fund-currency-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-fund-currency="BNB"><span><strong>Binance Coin</strong><small>BNB · BNB Smart Chain</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></button>
+                <button class="fund-currency-option" type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-fund-currency="XRP"><span><strong>XRP</strong><small>XRP Ledger</small></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8"/></svg></button>
+              </div>
+            </div>
+          </div>
           <select id="fundNetwork" name="network" hidden aria-hidden="true" tabindex="-1"></select>
           <p class="fund-step-status" id="fundQuoteStatus" role="status" aria-live="polite">Getting a live crypto price…</p>
           <button class="fund-proceed" id="fundMethodProceed" type="button" disabled>Proceed</button>
@@ -1107,6 +1150,9 @@
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2h-7a4 4 0 0 0 0 8h7v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Zm11 4h8v4h-8a2 2 0 0 1 0-4Zm2 1.25a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/></svg><span>Holding</span>
     </button>
   </nav>
+  <button class="support-chat-launcher" id="supportChatLauncher" type="button" aria-label="Open support chat" title="Chat with support" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.9 3 3 6.5 3 11c0 2.3 1.1 4.3 3 5.7V21l4.3-2.2c.6.1 1.1.2 1.7.2 5.1 0 9-3.5 9-8s-3.9-8-9-8Zm-4 7h8v1.7H8V10Zm0 3.5h5v1.7H8v-1.7Z"/></svg>
+  </button>
 
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="drawer" id="drawer" aria-label="Dashboard menu">
@@ -1661,7 +1707,12 @@
     document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeModal();}});
 
     const modalBackdrop=document.getElementById('modalBackdrop');
-    function showModal(title,message){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=message;modalBackdrop.classList.add('show');}
+    function showModal(title,message,buttonLabel='Close'){
+      document.getElementById('modalTitle').textContent=title;
+      document.getElementById('modalText').textContent=message;
+      document.getElementById('modalClose').textContent=buttonLabel;
+      modalBackdrop.classList.add('show');
+    }
     function closeModal(){modalBackdrop.classList.remove('show');}
     document.getElementById('modalClose').addEventListener('click',closeModal);
     modalBackdrop.addEventListener('click',e=>{if(e.target===modalBackdrop)closeModal();});
@@ -1682,6 +1733,70 @@
       USDT: { value: 'ETHEREUM', label: 'Ethereum (ERC-20)' }
     };
     const fundPriceIdByCurrency={BTC:'bitcoin',ETH:'ethereum',XRP:'ripple',BNB:'binancecoin',USDT:'tether'};
+    const fundCurrencySelect=document.getElementById('fundCurrency');
+    const fundCurrencyPicker=document.getElementById('fundCurrencyPicker');
+    const fundCurrencyTrigger=document.getElementById('fundCurrencyTrigger');
+    const fundCurrencyMenu=document.getElementById('fundCurrencyMenu');
+    const fundCurrencyOptions=[...fundCurrencyMenu.querySelectorAll('[data-fund-currency]')];
+    function syncFundCurrencyPicker(){
+      const selectedCurrency=fundCurrencySelect.value;
+      const selectedOption=fundCurrencySelect.selectedOptions[0];
+      document.getElementById('fundCurrencyValue').textContent=selectedOption?.textContent.trim()||'Select a payment method';
+      fundCurrencyOptions.forEach(option=>{
+        const selected=option.dataset.fundCurrency===selectedCurrency;
+        option.setAttribute('aria-checked',String(selected));
+        option.tabIndex=selected?0:-1;
+      });
+    }
+    function closeFundCurrencyMenu(restoreFocus=false){
+      fundCurrencyMenu.hidden=true;
+      fundCurrencyTrigger.setAttribute('aria-expanded','false');
+      if(restoreFocus)fundCurrencyTrigger.focus();
+    }
+    function openFundCurrencyMenu(focusSelected=false){
+      fundCurrencyMenu.hidden=false;
+      fundCurrencyTrigger.setAttribute('aria-expanded','true');
+      if(focusSelected)fundCurrencyOptions.find(option=>option.dataset.fundCurrency===fundCurrencySelect.value)?.focus();
+    }
+    fundCurrencyTrigger.addEventListener('click',()=>{
+      if(fundCurrencyMenu.hidden)openFundCurrencyMenu(true);
+      else closeFundCurrencyMenu(true);
+    });
+    fundCurrencyTrigger.addEventListener('keydown',event=>{
+      if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+        event.preventDefault();
+        openFundCurrencyMenu(true);
+      }
+    });
+    fundCurrencyMenu.addEventListener('click',event=>{
+      const option=event.target.closest('[data-fund-currency]');
+      if(!option)return;
+      fundCurrencySelect.value=option.dataset.fundCurrency;
+      syncFundCurrencyPicker();
+      fundCurrencySelect.dispatchEvent(new Event('change',{bubbles:true}));
+      closeFundCurrencyMenu(true);
+    });
+    fundCurrencyMenu.addEventListener('keydown',event=>{
+      const currentIndex=fundCurrencyOptions.indexOf(document.activeElement);
+      let nextIndex=null;
+      if(event.key==='ArrowDown')nextIndex=(currentIndex+1)%fundCurrencyOptions.length;
+      else if(event.key==='ArrowUp')nextIndex=(currentIndex-1+fundCurrencyOptions.length)%fundCurrencyOptions.length;
+      else if(event.key==='Home')nextIndex=0;
+      else if(event.key==='End')nextIndex=fundCurrencyOptions.length-1;
+      else if(event.key==='Escape'){
+        event.preventDefault();
+        closeFundCurrencyMenu(true);
+        return;
+      }
+      if(nextIndex!==null){
+        event.preventDefault();
+        fundCurrencyOptions[nextIndex].focus();
+      }
+    });
+    document.addEventListener('click',event=>{
+      if(!fundCurrencyPicker.contains(event.target))closeFundCurrencyMenu();
+    });
+    syncFundCurrencyPicker();
     let selectedFundUsdAmount=0;
     let activeFundQuote=null;
     let fundPriceRequest=0;
@@ -1833,6 +1948,7 @@
       }
     });
     document.getElementById('fundCurrency').addEventListener('change',()=>{
+      syncFundCurrencyPicker();
       void updateFundNetwork();
       if(!document.getElementById('fundMethodStep').hidden)void refreshFundEstimate();
     });
@@ -1841,6 +1957,8 @@
       document.getElementById('fundAmountForm').reset();
       document.getElementById('fundForm').reset();
       document.getElementById('fundCurrency').value=selectedCurrency;
+      syncFundCurrencyPicker();
+      closeFundCurrencyMenu();
       selectedFundUsdAmount=0;
       activeFundQuote=null;
       activeFundAddress=null;
@@ -2826,7 +2944,7 @@
       }
       selectedCopyTrader = trader;
       document.getElementById('copyModalTitle').textContent = `Copy ${trader.name}`;
-      document.getElementById('copyModalSubtitle').textContent = `Profit share: ${trader.profitShare || '20%'}. A minimum available balance of $200 USD-equivalent across your wallets is required to copy any trader.`;
+      document.getElementById('copyModalSubtitle').textContent = `Profit share: ${trader.profitShare || '20%'}. Choose the amount you want to allocate from your wallet to this trader.`;
       document.getElementById('copyAmount').value = '';
       document.getElementById('copyStopLoss').value = '';
       document.getElementById('copyModalFeedback').textContent = '';
@@ -2868,7 +2986,18 @@
         showModal('Copy Trading Active', `Allocated ${amount} ${currency} to ${selectedCopyTrader.name}.`);
         await Promise.all([loadCopyTradingData(), loadUserWalletData()]);
       } catch (err) {
-        fb.textContent = err.message || 'Could not start copy trading.';
+        const errorMessage=typeof err?.message==='string'?err.message:'Could not start copy trading.';
+        const verifiedBalance=errorMessage.match(/Verified balance:\s*(.+)$/i)?.[1];
+        if(/minimum available account balance/i.test(errorMessage)){
+          copyModalBackdrop.classList.remove('show');
+          showModal(
+            'Copy Trader',
+            `You need at least $200.00 in available wallet balances to copy this trader. This is a minimum-balance requirement, not a fee.${verifiedBalance?` Verified balance: ${verifiedBalance}.`:''} Your chosen allocation is a separate amount.`,
+            'OK'
+          );
+        }else{
+          fb.textContent=errorMessage;
+        }
       } finally {
         btn.disabled = false; btn.textContent = 'Start Copying';
       }
@@ -3076,6 +3205,32 @@
 <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+  const launcher=document.getElementById('supportChatLauncher');
+  Tawk_API.onBeforeLoad=function(){
+    Tawk_API.hideWidget();
+  };
+  Tawk_API.onLoad=function(){
+    Tawk_API.hideWidget();
+    launcher.hidden=false;
+  };
+  Tawk_API.onChatMaximized=function(){
+    launcher.hidden=true;
+  };
+  Tawk_API.onChatMinimized=function(){
+    Tawk_API.hideWidget();
+    launcher.hidden=false;
+  };
+  Tawk_API.onChatHidden=function(){
+    launcher.hidden=false;
+  };
+  launcher.addEventListener('click',function(){
+    if(typeof Tawk_API.showWidget!=='function'||typeof Tawk_API.maximize!=='function')return;
+    launcher.hidden=true;
+    Tawk_API.showWidget();
+    Tawk_API.maximize();
+  });
+})();
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
 s1.async=true;
