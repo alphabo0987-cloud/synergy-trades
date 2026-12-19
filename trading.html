@@ -210,7 +210,7 @@
       </button>
       <a class="brand" href="index.html">SynergyechoTrade</a>
       <div class="account">
-        <span class="account-balance" id="accountBalance" aria-label="USD wallet balance">—</span>
+        <span class="account-balance" id="accountBalance" aria-label="USDT trading wallet balance">USDT —</span>
         <a class="account-profile-link" id="accountProfileLink" href="login.html" aria-label="Open profile" title="Open profile"><span class="account-profile-avatar" id="topbarProfileAvatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></span></a>
         <a class="account-link" id="accountLink" href="login.html">Sign in</a>
         <button type="button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme" style="display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9999px;border:1px solid rgba(148,163,184,.35);background:rgba(148,163,184,.12);color:inherit;cursor:pointer;padding:0;flex:none"><svg class="moon-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg><svg class="sun-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
@@ -616,12 +616,12 @@
     }
     async function loadAccount(){
       const name=$('#accountLink'),balance=$('#accountBalance'),profile=$('#accountProfileLink');
-      if(!db){name.textContent='Sign in';name.href='login.html';profile.href='login.html';balance.textContent='—';balance.title=providerErrors.account||'Account service is unavailable.';return;}
+      if(!db){name.textContent='Sign in';name.href='login.html';profile.href='login.html';balance.textContent='USDT —';balance.title=providerErrors.account||'Account service is unavailable.';return;}
       try{
         const{data,error}=await db.auth.getSession();
         if(error)throw error;
         activeUser=data.session?.user||null;
-        if(!activeUser){name.textContent='Sign in';name.href='login.html';profile.href='login.html';balance.textContent='—';return;}
+        if(!activeUser){name.textContent='Sign in';name.href='login.html';profile.href='login.html';balance.textContent='USDT —';return;}
         const metadata=activeUser.user_metadata||{};
         name.textContent=metadata.full_name||metadata.name||activeUser.email?.split('@')[0]||'Account';
         $('#drawerUserName').textContent=name.textContent;
@@ -642,22 +642,21 @@
         }
         const{data:wallets,error:walletError}=await db.from('wallets').select('id,currency_code').eq('user_id',activeUser.id);
         if(walletError)throw walletError;
-        if(!wallets?.length){balance.textContent='$0.00';balance.title='No account wallets are linked.';return;}
-        const usdWallets=wallets.filter(wallet=>['USD','USDT'].includes(String(wallet.currency_code).toUpperCase()));
-        if(!usdWallets.length){balance.textContent='—';balance.title='No USD or USDT wallet is available.';return;}
+        const usdtWallets=wallets.filter(wallet=>String(wallet.currency_code).toUpperCase()==='USDT');
+        if(!usdtWallets.length){balance.textContent='USDT 0.00';balance.title='No USDT trading wallet is available. Trading orders require USDT.';return;}
         const{data:balances,error:balanceError}=await db.from('wallet_balances')
-          .select('wallet_id,balance,available_balance,total_balance').in('wallet_id',usdWallets.map(wallet=>wallet.id));
+          .select('wallet_id,balance').in('wallet_id',usdtWallets.map(wallet=>wallet.id));
         if(balanceError)throw balanceError;
         const balanceByWallet=new Map((balances||[]).map(row=>[String(row.wallet_id),row]));
-        const total=usdWallets.reduce((sum,wallet)=>{
+        const total=usdtWallets.reduce((sum,wallet)=>{
           const row=balanceByWallet.get(String(wallet.id));
-          return sum+Number(row?.balance??row?.available_balance??row?.total_balance??0);
+          return sum+Number(row?.balance??0);
         },0);
-        balance.textContent=Number.isFinite(total)?`$${total.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`:'—';
-        balance.title='Combined USD and USDT wallet balance.';
+        balance.textContent=Number.isFinite(total)?`USDT ${total.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:8})}`:'USDT —';
+        balance.title='Trading orders debit this USDT wallet only.';
       }catch(error){
         name.textContent='Account';
-        balance.textContent='—';
+        balance.textContent='USDT —';
         balance.title=`Account information unavailable: ${error.message||String(error)}`;
       }
     }
@@ -689,6 +688,7 @@
         return symbolMap[asset.symbol]||`COINBASE:${asset.symbol}USD`;
       }
       if(asset.type==='forex')return `FX:${asset.symbol}`;
+      if(asset.type==='etf')return `AMEX:${asset.symbol}`;
       return `NASDAQ:${asset.symbol}`;
     }
     function renderAssetDetailChart(){
