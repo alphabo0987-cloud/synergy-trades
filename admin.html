@@ -29,13 +29,14 @@ body.dark-mode{--page:#101827;--panel:#1b293c;--ink:#eef4fa;--muted:#94a3b8;back
 <main class="wrap hidden" id="adminApp">
  <div class="page-heading"><div><h1>Administration</h1><p>Manage accounts and review wallet activity.</p></div><div class="status" id="lastUpdated">Not yet refreshed</div></div>
  <div class="stats"><div class="stat"><div class="stat-label">Registered profiles</div><div class="stat-value" id="statUsers">—</div><div class="stat-note">Registered customer profiles</div></div><div class="stat"><div class="stat-label">USD Wallet Accounts</div><div class="stat-value" id="statWallets">—</div><div class="stat-note">USD wallets across customers</div></div><div class="stat"><div class="stat-label">Ledger entries</div><div class="stat-value" id="statTransactions">—</div><div class="stat-note">Total wallet transactions</div></div><div class="stat"><div class="stat-label">Supported currencies</div><div class="stat-value">4</div><div class="stat-note">USD · USDT · EUR · GBP</div></div></div>
- <nav class="tabs"><button class="tab active" data-tab="users">Users</button><button class="tab" data-tab="wallets">Wallets</button><button class="tab" data-tab="transactions">Transactions</button><button class="tab" data-tab="deposits">Deposits</button><button class="tab" data-tab="withdrawals">Withdrawals</button><button class="tab" data-tab="adjust">Balance adjustment</button></nav>
+ <nav class="tabs"><button class="tab active" data-tab="users">Users</button><button class="tab" data-tab="wallets">Wallets</button><button class="tab" data-tab="transactions">Transactions</button><button class="tab" data-tab="deposits">Deposits</button><button class="tab" data-tab="withdrawals">Withdrawals</button><button class="tab" data-tab="adjust">Balance adjustment</button><button class="tab" data-tab="profit">Profit management</button></nav>
  <section class="section active" id="section-users"><div class="panel"><div class="panel-head"><div><h2>User accounts</h2><div class="panel-sub">Profile records available under the current admin permissions.</div></div><div class="toolbar"><input class="field" id="userSearch" placeholder="Search name or user ID"><button class="btn" id="refreshUsers">Refresh</button></div></div><div class="table-wrap"><table><thead><tr><th>User</th><th>Name</th><th>Account status</th><th>Verification</th><th>Created</th></tr></thead><tbody id="usersBody"><tr><td colspan="5" class="empty">Loading users…</td></tr></tbody></table></div><div class="feedback" id="usersFeedback"></div></div></section>
  <section class="section" id="section-wallets"><div class="panel"><div class="panel-head"><div><h2>Wallet accounts</h2><div class="panel-sub">Wallet identity and computed balance from the ledger view.</div></div><div class="toolbar"><input class="field" id="walletSearch" placeholder="Search customer, user ID or currency"><button class="btn" id="refreshWallets">Refresh</button></div></div><div class="table-wrap"><table><thead><tr><th>Wallet ID</th><th>User ID</th><th>Customer name</th><th>Customer email</th><th>Currency</th><th>Balance</th><th>Created</th><th>Action</th></tr></thead><tbody id="walletsBody"><tr><td colspan="8" class="empty">Loading wallets…</td></tr></tbody></table></div><div class="feedback" id="walletsFeedback"></div></div></section>
  <section class="section" id="section-transactions"><div class="panel"><div class="panel-head"><div><h2>Wallet ledger</h2><div class="panel-sub">Read-only transaction audit history.</div></div><div class="toolbar"><input class="field" id="transactionSearch" placeholder="Search user, type or wallet"><button class="btn" id="refreshTransactions">Refresh</button></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>User ID</th><th>Wallet ID</th><th>Type</th><th>Direction</th><th>Amount</th><th>Description</th><th>Created by</th></tr></thead><tbody id="transactionsBody"><tr><td colspan="8" class="empty">Loading transactions…</td></tr></tbody></table></div><div class="feedback" id="transactionsFeedback"></div></div></section>
- <section class="section" id="section-deposits"><div class="panel"><div class="panel-head"><div><h2>Crypto deposits</h2><div class="panel-sub">Verify on-chain payments and obtain a protected live USDT conversion quote.</div></div><div class="toolbar"><button class="btn" id="refreshDeposits">Refresh deposits</button></div></div><div class="notice">A live USDT quote can be requested for a pending deposit and does not credit an account. Blockchain verification is still required before approval. Only the protected quote-based approval action can credit the selected account; never use manual rates or the old direct approval action.</div><div class="deposit-review-panel"><div class="deposit-review-toolbar"><h3>Deposit review</h3><span class="deposit-review-count" id="depositReviewCount">Loading deposits…</span></div><div id="depositsBody"></div></div><div class="feedback" id="depositsFeedback" role="status"></div></div></section>
+ <section class="section" id="section-deposits"><div class="panel"><div class="panel-head"><div><h2>Crypto deposits</h2><div class="panel-sub">Review payment details and manually credit the customer's shared USD balance.</div></div><div class="toolbar"><button class="btn" id="refreshDeposits">Refresh deposits</button></div></div><div class="notice">Review the submitted payment details manually. ACCEPT records the exact USD amount you enter in the customer's shared USD wallet and confirms the deposit only after the credit succeeds. REJECT does not change the customer's balance.</div><div class="deposit-review-panel"><div class="deposit-review-toolbar"><h3>Deposit review</h3><span class="deposit-review-count" id="depositReviewCount">Loading deposits…</span></div><div id="depositsBody"></div></div><div class="feedback" id="depositsFeedback" role="status"></div></div></section>
  <section class="section" id="section-withdrawals"><div class="panel"><div class="panel-head"><div><h2>Withdrawal requests</h2><div class="panel-sub">Review pending withdrawals. Rejecting a request refunds the debited amount to its source account.</div></div><div class="toolbar"><button class="btn" id="refreshWithdrawals">Refresh withdrawals</button></div></div><div class="table-wrap"><table><thead><tr><th>Submitted</th><th>ID</th><th>User ID</th><th>Account / Method</th><th>Amount</th><th>Destination</th><th>Status</th><th>Action</th></tr></thead><tbody id="withdrawalsBody"><tr><td colspan="8" class="empty">Open Withdrawals and refresh to load pending requests.</td></tr></tbody></table></div><div class="feedback" id="withdrawalsFeedback" role="status"></div></div></section>
  <section class="section" id="section-adjust"><div class="grid-two"><div class="panel"><div class="panel-head"><div><h2>Adjust wallet balance</h2><div class="panel-sub">This creates an auditable ledger entry; it does not represent a customer deposit.</div></div></div><form id="adjustForm"><div class="form-grid"><div class="form-field full"><label for="adjustWallet">Wallet</label><select id="adjustWallet" required><option value="">Load wallets first…</option></select></div><div class="form-field"><label for="adjustDirection">Adjustment type</label><select id="adjustDirection" required><option value="credit">Credit</option><option value="debit">Debit</option></select></div><div class="form-field"><label for="adjustAmount">Amount</label><input class="field" id="adjustAmount" type="number" min="0.00000001" step="0.00000001" placeholder="0.00" required></div><div class="form-field full"><label for="adjustReason">Reason (required for audit)</label><textarea id="adjustReason" maxlength="500" required placeholder="Explain why this adjustment is required"></textarea></div></div><button class="btn" style="margin-top:15px" id="submitAdjustment" type="submit">Submit adjustment</button><div class="feedback" id="adjustFeedback" role="status"></div></form></div><div class="panel"><h2>Important safeguards</h2><div class="notice">Adjustments are submitted through the database function <strong>admin_adjust_wallet</strong>. The function must validate the active admin role, record the adjustment in the ledger and reject overdrafts.</div><div class="notice">Never use this adjustment form to mark an unverified bank transfer or blockchain payment as received. Deposit confirmation needs its own provider or on-chain verification workflow.</div><div class="notice">The browser uses the public Supabase anon key and the signed-in user's session. A service-role key must never be placed in this page.</div></div></div></section>
+ <section class="section" id="section-profit"><div class="grid-two"><div class="panel"><div class="panel-head"><div><h2>Profit management</h2><div class="panel-sub">Record audited profit adjustments separately while applying each change once to the shared USD wallet.</div></div></div><form id="profitForm"><div class="form-grid"><div class="form-field full"><label for="profitUser">Customer</label><select id="profitUser" required><option value="">Load customers first…</option></select></div><div class="form-field"><label for="profitDirection">Adjustment</label><select id="profitDirection" required><option value="credit">Add profit</option><option value="debit">Reduce profit</option></select></div><div class="form-field"><label for="profitAmount">USD amount</label><input class="field" id="profitAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div><div class="form-field full"><label for="profitReason">Reason (required for audit)</label><textarea id="profitReason" maxlength="500" required placeholder="Explain the profit adjustment"></textarea></div></div><button class="btn" style="margin-top:15px" id="submitProfit" type="submit">Submit profit adjustment</button><div class="feedback" id="profitFeedback" role="status"></div></form></div><div class="panel"><h2>How profit adjustments work</h2><div class="notice">Each adjustment is recorded in the profit audit ledger and a matching credit or debit is applied to the customer's shared USD wallet in the same database transaction.</div><div class="notice">Profit is reported separately from spendable funds. Adding profit does not add a second amount to Portfolio Total; reducing profit is rejected if the shared USD wallet does not have enough available ledger balance.</div></div></div></section>
 </main>
 <div class="login-state" id="gate"><h2>Checking administrator access</h2><p class="muted" id="gateMessage">Please wait…</p><p><a href="admin-login.html">Go to sign in</a></p></div>
 <div class="evidence-modal" id="depositEvidenceModal" role="dialog" aria-modal="true" aria-labelledby="depositEvidenceTitle" hidden>
@@ -48,7 +49,7 @@ body.dark-mode{--page:#101827;--panel:#1b293c;--ink:#eef4fa;--muted:#94a3b8;back
 const SUPABASE_URL='https://cebzqvaxyzjprnjnoaba.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_qD5tl1S_gvHe_ETKDNpc4Q_ENszeew6';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-let currentUser=null,profiles=[],wallets=[],usdWallets=[],walletOwnerProfiles=[],transactions=[],balancesByWallet=new Map(),pendingDeposits=[],verifiedDeposits=new Map(),depositQuotes=new Map(),depositVerificationFailures=new Map(),depositQuoteFailures=new Map(),evidencePreviewUrl=null;
+let currentUser=null,profiles=[],wallets=[],usdWallets=[],walletOwnerProfiles=[],transactions=[],balancesByWallet=new Map(),pendingDeposits=[],evidencePreviewUrl=null;
 const $=id=>document.getElementById(id);
 const val=(obj,keys)=>{for(const k of keys){if(obj&&obj[k]!==undefined&&obj[k]!==null&&obj[k]!=='')return obj[k]}return '—'};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -88,7 +89,8 @@ function startAdminIdleTimeout(){
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)resetIdleTimer();});
  resetIdleTimer();
 }
-async function loadUsers(){const body=$('usersBody');body.innerHTML='<tr><td colspan="5" class="empty">Loading…</td></tr>';const [profilesResult,countResult]=await Promise.all([db.from('profiles').select('*').order('created_at',{ascending:false}).limit(500),db.from('profiles').select('*',{count:'exact',head:true})]);const {data,error}=profilesResult;if(error){body.innerHTML=`<tr><td colspan="5" class="empty">${esc(error.message)}</td></tr>`;feedback('usersFeedback','Could not load profiles. Check the profiles SELECT policy.','error');return;}profiles=data||[];if(countResult.error){$('statUsers').textContent='Unavailable';console.error('Registered profile count error:',countResult.error);feedback('usersFeedback','Profiles loaded, but the exact registered-profile count is unavailable.','error');}else{$('statUsers').textContent=Number.isFinite(countResult.count)?countResult.count:'Unavailable';}renderUsers();renderWallets();fillWalletSelect();feedback('usersFeedback',`${profiles.length} profile record(s) loaded.`);}
+async function loadUsers(){const body=$('usersBody');body.innerHTML='<tr><td colspan="5" class="empty">Loading…</td></tr>';const [profilesResult,countResult]=await Promise.all([db.from('profiles').select('*').order('created_at',{ascending:false}).limit(500),db.from('profiles').select('*',{count:'exact',head:true})]);const {data,error}=profilesResult;if(error){body.innerHTML=`<tr><td colspan="5" class="empty">${esc(error.message)}</td></tr>`;feedback('usersFeedback','Could not load profiles. Check the profiles SELECT policy.','error');return;}profiles=data||[];if(countResult.error){$('statUsers').textContent='Unavailable';console.error('Registered profile count error:',countResult.error);feedback('usersFeedback','Profiles loaded, but the exact registered-profile count is unavailable.','error');}else{$('statUsers').textContent=Number.isFinite(countResult.count)?countResult.count:'Unavailable';}renderUsers();renderWallets();fillWalletSelect();fillProfitUserSelect();feedback('usersFeedback',`${profiles.length} profile record(s) loaded.`);}
+function fillProfitUserSelect(){const select=$('profitUser');if(!select)return;const selected=select.value;select.innerHTML='<option value="">Choose a customer…</option>'+profiles.map(profile=>{const fullName=val(profile,['full_name','name','display_name']);const composedName=[profile.first_name,profile.last_name].filter(Boolean).join(' ').trim();const name=fullName!=='—'?fullName:(composedName||'Customer');const email=val(profile,['email','email_address']);return `<option value="${esc(profile.id)}">${esc(name)} · ${esc(email)} · ${esc(profile.id)}</option>`}).join('');if(selected&&profiles.some(profile=>String(profile.id)===selected))select.value=selected;}
 function renderUsers(){const q=$('userSearch').value.trim().toLowerCase();const rows=profiles.filter(p=>JSON.stringify(p).toLowerCase().includes(q));$('usersBody').innerHTML=rows.map(p=>{const uid=val(p,['id','user_id']);return `<tr><td class="user-id">${esc(uid)}</td><td>${esc(val(p,['full_name','name','display_name','first_name']))}</td><td><span class="pill">${esc(val(p,['account_status','status']))}</span></td><td>${esc(val(p,['verification_status','kyc_status']))}</td><td>${esc(dateText(val(p,['created_at'])))}</td></tr>`}).join('')||'<tr><td colspan="5" class="empty">No matching profiles.</td></tr>';}
 async function loadWallets(){const body=$('walletsBody');body.innerHTML='<tr><td colspan="8" class="empty">Loading…</td></tr>';const [w,b,usdCount]=await Promise.all([db.from('wallets').select('*').order('currency_code').limit(1000),db.from('wallet_balances').select('*').limit(2000),db.from('wallets').select('*',{count:'exact',head:true}).ilike('currency_code','USD')]);if(w.error){body.innerHTML=`<tr><td colspan="8" class="empty">${esc(w.error.message)}</td></tr>`;feedback('walletsFeedback','Could not load wallets.','error');return;}wallets=w.data||[];const ownerIds=[...new Set(wallets.map(wallet=>wallet.user_id).filter(Boolean).map(String))];const ownerProfileErrors=await loadWalletOwnerProfiles(ownerIds);const balances=b.error?[]:(b.data||[]);const byId=new Map(balances.map(x=>[String(val(x,['wallet_id','id'])),x]));balancesByWallet=byId;if(usdCount.error){$('statWallets').textContent='Unavailable';console.error('USD wallet count error:',usdCount.error);}else{$('statWallets').textContent=Number.isFinite(usdCount.count)?usdCount.count:'Unavailable';}renderWallets(byId);fillWalletSelect(byId);renderTransactions();const messages=[b.error?'Wallets loaded; balance view unavailable: '+b.error.message:`${wallets.length} wallet(s) loaded.`];if(ownerProfileErrors.length)messages.push('Some wallet owner profiles could not be loaded; unmatched wallets are shown as Unknown customer.');feedback('walletsFeedback',messages.join(' '),b.error||ownerProfileErrors.length?'error':'');}
 async function loadWalletOwnerProfiles(userIds){walletOwnerProfiles=[];const batches=[];for(let i=0;i<userIds.length;i+=100)batches.push(userIds.slice(i,i+100));const results=await Promise.all(batches.map(ids=>db.from('profiles').select('*').in('id',ids)));walletOwnerProfiles=results.flatMap(result=>result.data||[]);const errors=results.map(result=>result.error).filter(Boolean);if(errors.length)console.error('Wallet owner profile load errors:',errors);return errors;}
@@ -115,10 +117,6 @@ async function loadDeposits(){
  const {data,error}=await db.from('deposits').select('id,user_id,currency,network,amount,status,tx_ref,created_at,evidence_path,destination_account').in('status',['pending','confirmed','rejected']).order('created_at',{ascending:false}).limit(300);
  if(error){body.innerHTML=`<div class="deposit-empty"><strong>Could not load deposits</strong>${esc(error.message)}</div>`;feedback('depositsFeedback','Could not load deposits. Admin deposit-read permission may be missing.','error');return;}
  pendingDeposits=data||[];
- verifiedDeposits=new Map();
- depositQuotes=new Map();
- depositVerificationFailures=new Map();
- depositQuoteFailures=new Map();
  if(pendingDeposits.length){
   const ownerIds=[...new Set(pendingDeposits.map(deposit=>deposit.user_id).filter(Boolean).map(String))];
   if(ownerIds.length){
@@ -132,13 +130,7 @@ async function loadDeposits(){
    }
   }
  }
- if(pendingDeposits.length){
-  const ids=pendingDeposits.map(d=>d.id);
-  const {data:evidence,error:evidenceError}=await db.from('deposit_verifications').select('deposit_id,network,tx_ref,receiving_address,received_amount,confirmations,block_number,token_contract,verified_at,verified_by,consumed_at').in('deposit_id',ids).is('consumed_at',null);
-  if(evidenceError){body.innerHTML=`<div class="deposit-empty"><strong>Could not load verification status</strong>${esc(evidenceError.message)}</div>`;feedback('depositsFeedback','Could not load verification status. Check administrator read access to deposit verification evidence.','error');return;}
-  for(const item of (evidence||[])) verifiedDeposits.set(item.deposit_id,item);
- }
- renderDeposits();feedback('depositsFeedback',`${pendingDeposits.length} pending deposit(s) loaded; ${verifiedDeposits.size} verified and awaiting approval.`);
+ renderDeposits();feedback('depositsFeedback',`${pendingDeposits.length} deposit(s) loaded.`);
 }
 function renderDeposits(){
  const body=$('depositsBody');
@@ -163,34 +155,16 @@ function renderDeposits(){
  }).join('');
 }
 function renderDepositCard(d){
- const verified=verifiedDeposits.get(d.id);
- const quote=depositQuotes.get(d.id);
  const owner=depositOwner(d);
  const status=String(d.status||'pending').toLowerCase();
  const destinationLabel=({trading:'Trading Balance',holding:'Holding Balance',staking:'Staking Balance'})[d.destination_account]||'Trading Balance';
- const blockchainState=verified?'Verified':depositVerificationFailures.has(d.id)?'Failed':'Pending';
- const quoteExpired=quote&&(quote.status==='expired'||quote.expired===true||quote.consumed===true);
- const quoteState=quoteExpired?'Expired':quote?'Ready':depositQuoteFailures.has(d.id)?'Failed':'Not created';
  const approvalState=status==='confirmed'?'Approved':status==='rejected'?'Rejected':'Awaiting approval';
- const blockchainClass=verified?'verified':depositVerificationFailures.has(d.id)?'failed':'pending';
- const quoteClass=quoteExpired?'failed':quote?'ready':depositQuoteFailures.has(d.id)?'failed':'pending';
  const approvalClass=approvalState==='Approved'?'approved':approvalState==='Rejected'?'rejected':'awaiting';
- const creditAmount=quote?.estimated_usdt_credit!=null?money(quote.estimated_usdt_credit,'USDT'):'—';
- const conversionRate=quote?.conversion_rate!=null?esc(money(quote.conversion_rate,'USDT')):'—';
- const quoteSource=quote?.price_source?esc(quote.price_source):'—';
- const quoteUpdated=quote?.provider_updated_at?esc(dateText(quote.provider_updated_at)):'—';
  let actions='';
  if(status==='pending'){
-  actions=`${d.evidence_path?`<button class="btn small-btn" type="button" data-view-deposit-evidence="${esc(d.id)}">View payment image</button>`:''}<button class="btn small-btn secondary" type="button" data-verify-deposit="${esc(d.id)}" ${verified?'disabled':''}>${verified?'Blockchain verified':'Verify on-chain'}</button>`;
-  if(!quote){
-   actions+=`<button class="btn small-btn" type="button" data-create-quote="${esc(d.id)}">Get live USDT quote</button>`;
-  }
-  if(quote&&!quoteExpired&&verified){
-   actions+=`<div class="deposit-admin-note"><label for="approve-note-${esc(d.id)}">Admin approval note</label><input class="field" id="approve-note-${esc(d.id)}" maxlength="500" placeholder="Optional approval note"></div><button class="btn small-btn" type="button" style="text-align:center" data-approve-quote="${esc(d.id)}">APPROVE &amp; CREDIT ACCOUNT</button>`;
-  }
-  actions+=`<div class="deposit-admin-note"><label for="reject-note-${esc(d.id)}">Admin rejection reason</label><input class="field" id="reject-note-${esc(d.id)}" maxlength="500" placeholder="Required to reject"></div><button class="btn small-btn danger deposit-reject-button" type="button" style="color:#fff;text-align:center" aria-label="REJECT DEPOSIT" data-reject-deposit="${esc(d.id)}">REJECT DEPOSIT</button>`;
+  actions=`${d.evidence_path?`<button class="btn small-btn" type="button" data-view-deposit-evidence="${esc(d.id)}">View payment image</button>`:''}<div class="deposit-admin-note"><label for="accept-amount-${esc(d.id)}">Manual USD amount to credit</label><input class="field" id="accept-amount-${esc(d.id)}" type="number" min="0.01" step="0.01" placeholder="0.00"></div><div class="deposit-admin-note"><label for="accept-note-${esc(d.id)}">Admin note (required)</label><input class="field" id="accept-note-${esc(d.id)}" maxlength="500" placeholder="Reason for manual approval"></div><button class="btn small-btn" type="button" style="text-align:center" data-accept-deposit="${esc(d.id)}">ACCEPT</button><div class="deposit-admin-note"><label for="reject-note-${esc(d.id)}">Admin rejection reason</label><input class="field" id="reject-note-${esc(d.id)}" maxlength="500" placeholder="Required to reject"></div><button class="btn small-btn danger deposit-reject-button" type="button" style="color:#fff;text-align:center" aria-label="REJECT DEPOSIT" data-reject-deposit="${esc(d.id)}">REJECT DEPOSIT</button>`;
  }
- return `<article class="deposit-review-card"><div class="deposit-card-head"><div class="deposit-card-customer"><strong>${esc(owner.name)}</strong><span>${esc(owner.email)}</span></div><span class="deposit-status ${esc(status)}">${esc(status)}</span></div><div class="deposit-card-summary"><div class="deposit-data"><span class="deposit-data-label">Deposit amount</span><span class="deposit-data-value deposit-amount-value">${esc(money(d.amount,d.currency))}</span></div><div class="deposit-data"><span class="deposit-data-label">Blockchain network</span><span class="deposit-data-value">${esc(d.network||'—')}</span></div><div class="deposit-data"><span class="deposit-data-label">Destination account</span><span class="deposit-data-value">${esc(destinationLabel)}</span></div><div class="deposit-data"><span class="deposit-data-label">Submitted</span><span class="deposit-data-value">${esc(dateText(d.created_at))}</span></div></div><div class="deposit-verification"><p class="deposit-verification-title">Verification progress</p><div class="deposit-progress"><div class="deposit-progress-step"><span class="deposit-progress-name">Blockchain verification</span><span class="deposit-progress-state ${blockchainClass}">${esc(blockchainState)}${verified?` · ${esc(String(verified.confirmations))} confirmations`:''}</span></div><div class="deposit-progress-step"><span class="deposit-progress-name">USDT conversion quote</span><span class="deposit-progress-state ${quoteClass}">${esc(quoteState)}</span></div><div class="deposit-progress-step"><span class="deposit-progress-name">Admin approval</span><span class="deposit-progress-state ${approvalClass}">${esc(approvalState)}</span></div></div></div><div class="deposit-credit"><div class="deposit-credit-main"><span>Amount to credit</span><strong>${esc(creditAmount)}</strong></div><div class="deposit-credit-meta">Rate: ${conversionRate} per ${esc(d.currency)}<br>Source: ${quoteSource}<br>Updated: ${quoteUpdated}</div></div><div class="deposit-data" style="margin-top:12px"><span class="deposit-data-label">Transaction hash</span><div class="deposit-hash-row"><span class="deposit-data-value deposit-hash-value">${esc(d.tx_ref||'—')}</span>${d.tx_ref?`<button class="btn secondary copy-deposit-hash" type="button" data-copy-deposit-hash="${esc(d.tx_ref)}">Copy</button>`:''}</div></div><div class="deposit-card-actions">${actions}</div></article>`;
+ return `<article class="deposit-review-card"><div class="deposit-card-head"><div class="deposit-card-customer"><strong>${esc(owner.name)}</strong><span>${esc(owner.email)}</span></div><span class="deposit-status ${esc(status)}">${esc(status)}</span></div><div class="deposit-card-summary"><div class="deposit-data"><span class="deposit-data-label">Deposit amount</span><span class="deposit-data-value deposit-amount-value">${esc(money(d.amount,d.currency))}</span></div><div class="deposit-data"><span class="deposit-data-label">Blockchain network</span><span class="deposit-data-value">${esc(d.network||'—')}</span></div><div class="deposit-data"><span class="deposit-data-label">Destination account</span><span class="deposit-data-value">${esc(destinationLabel)}</span></div><div class="deposit-data"><span class="deposit-data-label">Submitted</span><span class="deposit-data-value">${esc(dateText(d.created_at))}</span></div></div><div class="deposit-verification"><p class="deposit-verification-title">Admin decision</p><div class="deposit-progress"><div class="deposit-progress-step"><span class="deposit-progress-name">Status</span><span class="deposit-progress-state ${approvalClass}">${esc(approvalState)}</span></div></div></div><div class="deposit-data" style="margin-top:12px"><span class="deposit-data-label">Transaction hash</span><div class="deposit-hash-row"><span class="deposit-data-value deposit-hash-value">${esc(d.tx_ref||'—')}</span>${d.tx_ref?`<button class="btn secondary copy-deposit-hash" type="button" data-copy-deposit-hash="${esc(d.tx_ref)}">Copy</button>`:''}</div></div><div class="deposit-card-actions">${actions}</div></article>`;
 }
 async function viewDepositEvidence(depositId,button){
  const deposit=pendingDeposits.find(item=>item.id===depositId);
@@ -217,50 +191,32 @@ function closeDepositEvidence(){
  if(evidencePreviewUrl)URL.revokeObjectURL(evidencePreviewUrl);
  evidencePreviewUrl=null;
 }
-async function verifyDeposit(depositId,button){
- button.disabled=true;button.textContent='Verifying…';feedback('depositsFeedback','Checking transaction against the blockchain…');
- try{
-  const {data,error}=await db.functions.invoke('admin-verify-crypto-deposit',{body:{deposit_id:depositId}});
-  if(error)throw error;
-  if(!data?.success||data.verification_status!=='verified')throw new Error(data?.message||data?.verification_status||'Transaction was not verified.');
-  verifiedDeposits.set(depositId,{confirmations:data.confirmations});renderDeposits();  feedback('depositsFeedback','Blockchain verification succeeded. Evidence saved. No account has been credited yet.','success');
- }catch(err){depositVerificationFailures.set(depositId,true);feedback('depositsFeedback',err.message||'Verification failed. No wallet was credited.','error');button.disabled=false;button.textContent='Verify on-chain';renderDeposits();}
-}
-async function createDepositQuote(depositId,button){
+async function acceptDepositManualUsd(depositId,button){
  const deposit=pendingDeposits.find(d=>d.id===depositId);
- if(!deposit||deposit.status!=='pending'){
-  feedback('depositsFeedback','Only a pending deposit can receive a live price quote.','error');return;
- }
- if(!confirm(`Fetch and save the current ${String(deposit.currency).toUpperCase()} to USDT price quote for deposit ${depositId}? This will not credit a wallet.`))return;
- button.disabled=true;button.textContent='Fetching live quote…';feedback('depositsFeedback','Fetching live price and saving the protected quote…');
- try{
-  const {data,error}=await db.functions.invoke('admin-create-deposit-quote',{body:{deposit_id:depositId}});
-  if(error)throw error;
-  if(!data?.success||!data?.quote_id)throw new Error(data?.error||'The quote was not saved.');
-  depositQuotes.set(depositId,data);renderDeposits();
-  feedback('depositsFeedback',`Live quote saved: ${money(data.estimated_usdt_credit,'USDT')} estimated. No account has been credited.`,'success');
- }catch(err){depositQuoteFailures.set(depositId,true);feedback('depositsFeedback',err.message||'Could not create live quote. No account was credited.','error');button.disabled=false;button.textContent='Get live USDT quote';renderDeposits();}
-}
-async function approveDepositFromQuote(depositId,button){
- const deposit=pendingDeposits.find(d=>d.id===depositId);
- const quote=depositQuotes.get(depositId);
  const destinationLabel=({trading:'Trading Balance',holding:'Holding Balance',staking:'Staking Balance'})[deposit?.destination_account]||'Trading Balance';
- const note=$('approve-note-'+depositId)?.value.trim()||null;
- if(!deposit||!verifiedDeposits.has(depositId)||!quote?.quote_id){feedback('depositsFeedback','A verified deposit and saved live quote are required.','error');return;}
- if(!confirm(`Approve deposit ${depositId} using its saved live quote and credit the calculated USDT amount to ${destinationLabel}?`))return;
- button.disabled=true;button.textContent='Approving…';feedback('depositsFeedback','Submitting quote-based approval…');
+ const amount=Number($('accept-amount-'+depositId)?.value);
+ const note=$('accept-note-'+depositId)?.value.trim();
+ if(!deposit||deposit.status!=='pending'){feedback('depositsFeedback','Only a pending deposit can be accepted.','error');return;}
+ if(!Number.isFinite(amount)||amount<=0||Number(amount.toFixed(2))!==amount){feedback('depositsFeedback','Enter a positive USD amount with at most two decimal places.','error');return;}
+ if(!note){feedback('depositsFeedback','Enter an admin note before accepting this deposit.','error');return;}
+ if(note.length>500){feedback('depositsFeedback','Admin note must be 500 characters or fewer.','error');return;}
+ if(!button.dataset.idempotencyKey)button.dataset.idempotencyKey=crypto.randomUUID();
+ if(!confirm(`Accept deposit ${depositId} and credit ${money(amount,'USD')} to the customer's shared USD balance for ${destinationLabel}?
+
+Admin note: ${note}`))return;
+ button.disabled=true;button.textContent='Accepting…';feedback('depositsFeedback','Submitting manual USD deposit acceptance…');
  try{
-  const {data,error}=await db.rpc('admin_approve_crypto_deposit_from_quote',{
+  const {data,error}=await db.rpc('admin_accept_deposit_manual_usd',{
    p_deposit_id:depositId,
-   p_quote_id:quote.quote_id,
+   p_usd_amount:amount,
    p_admin_note:note,
-   p_idempotency_key:crypto.randomUUID()
+   p_idempotency_key:button.dataset.idempotencyKey
   });
   if(error)throw error;
-  if(!data?.success)throw new Error(data?.message||'The database did not confirm approval.');
-  feedback('depositsFeedback',`Deposit approved. ${money(data.credited_amount,'USDT')} credited to ${destinationLabel}. New account balance: ${money(data.new_balance,'USDT')}.`,'success');
+  if(!data?.success||data.status!=='confirmed')throw new Error(data?.message||'The database did not confirm deposit acceptance.');
+  feedback('depositsFeedback',`${data.message||'Deposit accepted.'} ${money(data.credited_amount,'USD')} credited to the customer's shared USD balance.`, 'success');
   await Promise.all([loadDeposits(),loadWallets(),loadTransactions()]);
- }catch(err){feedback('depositsFeedback',err.message||'Approval failed. No success was assumed.','error');button.disabled=false;button.textContent='APPROVE & CREDIT ACCOUNT';}
+ }catch(err){feedback('depositsFeedback',err.message||'Deposit acceptance failed. No success was assumed.','error');button.disabled=false;button.textContent='ACCEPT';}
 }
 async function rejectDeposit(depositId,button){
  const note=$('reject-note-'+depositId)?.value.trim();
@@ -302,7 +258,52 @@ $('refreshWithdrawals').addEventListener('click',loadWithdrawals);
 $('withdrawalsBody').addEventListener('click',e=>{const a=e.target.closest('[data-w-approve]');if(a&&!a.disabled){reviewWithdrawal(a.dataset.wApprove,'approved',a);return;}const r=e.target.closest('[data-w-reject]');if(r&&!r.disabled)reviewWithdrawal(r.dataset.wReject,'rejected',r);});
 $('userSearch').addEventListener('input',renderUsers);$('walletSearch').addEventListener('input',()=>renderWallets());$('transactionSearch').addEventListener('input',renderTransactions);
 $('refreshUsers').addEventListener('click',loadUsers);$('refreshWallets').addEventListener('click',loadWallets);$('refreshTransactions').addEventListener('click',loadTransactions);$('refreshDeposits').addEventListener('click',loadDeposits);
-$('depositsBody').addEventListener('click',async e=>{const copy=e.target.closest('[data-copy-deposit-hash]');if(copy){const hash=copy.dataset.copyDepositHash;try{await navigator.clipboard.writeText(hash);copy.textContent='Copied';setTimeout(()=>{copy.textContent='Copy';},1200);}catch(err){feedback('depositsFeedback','Could not copy transaction hash. Select the hash manually.','error');}return;}const evidence=e.target.closest('[data-view-deposit-evidence]');if(evidence&&!evidence.disabled){viewDepositEvidence(evidence.dataset.viewDepositEvidence,evidence);return;}const verify=e.target.closest('[data-verify-deposit]');if(verify&&!verify.disabled){verifyDeposit(verify.dataset.verifyDeposit,verify);return;}const quote=e.target.closest('[data-create-quote]');if(quote&&!quote.disabled){createDepositQuote(quote.dataset.createQuote,quote);return;}const approve=e.target.closest('[data-approve-quote]');if(approve&&!approve.disabled){approveDepositFromQuote(approve.dataset.approveQuote,approve);return;}const reject=e.target.closest('[data-reject-deposit]');if(reject)rejectDeposit(reject.dataset.rejectDeposit,reject);});
+$('depositsBody').addEventListener('click',async e=>{const copy=e.target.closest('[data-copy-deposit-hash]');if(copy){const hash=copy.dataset.copyDepositHash;try{await navigator.clipboard.writeText(hash);copy.textContent='Copied';setTimeout(()=>{copy.textContent='Copy';},1200);}catch(err){feedback('depositsFeedback','Could not copy transaction hash. Select the hash manually.','error');}return;}const evidence=e.target.closest('[data-view-deposit-evidence]');if(evidence&&!evidence.disabled){viewDepositEvidence(evidence.dataset.viewDepositEvidence,evidence);return;}const accept=e.target.closest('[data-accept-deposit]');if(accept&&!accept.disabled){acceptDepositManualUsd(accept.dataset.acceptDeposit,accept);return;}const reject=e.target.closest('[data-reject-deposit]');if(reject)rejectDeposit(reject.dataset.rejectDeposit,reject);});
+$('profitForm').addEventListener('input',()=>{delete $('submitProfit').dataset.idempotencyKey;});
+$('profitForm').addEventListener('change',()=>{delete $('submitProfit').dataset.idempotencyKey;});
+$('profitForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const userId=$('profitUser').value;
+ const direction=$('profitDirection').value;
+ const amount=Number($('profitAmount').value);
+ const reason=$('profitReason').value.trim();
+ const button=$('submitProfit');
+ if(!userId||!['credit','debit'].includes(direction)||!Number.isFinite(amount)||amount<=0||Number(amount.toFixed(2))!==amount||!reason||reason.length>500){
+  feedback('profitFeedback','Choose a customer and valid adjustment, enter a positive USD amount with at most two decimal places, and provide a reason.','error');
+  return;
+ }
+ const profile=profiles.find(item=>String(item.id)===userId);
+ const fullName=profile?val(profile,['full_name','name','display_name']):'—';
+ const composedName=profile?[profile.first_name,profile.last_name].filter(Boolean).join(' ').trim():'';
+ const customerName=fullName!=='—'?fullName:(composedName||userId);
+ if(!confirm(`${direction==='credit'?'Add':'Reduce'} profit by ${money(amount,'USD')} for ${customerName}?\n\nReason: ${reason}`))return;
+ if(!button.dataset.idempotencyKey)button.dataset.idempotencyKey=crypto.randomUUID();
+ const formFields=$('profitForm').querySelectorAll('input,select,textarea');
+ formFields.forEach(field=>{field.disabled=true;});
+ button.disabled=true;
+ feedback('profitFeedback','Submitting audited profit adjustment…');
+ try{
+  const {data,error}=await db.rpc('admin_adjust_customer_profit',{
+   p_user_id:userId,
+   p_direction:direction,
+   p_amount:amount,
+   p_reason:reason,
+   p_idempotency_key:button.dataset.idempotencyKey
+  });
+  if(error)throw error;
+  if(!data?.success)throw new Error(data?.message||'The database did not confirm the profit adjustment.');
+  feedback('profitFeedback',`${data.message||'Profit adjustment recorded.'} Net recorded profit: ${money(data.net_profit,'USD')}.`,'success');
+  $('profitAmount').value='';
+  $('profitReason').value='';
+  delete button.dataset.idempotencyKey;
+  await Promise.all([loadWallets(),loadTransactions()]);
+ }catch(err){
+  feedback('profitFeedback',err.message||'Profit adjustment failed. No success was assumed.','error');
+ }finally{
+  formFields.forEach(field=>{field.disabled=false;});
+  button.disabled=false;
+ }
+});
 $('closeDepositEvidence').addEventListener('click',closeDepositEvidence);
 $('depositEvidenceModal').addEventListener('click',e=>{if(e.target===$('depositEvidenceModal'))closeDepositEvidence();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('depositEvidenceModal').hidden)closeDepositEvidence();});

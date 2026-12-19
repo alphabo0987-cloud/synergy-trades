@@ -1661,73 +1661,144 @@
       const summaryDataStatus = document.getElementById('summaryDataStatus');
       const usdFormatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
+      async function loadCustomerProfitSummary() {
+        try {
+          const profitRows = await fetchAllHistoryRows((from, to) => synergySupabase
+            .from('profit_adjustments')
+            .select('direction,amount,currency')
+            .eq('user_id', authenticatedUser.id)
+            .order('created_at', { ascending: false })
+            .order('id', { ascending: false })
+            .range(from, to));
+          const netProfit = profitRows.reduce((total, row) => {
+            const amount = Number(row.amount);
+            if (!Number.isFinite(amount) || amount <= 0 || row.currency !== 'USD') {
+              throw new Error('Invalid USD profit adjustment record returned by the server.');
+            }
+            if (row.direction === 'credit') return total + amount;
+            if (row.direction === 'debit') return total - amount;
+            throw new Error('Unknown profit adjustment direction returned by the server.');
+          }, 0);
+          summaryProfit.textContent = usdFormatter.format(netProfit);
+          return true;
+        } catch (error) {
+          console.error('Profit summary could not be loaded:', error);
+          summaryProfit.textContent = 'Unavailable';
+          return false;
+        }
+      }
+
       async function loadUserFinancialSummary() {
+        const profitSummaryPromise = loadCustomerProfitSummary();
         copyEligibilityUsdRates=null;
         copyEligibilityReady=false;
         copyEligibilityBalanceUsd=null;
         summaryDataStatus.classList.remove('is-error');
-        if (!walletDataReady) {
-          summaryDeposit.textContent = 'Unavailable';
-          renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : sharedUsdFormatter.format(sharedUsdBalance));
-          summaryDataStatus.textContent = 'Wallet balances could not be verified. Please refresh and try again.';
-          summaryDataStatus.classList.add('is-error');
-          return;
-        }
-        summaryDataStatus.textContent = 'Loading verified deposits and reference exchange rates…';
+        summaryDataStatus.textContent = 'Loading confirmed deposits and reference exchange rates…';
         summaryDeposit.textContent = '—';
         renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : sharedUsdFormatter.format(sharedUsdBalance));
-        try {
-          const [confirmedDeposits, fiatResponse, usdtResponse] = await Promise.all([
-            fetchAllHistoryRows((from, to) => synergySupabase.from('deposits')
-              .select('id,amount,currency')
-              .eq('user_id', authenticatedUser.id)
-              .eq('status', 'confirmed')
-              .order('created_at', { ascending: false })
-              .order('id', { ascending: false })
-              .range(from, to)),
-            fetch('https://api.frankfurter.dev/v2/rates?base=USD&quotes=EUR,GBP'),
-            fetch('https://coins.llama.fi/prices/current/coingecko:tether')
-          ]);
-          if (!fiatResponse.ok) throw new Error('Daily currency reference rates are temporarily unavailable.');
-          if (!usdtResponse.ok) throw new Error('USDT market pricing is temporarily unavailable.');
-          const [fiatData, usdtData] = await Promise.all([fiatResponse.json(), usdtResponse.json()]);
-          const rates = Object.fromEntries((Array.isArray(fiatData) ? fiatData : []).map(item => [String(item.quote || '').toUpperCase(), Number(item.rate)]));
-          const usdtPrice = usdtData && usdtData.coins && usdtData.coins['coingecko:tether'] && Number(usdtData.coins['coingecko:tether'].price);
-          if (!Number.isFinite(Number(rates.EUR)) || !Number.isFinite(Number(rates.GBP)) || !Number.isFinite(usdtPrice) || usdtPrice <= 0) {
-            throw new Error('One or more required currency prices were not returned. Summary values are withheld rather than estimated.');
+        const depositRowsPromise = fetchAllHistoryRows((from, to) => synergySupabase.from('deposits')
+          .select('id,amount,currency,credited_amount')
+          .eq('user_id', authenticatedUser.id)
+          .eq('status', 'confirmed')
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
+          .range(from, to))
+          .then(rows => ({ rows }), error => ({ error }));
+        const referenceRatesPromise = Promise.allSettled([
+          fetch('https://api.frankfurter.dev/v2/rates?base=USD&quotes=EUR,GBP')
+            .then(response => {
+              if (!response.ok) throw new Error('Daily currency reference rates are temporarily unavailable.');
+              return response.json();
+            }),
+          fetch('https://coins.llama.fi/prices/current/coingecko:tether')
+            .then(response => {
+              if (!response.ok) throw new Error('USDT market pricing is temporarily unavailable.');
+              return response.json();
+            })
+        ]);
+        const [depositResult, referenceRateResults] = await Promise.all([depositRowsPromise, referenceRatesPromise]);
+        const [fiatRateResult, usdtRateResult] = referenceRateResults;
+        const fiatData = fiatRateResult.status === 'fulfilled' ? fiatRateResult.value : null;
+        const usdtData = usdtRateResult.status === 'fulfilled' ? usdtRateResult.value : null;
+        if (fiatRateResult.status === 'rejected') console.error('Fiat reference rates could not be loaded:', fiatRateResult.reason);
+        if (usdtRateResult.status === 'rejected') console.error('USDT market price could not be loaded:', usdtRateResult.reason);
+        const rates = Object.fromEntries((Array.isArray(fiatData) ? fiatData : []).map(item => [String(item.quote || '').toUpperCase(), Number(item.rate)]));
+        const usdtPrice = usdtData && usdtData.coins && usdtData.coins['coingecko:tether'] && Number(usdtData.coins['coingecko:tether'].price);
+        const depositStatusMessages = [];
+        if (depositResult.error) {
+          console.error('Confirmed deposits could not be loaded:', depositResult.error);
+          summaryDeposit.textContent = 'Unavailable';
+          depositStatusMessages.push(depositResult.error.message || 'Confirmed deposits could not be loaded.');
+          summaryDataStatus.classList.add('is-error');
+        } else {
+          const confirmedDeposits = depositResult.rows;
+          let confirmedDepositsUsd = 0;
+          let calculatedDeposits = 0;
+          let uncalculatedDeposits = 0;
+          for (const row of confirmedDeposits) {
+            if (row.credited_amount !== null && row.credited_amount !== undefined) {
+              const creditedAmount = Number(row.credited_amount);
+              if (Number.isFinite(creditedAmount) && creditedAmount > 0) {
+                confirmedDepositsUsd += creditedAmount;
+                calculatedDeposits++;
+              } else {
+                uncalculatedDeposits++;
+              }
+              continue;
+            }
+            try {
+              const code = String(row.currency || '').toUpperCase();
+              const amount = Number(row.amount || 0);
+              if (!Number.isFinite(amount)) throw new Error(`Invalid ${code || 'unknown'} amount in deposit records.`);
+              let amountUsd;
+              if (amount === 0 || code === 'USD') amountUsd = amount;
+              else if (code === 'USDT' && Number.isFinite(usdtPrice) && usdtPrice > 0) amountUsd = amount * usdtPrice;
+              else {
+                const rate = Number(rates[code]);
+                if (!Number.isFinite(rate) || rate <= 0) throw new Error(`No USD exchange rate is available for ${code || 'an unknown currency'}.`);
+                amountUsd = amount / rate;
+              }
+              confirmedDepositsUsd += amountUsd;
+              calculatedDeposits++;
+            } catch (error) {
+              console.error('Historical deposit could not be converted:', error);
+              uncalculatedDeposits++;
+            }
           }
+          if (confirmedDeposits.length === 0 || calculatedDeposits > 0) {
+            summaryDeposit.textContent = usdFormatter.format(confirmedDepositsUsd);
+          } else {
+            summaryDeposit.textContent = 'Unavailable';
+          }
+          if (uncalculatedDeposits > 0) {
+            depositStatusMessages.push(`${uncalculatedDeposits} historical or invalid deposit amount(s) could not be included; the displayed total is partial.`);
+            summaryDataStatus.classList.add('is-error');
+          }
+        }
+
+        copyEligibilityUsdRates=null;
+        if (Number.isFinite(Number(rates.EUR)) && Number(rates.EUR) > 0
+            && Number.isFinite(Number(rates.GBP)) && Number(rates.GBP) > 0
+            && Number.isFinite(usdtPrice) && usdtPrice > 0) {
           copyEligibilityUsdRates={USD:1,USDT:usdtPrice,EUR:1/Number(rates.EUR),GBP:1/Number(rates.GBP)};
           refreshCopyEligibilityBalance();
-          if(!copyEligibilityReady)throw new Error('Available wallet balances could not be verified for copy trading.');
-          const toUsd = (amount, currency) => {
-            const code = String(currency || '').toUpperCase();
-            const value = Number(amount || 0);
-            if (!Number.isFinite(value)) throw new Error(`Invalid ${code || 'unknown'} amount in financial records.`);
-            if (value === 0) return 0;
-            if (code === 'USD') return value;
-            if (code === 'USDT') return value * usdtPrice;
-            const rate = Number(rates[code]);
-            if (!Number.isFinite(rate) || rate <= 0) throw new Error(`No USD exchange rate is available for ${code || 'an unknown currency'}.`);
-            return value / rate;
-          };
-
-          const confirmedDepositsUsd = confirmedDeposits.reduce((sum, row) => sum + toUsd(row.amount, row.currency), 0);
-          summaryDeposit.textContent = usdFormatter.format(confirmedDepositsUsd);
-
-          // No trading-profit ledger/table is connected yet; never infer profit from wallet credits.
-          summaryProfit.textContent = '—';
-          const rateDates = [...new Set((Array.isArray(fiatData) ? fiatData : []).map(item => item.date).filter(Boolean))];
-          const rateDate = safeText(rateDates.join(', ') || 'date unavailable');
-          summaryDataStatus.textContent = `USD estimates · FX reference date: ${rateDate}. Profit is unavailable until verified trading-profit records are connected.`;
-        } catch (error) {
-          console.error('Financial summary could not be loaded:', error);
-          copyEligibilityUsdRates=null;
+        } else {
           copyEligibilityReady=false;
           copyEligibilityBalanceUsd=null;
-          summaryDeposit.textContent = 'Unavailable';
-          renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : sharedUsdFormatter.format(sharedUsdBalance));
-          summaryProfit.textContent = '—';
-          summaryDataStatus.textContent = `${error.message || 'Financial summary could not be loaded.'} Profit is not yet connected.`;
+          depositStatusMessages.push('Copy-trading balance conversion is unavailable.');
+        }
+        if (!copyEligibilityReady) {
+          depositStatusMessages.push('Available wallet balances could not be verified for copy trading.');
+        }
+        const rateDates = [...new Set((Array.isArray(fiatData) ? fiatData : []).map(item => item.date).filter(Boolean))];
+        if (rateDates.length) depositStatusMessages.push(`FX reference date: ${safeText(rateDates.join(', '))}.`);
+        const profitAvailable = await profitSummaryPromise;
+        depositStatusMessages.push(profitAvailable
+          ? 'Profit shows net recorded adjustments and is separate from Portfolio Total.'
+          : 'Profit records are unavailable.');
+        summaryDataStatus.textContent = depositStatusMessages.join(' ');
+        if (depositStatusMessages.some(message => message.includes('could not be loaded') || message.includes('could not be included'))) {
           summaryDataStatus.classList.add('is-error');
         }
       }
