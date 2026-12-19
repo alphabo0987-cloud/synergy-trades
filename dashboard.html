@@ -660,7 +660,6 @@
     body.dashboard-home .summary-card .stat-label{margin-top:7px;color:#eef1f4;font-size:11px;letter-spacing:.04em}
     body.dashboard-home .summary-card .signal{height:6px;margin:27px auto 0;background:#e8e9eb}
     body.dashboard-home .summary-card .signal-label{margin-top:8px;color:#f3f5f6;font-size:11px}
-    body.dashboard-home .summary-card .summary-native-balances,
     body.dashboard-home .summary-card #summaryDataStatus:not(.is-error){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     body.dashboard-home .summary-card #summaryDataStatus.is-error{position:absolute;left:10px;right:10px;bottom:2px;margin:0;font-size:10px;color:#fca5a5}
     body.dashboard-home .dashboard-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -767,7 +766,7 @@
           <div class="stats">
             <div><div class="stat-value" id="summaryDeposit">—</div><div class="stat-label">DEPOSIT</div></div>
             <div><div class="stat-value" id="summaryProfit">—</div><div class="stat-label">PROFIT</div></div>
-            <div><div class="stat-value" id="summaryTotal">—</div><div class="stat-label">ALL BALANCES</div></div>
+            <div><div class="stat-value" id="summaryTotal">Unavailable</div><div class="stat-label">PORTFOLIO TOTAL</div></div>
           </div>
           <div class="signal" aria-hidden="true"><span></span></div>
           <div class="signal-label">SIGNAL STRENGTH (0%)</div>
@@ -821,7 +820,7 @@
   <section class="section-page" id="miningPage">
     <div class="mining-dashboard">
       <div class="left-column">
-        <div class="mining-summary"><div class="balance">$0.00</div><div class="caption">MINING BALANCE</div></div>
+        <div class="mining-summary"><div class="balance" id="miningBalanceValue">Unavailable</div><div class="caption">MINING BALANCE</div></div>
         <div class="mining-actions"><button class="outline-btn" id="buyContract">BUY CONTRACT</button><button class="outline-btn" id="myContracts">MY CONTRACTS</button></div>
       </div>
       <div class="mining-assets" id="miningAssetRows"></div>
@@ -1456,6 +1455,8 @@
       let copyEligibilityReady = false;
       let accountBalancesReady = false;
       let walletDataReady = false;
+      let sharedUsdBalance = null;
+      let sharedUsdBalanceRequest = 0;
       const walletGrid = document.getElementById('userWalletGrid');
       const walletStatus = document.getElementById('walletDataStatus');
       const setWalletStatus = (message) => { if (walletStatus) walletStatus.textContent = message; };
@@ -1469,6 +1470,77 @@
       const moneyText = (amount, currency) => `${safeText(currency)} ${Number(amount || 0).toLocaleString('en-US',{minimumFractionDigits:currency === 'USDT' ? 2 : 2,maximumFractionDigits:currency === 'USDT' ? 8 : 2})}`;
       const accountTypeLabels = {trading:'Trading Balance',holding:'Holding Balance',staking:'Staking Balance'};
       const historyPageSize = 500;
+      const sharedUsdFormatter = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:8});
+      function renderSharedUsdBalance(value) {
+        const display = Number.isFinite(value) && value >= 0 ? sharedUsdFormatter.format(value) : 'Unavailable';
+        const portfolioTotal = document.getElementById('summaryTotal');
+        const miningBalance = document.getElementById('miningBalanceValue');
+        const stakingBalance = document.getElementById('stakingBalanceValue');
+        const holdingPortfolio = document.getElementById('holdingPortfolioValue');
+        const holdingSummary = document.getElementById('holdingWalletSummary');
+        const holdingGrid = document.getElementById('holdingWalletGrid');
+        const stakeFormBalance = document.getElementById('stakeFormBalance');
+        if (portfolioTotal) portfolioTotal.textContent = display;
+        if (miningBalance) miningBalance.textContent = display;
+        if (stakingBalance) stakingBalance.textContent = display;
+        if (holdingPortfolio) holdingPortfolio.textContent = display;
+        if (holdingSummary) holdingSummary.innerHTML = `<strong>${safeText(display)}</strong><br>USD · Holding Balance`;
+        if (holdingGrid) holdingGrid.innerHTML = `<article class="user-wallet-card"><div class="user-wallet-currency">HOLDING BALANCE</div><div class="user-wallet-amount">${safeText(display)}</div></article>`;
+        if (stakeFormBalance) stakeFormBalance.textContent = display;
+        renderSummaryNativeBalances(display);
+      }
+      function renderSummaryNativeBalances(tradingBalanceDisplay) {
+        if (!walletDataReady) {
+          summaryNativeBalances.textContent = `Trading Balance: ${tradingBalanceDisplay} · Native wallet balances unavailable`;
+          return;
+        }
+        const nativeBalanceParts = currentWallets.map(wallet => {
+          const row = currentBalances.get(String(wallet.id));
+          const balance = Number(row ? (row.balance ?? row.available_balance ?? row.total_balance ?? 0) : 0);
+          if (!Number.isFinite(balance) || balance <= 0) return null;
+          const currency = String(wallet.currency_code || '').toUpperCase();
+          const decimals = currency === 'USDT' ? 8 : 2;
+          const formatted = balance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: decimals});
+          return `${currency} ${formatted}`;
+        }).filter(Boolean);
+        for (const accountType of ['holding','staking']) {
+          const amount = Number(currentAccountBalances.get(accountType)?.amount ?? 0);
+          if (Number.isFinite(amount) && amount > 0) {
+            nativeBalanceParts.push(`${accountTypeLabels[accountType]} ${moneyText(amount,'USDT')}`);
+          }
+        }
+        summaryNativeBalances.textContent = `Trading Balance: ${tradingBalanceDisplay} · ${nativeBalanceParts.length
+          ? `Wallets: ${nativeBalanceParts.join(' · ')}`
+          : 'No funded wallets yet'}`;
+      }
+      async function loadSharedUsdBalance() {
+        const request = ++sharedUsdBalanceRequest;
+        sharedUsdBalance = null;
+        renderSharedUsdBalance(null);
+        try {
+          const {data, error} = await synergySupabase.rpc('get_my_usd_balance_v1');
+          if (error) throw error;
+          if (request !== sharedUsdBalanceRequest) return;
+          let result = data;
+          if (Array.isArray(result)) {
+            if (result.length !== 1) throw new Error('The shared USD balance response was not a single result.');
+            result = result[0];
+          }
+          if (result && typeof result === 'object') {
+            result = result.available_balance;
+          }
+          if (typeof result === 'string' && result.trim() !== '') result = Number(result);
+          if (typeof result !== 'number' || !Number.isFinite(result) || result < 0) {
+            throw new Error('The shared USD balance response did not contain a valid available balance.');
+          }
+          sharedUsdBalance = result;
+          renderSharedUsdBalance(sharedUsdBalance);
+        } catch (error) {
+          if (request !== sharedUsdBalanceRequest) return;
+          console.error('Shared USD balance could not be loaded:', error);
+          renderSharedUsdBalance(null);
+        }
+      }
       function refreshCopyEligibilityBalance(){
         copyEligibilityReady=false;
         copyEligibilityBalanceUsd=null;
@@ -1556,24 +1628,7 @@
         }).join('');
         if (walletGrid) walletGrid.innerHTML = cards || '<p class="user-wallet-empty">No trading wallets were found for this account yet.</p>';
         const holdingAmount = Number(currentAccountBalances.get('holding')?.amount ?? 0);
-        const stakingAmount = Number(currentAccountBalances.get('staking')?.amount ?? 0);
-        if (holdingWalletGrid) {
-          holdingWalletGrid.innerHTML = `<article class="user-wallet-card"><div class="user-wallet-currency">HOLDING BALANCE</div><div class="user-wallet-amount">${moneyText(holdingAmount,'USDT')}</div></article>`;
-        }
-        const holdingUsd = holdingAmount;
-        const holdingTotal = document.getElementById('holdingPortfolioValue');
-        if (holdingTotal) holdingTotal.textContent=usdFormatter.format(holdingUsd);
-        const summary = document.getElementById('holdingWalletSummary');
         const hasHolding=holdingAmount>0;
-        if (summary) {
-          if (hasHolding) {
-            summary.innerHTML=`<strong>${usdFormatter.format(holdingUsd)}</strong><br>USD · Holding Balance`;
-          } else {
-            summary.innerHTML='<strong>$0.00</strong><br>USD · Holding Balance';
-          }
-        }
-        const stakingBalanceValue = document.getElementById('stakingBalanceValue');
-        if (stakingBalanceValue) stakingBalanceValue.textContent=usdFormatter.format(stakingAmount);
         const empty = document.getElementById('holdingEmptyState');
         if (empty) {
           if (hasHolding) empty.textContent='Your current wallet holdings are shown above.';
@@ -1602,7 +1657,6 @@
 
       const summaryDeposit = document.getElementById('summaryDeposit');
       const summaryProfit = document.getElementById('summaryProfit');
-      const summaryTotal = document.getElementById('summaryTotal');
       const summaryNativeBalances = document.getElementById('summaryNativeBalances');
       const summaryDataStatus = document.getElementById('summaryDataStatus');
       const usdFormatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1614,18 +1668,14 @@
         summaryDataStatus.classList.remove('is-error');
         if (!walletDataReady) {
           summaryDeposit.textContent = 'Unavailable';
-          summaryTotal.textContent = 'Unavailable';
-          const holdingPortfolioValue = document.getElementById('holdingPortfolioValue');
-          if (holdingPortfolioValue) holdingPortfolioValue.textContent = '$0.00';
-          summaryNativeBalances.textContent = 'Native wallet balances unavailable';
+          renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : sharedUsdFormatter.format(sharedUsdBalance));
           summaryDataStatus.textContent = 'Wallet balances could not be verified. Please refresh and try again.';
           summaryDataStatus.classList.add('is-error');
           return;
         }
         summaryDataStatus.textContent = 'Loading verified deposits and reference exchange rates…';
         summaryDeposit.textContent = '—';
-        summaryTotal.textContent = '—';
-        summaryNativeBalances.textContent = 'Loading wallet balances…';
+        renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : sharedUsdFormatter.format(sharedUsdBalance));
         try {
           const [confirmedDeposits, fiatResponse, usdtResponse] = await Promise.all([
             fetchAllHistoryRows((from, to) => synergySupabase.from('deposits')
@@ -1664,35 +1714,6 @@
           const confirmedDepositsUsd = confirmedDeposits.reduce((sum, row) => sum + toUsd(row.amount, row.currency), 0);
           summaryDeposit.textContent = usdFormatter.format(confirmedDepositsUsd);
 
-          // Total is the current value of all this user's wallet balances, not deposits plus profit.
-          const accountBalanceTotalUsd=['holding','staking'].reduce((sum,accountType)=>{
-            const amount=Number(currentAccountBalances.get(accountType)?.amount??0);
-            if(!Number.isFinite(amount)||amount<0)throw new Error(`Invalid ${accountType} account balance.`);
-            return sum+toUsd(amount,'USDT');
-          },0);
-          const totalWalletUsd = copyEligibilityBalanceUsd + accountBalanceTotalUsd;
-          summaryTotal.textContent = usdFormatter.format(totalWalletUsd);
-          const holdingPortfolioValue = document.getElementById('holdingPortfolioValue');
-          if (holdingPortfolioValue) holdingPortfolioValue.textContent = usdFormatter.format(toUsd(currentAccountBalances.get('holding')?.amount??0,'USDT'));
-
-          // Show positive balances in their original currencies so very small USD totals remain understandable.
-          const nativeBalanceParts = currentWallets.map(wallet => {
-            const row = currentBalances.get(String(wallet.id));
-            const balance = Number(row ? (row.balance ?? row.available_balance ?? row.total_balance ?? 0) : 0);
-            if (!Number.isFinite(balance) || balance <= 0) return null;
-            const currency = String(wallet.currency_code || '').toUpperCase();
-            const decimals = currency === 'USDT' ? 8 : 2;
-            const formatted = balance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: decimals});
-            return `${currency} ${formatted}`;
-          }).filter(Boolean);
-          for(const accountType of ['holding','staking']){
-            const amount=Number(currentAccountBalances.get(accountType)?.amount??0);
-            if(Number.isFinite(amount)&&amount>0)nativeBalanceParts.push(`${accountTypeLabels[accountType]} ${moneyText(amount,'USDT')}`);
-          }
-          summaryNativeBalances.textContent = nativeBalanceParts.length
-            ? `Wallets: ${nativeBalanceParts.join(' · ')}`
-            : 'No funded wallets yet';
-
           // No trading-profit ledger/table is connected yet; never infer profit from wallet credits.
           summaryProfit.textContent = '—';
           const rateDates = [...new Set((Array.isArray(fiatData) ? fiatData : []).map(item => item.date).filter(Boolean))];
@@ -1704,8 +1725,7 @@
           copyEligibilityReady=false;
           copyEligibilityBalanceUsd=null;
           summaryDeposit.textContent = 'Unavailable';
-          summaryTotal.textContent = 'Unavailable';
-          summaryNativeBalances.textContent = 'Native wallet balances unavailable';
+          renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : sharedUsdFormatter.format(sharedUsdBalance));
           summaryProfit.textContent = '—';
           summaryDataStatus.textContent = `${error.message || 'Financial summary could not be loaded.'} Profit is not yet connected.`;
           summaryDataStatus.classList.add('is-error');
@@ -1714,6 +1734,7 @@
 
       async function loadUserWalletData() {
         walletDataReady = false;
+        loadSharedUsdBalance();
         refreshCopyEligibilityBalance();
         accountBalancesReady = false;
         renderWithdrawalSources();
@@ -1745,9 +1766,6 @@
           const withdrawalSourceStatus=document.getElementById('withdrawSourceStatus');
           if(withdrawalSourceStatus)withdrawalSourceStatus.textContent=`Account balance loading error: ${message}`;
           if(walletGrid)walletGrid.innerHTML='<p class="user-wallet-empty">Account balances are unavailable. Please refresh and try again.</p>';
-          if(holdingWalletGrid)holdingWalletGrid.innerHTML='<p class="user-wallet-empty">Account balances are unavailable. Please refresh and try again.</p>';
-          const stakingBalanceValue=document.getElementById('stakingBalanceValue');
-          if(stakingBalanceValue)stakingBalanceValue.textContent='Unavailable';
           setWalletStatus(`Account balance loading error: ${message}`);
           return;
         }
@@ -1759,6 +1777,7 @@
           currentTransactions = [];
           walletDataReady = true;
           currentBalances = new Map();
+          renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : sharedUsdFormatter.format(sharedUsdBalance));
           refreshCopyEligibilityBalance();
           renderWithdrawalSources();
           renderUserWallets(); renderUserTransactions();
@@ -1782,6 +1801,7 @@
         }
         currentBalances = new Map((balancesData || []).map(row => [String(row.wallet_id), row]));
         walletDataReady = true;
+        renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : sharedUsdFormatter.format(sharedUsdBalance));
         refreshCopyEligibilityBalance();
         renderWithdrawalSources();
 
@@ -1806,6 +1826,7 @@
         currentTransactions = txData;
         renderUserWallets();
         renderUserTransactions();
+        renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : sharedUsdFormatter.format(sharedUsdBalance));
         transactionStatus.textContent = `${currentTransactions.length} wallet transaction(s) loaded.`;
         setWalletStatus(`Updated ${new Date().toLocaleTimeString()}.`);
         if (holdingWalletStatus) holdingWalletStatus.textContent = walletStatus?.textContent || `Updated ${new Date().toLocaleTimeString()}.`;
@@ -2576,8 +2597,7 @@
       selectedStakeCoin=ticker;
       document.getElementById('stakeFormTitle').textContent=`STAKE ${ticker}`;
       document.getElementById('stakeFormQuestion').textContent=`how much ${ticker} would you like to stake?`;
-      const stakingBalance=Number(currentAccountBalances.get('staking')?.amount??0);
-      document.getElementById('stakeFormBalance').textContent=Number.isFinite(stakingBalance)?usdFormatter.format(stakingBalance):'Unavailable';
+      document.getElementById('stakeFormBalance').textContent=sharedUsdBalance===null?'Unavailable':sharedUsdFormatter.format(sharedUsdBalance);
       document.getElementById('stakeAmount').value='';
       document.getElementById('stakeFeedback').textContent='';
       document.getElementById('stakePeriod').value='30';
