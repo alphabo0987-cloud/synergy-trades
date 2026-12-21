@@ -379,8 +379,8 @@
       </div>
       <div class="detail-exec">
         <div class="detail-exec-tabs"><button type="button" class="detail-mode-btn active" data-detail-mode="timed">TIMED</button><button type="button" class="detail-mode-btn" data-detail-mode="untimed">UNTIMED</button></div>
-        <div class="detail-field"><label id="detailAmountLabel" for="detailAmount">Amount (USD)</label><input id="detailAmount" type="number" min="0.01" step="0.01" placeholder="100.00"></div>
-        <div class="detail-field"><label for="detailAssetAmount" id="detailAssetAmountLabel">Amount (Asset)</label><input id="detailAssetAmount" type="text" readonly placeholder="—"></div>
+        <div class="detail-field"><label id="detailAmountLabel" for="detailAmount">Amount (USD)</label><input id="detailAmount" type="number" min="0.01" step="any" placeholder="100.00"></div>
+        <div class="detail-field"><label for="detailAssetAmount" id="detailAssetAmountLabel">Amount (Asset)</label><input id="detailAssetAmount" type="number" min="0" step="any" placeholder="—"></div>
         <div class="detail-field"><label for="detailLeverage">Leverage (250 MAX)</label><select id="detailLeverage"><option value="1">1x</option><option value="5">5x</option><option value="10">10x</option><option value="25" selected>25x</option><option value="50">50x</option><option value="100">100x</option><option value="250">250x</option></select></div>
         <div class="detail-field detail-duration"><label for="detailDuration">Time (Minutes)</label><input id="detailDuration" type="number" min="1" max="1440" value="5"></div>
         <div class="detail-field detail-tp"><label id="detailTakeProfitLabel" for="detailTakeProfit">Take Profit (USD)</label><input id="detailTakeProfit" type="number" min="0" step="any" placeholder="Optional"></div>
@@ -853,6 +853,17 @@
       }
       return notionalUsd/asset.price;
     }
+    function notionalUsdForPositionSize(positionSize,asset){
+      if(!Number.isFinite(positionSize)||positionSize<=0||!asset||!Number.isFinite(asset.price)||asset.price<=0)return null;
+      if(asset.type==='forex'){
+        const pair=FX_PAIRS.find(([symbol])=>symbol===asset.symbol);
+        const quoteRate=pair?currencyRateFromUsd(pair[2]):null;
+        if(quoteRate===null)return null;
+        return positionSize*asset.price/quoteRate;
+      }
+      return positionSize*asset.price;
+    }
+    let detailAmountSource='account';
     function renderTradeTicket(){
       const amountInput=$('#detailAmount');
       const assetAmount=$('#detailAssetAmount');
@@ -866,21 +877,55 @@
       const asset=activeDetailAsset;
       const assetSymbol=asset?.symbol||'Asset';
       $('#detailAssetAmountLabel').textContent=`Amount (${assetSymbol})`;
-      const amount=toFinite(amountInput.value);
       const availableLocal=tradeBalanceLoaded&&rate!==null?availableTradeBalanceUsd*rate:null;
       const maxNotionalLocal=availableLocal===null?null:availableLocal*leverage;
       amountInput.max=maxNotionalLocal!==null?String(maxNotionalLocal):'';
       amountInput.placeholder=maxNotionalLocal!==null?maxNotionalLocal.toFixed(2):'—';
-      if(amount===null||rate===null||!asset){
-        assetAmount.value='';
+      const maxPositionSize=asset&&rate!==null&&maxNotionalLocal!==null
+        ?positionSizeFor(maxNotionalLocal/rate,asset)
+        :null;
+      assetAmount.max=maxPositionSize!==null?String(maxPositionSize):'';
+      if(!asset||rate===null){
+        if(detailAmountSource==='asset')amountInput.value='';
+        else assetAmount.value='';
         $('#detailTradeSummary').textContent=rate===null
           ?`A live ${accountCurrency} conversion rate is unavailable; order sizing is disabled.`
           :`Available margin: ${availableLocal===null?'Loading…':formatCurrencyAmount(availableLocal,accountCurrency)} · Max position at ${leverage}x: ${maxNotionalLocal===null?'—':formatCurrencyAmount(maxNotionalLocal,accountCurrency)}`;
         return;
       }
-      const notionalUsd=amount/rate;
-      const positionSize=positionSizeFor(notionalUsd,asset);
-      assetAmount.value=positionSize===null?'—':formatAssetAmount(positionSize);
+      let amount;
+      let notionalUsd;
+      let positionSize;
+      if(detailAmountSource==='asset'){
+        positionSize=toFinite(assetAmount.value);
+        if(positionSize===null||positionSize<=0){
+          amountInput.value='';
+          $('#detailTradeSummary').textContent=`Available margin: ${availableLocal===null?'Loading…':formatCurrencyAmount(availableLocal,accountCurrency)} · Max position at ${leverage}x: ${maxNotionalLocal===null?'—':formatCurrencyAmount(maxNotionalLocal,accountCurrency)}`;
+          return;
+        }
+        notionalUsd=notionalUsdForPositionSize(positionSize,asset);
+        if(notionalUsd===null){
+          amountInput.value='';
+          $('#detailTradeSummary').textContent='The current asset quote or conversion rate is unavailable; order sizing is disabled.';
+          return;
+        }
+        amount=notionalUsd*rate;
+        amountInput.value=String(Number(amount.toPrecision(12)));
+      }else{
+        amount=toFinite(amountInput.value);
+        if(amount===null||amount<=0){
+          assetAmount.value='';
+          $('#detailTradeSummary').textContent=`Available margin: ${availableLocal===null?'Loading…':formatCurrencyAmount(availableLocal,accountCurrency)} · Max position at ${leverage}x: ${maxNotionalLocal===null?'—':formatCurrencyAmount(maxNotionalLocal,accountCurrency)}`;
+          return;
+        }
+        notionalUsd=amount/rate;
+        positionSize=positionSizeFor(notionalUsd,asset);
+        assetAmount.value=positionSize===null?'':String(Number(positionSize.toPrecision(12)));
+      }
+      if(positionSize===null||!Number.isFinite(positionSize)||!Number.isFinite(amount)){
+        $('#detailTradeSummary').textContent='The asset amount could not be calculated from the current quote.';
+        return;
+      }
       const marginLocal=amount/leverage;
       const quotePair=asset.type==='forex'?FX_PAIRS.find(([symbol])=>symbol===asset.symbol):null;
       const quoteHint=quotePair?` · Price ${formatPrice(asset.price,'forex')} ${quotePair[2]}`:'';
@@ -1244,23 +1289,48 @@
       document.querySelector('.detail-tp').style.display=timed?'none':'grid';
       document.querySelector('.detail-sl').style.display=timed?'none':'grid';
     }));
-    $('#detailAmount').addEventListener('input',renderTradeTicket);
+    $('#detailAmount').addEventListener('input',()=>{
+      detailAmountSource='account';
+      renderTradeTicket();
+    });
+    $('#detailAssetAmount').addEventListener('input',()=>{
+      detailAmountSource='asset';
+      renderTradeTicket();
+    });
     $('#detailLeverage').addEventListener('change',renderTradeTicket);
     async function detailAction(side){
       if(!activeDetailAsset)return;
-      const amount=Number($('#detailAmount').value);
+      let amount=toFinite($('#detailAmount').value);
       const leverage=Number($('#detailLeverage').value)||25;
       const duration=Number($('#detailDuration').value)||5;
       const takeProfit=$('#detailTakeProfit').value.trim();
       const stopLoss=$('#detailStopLoss').value.trim();
       const feedback=$('#assetDetailFeedback');
-      if(!Number.isFinite(amount)||amount<=0){feedback.textContent='Enter a trade amount greater than zero.';return;}
+      const enteredPositionSize=toFinite($('#detailAssetAmount').value);
+      if(detailAmountSource==='asset'
+        ?enteredPositionSize===null||enteredPositionSize<=0
+        :amount===null||amount<=0){
+        feedback.textContent='Enter a trade amount greater than zero.';
+        return;
+      }
       if(!activeUser){feedback.innerHTML='Sign in to place a trade. <a href="login.html">Sign in</a>';return;}
       const rate=currencyRateFromUsd(accountCurrency);
       if(rate===null){feedback.textContent=`A live ${accountCurrency} conversion rate is unavailable, so this order cannot be sized.`;return;}
       if(!Number.isFinite(activeDetailAsset.price)||activeDetailAsset.price<=0){feedback.textContent='A current asset price is unavailable. Refresh market quotes and try again.';return;}
-      const notionalUsd=amount/rate;
-      const positionSize=positionSizeFor(notionalUsd,activeDetailAsset);
+      let notionalUsd;
+      let positionSize;
+      if(detailAmountSource==='asset'){
+        positionSize=enteredPositionSize;
+        notionalUsd=notionalUsdForPositionSize(positionSize,activeDetailAsset);
+        if(notionalUsd!==null)amount=notionalUsd*rate;
+      }else{
+        notionalUsd=amount/rate;
+        positionSize=positionSizeFor(notionalUsd,activeDetailAsset);
+      }
+      if(amount===null||notionalUsd===null||!Number.isFinite(amount)){
+        feedback.textContent='The amount could not be converted using the current market quote.';
+        return;
+      }
       if(positionSize===null||!Number.isFinite(positionSize)||positionSize<=0){feedback.textContent='The asset amount could not be calculated from the current quote.';return;}
       const marginUsd=notionalUsd/leverage;
       if(!tradeBalanceLoaded){feedback.textContent='Your USD/USDT wallet balance is not available yet. Refresh and try again.';return;}
@@ -1295,6 +1365,8 @@
         pendingDetailTradeKey=null;
         feedback.textContent=`${side.toUpperCase()} ${formatAssetAmount(positionSize)} ${activeDetailAsset.symbol} position opened at ${formatCurrencyAmount(amount,accountCurrency)} (${leverage}x). Margin used: ${formatCurrencyAmount(amount/leverage,accountCurrency)} from ${data?.currency||'USD/USDT'}.`;
         $('#detailAmount').value='';
+        $('#detailAssetAmount').value='';
+        detailAmountSource='account';
         renderTradeTicket();
         await Promise.all([loadAccount(),loadTrades('open')]);
       }catch(error){feedback.textContent=error.message||'Could not place trade.';}

@@ -225,7 +225,16 @@
         loginSuccess.textContent = 'Login successful! Opening your dashboard...';
         loginSuccess.classList.remove('hidden');
 
-        window.location.href = 'dashboard.html';
+        try {
+          localStorage.setItem(
+            `synergy-dashboard-last-activity-${data.user.id}`,
+            String(Date.now())
+          );
+        } catch (storageError) {
+          console.warn('Could not reset dashboard activity time after login.', storageError);
+        }
+
+        window.location.replace('dashboard.html');
 
       } catch (error) {
         console.error('Login error:', error);
