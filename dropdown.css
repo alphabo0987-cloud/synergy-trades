@@ -1,0 +1,51 @@
+.admin-dropdown{position:relative;width:100%;min-width:0;max-width:100%;box-sizing:border-box;font-family:inherit}
+.admin-dropdown-popup,.admin-dropdown-popup *{box-sizing:border-box}
+.admin-dropdown-native{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+.admin-dropdown-trigger{display:flex;width:100%;min-width:0;min-height:44px;align-items:center;justify-content:space-between;gap:12px;padding:8px 12px;border:1px solid #344256;border-radius:8px;background:#172235;color:#eef4fa;font:inherit;text-align:left;cursor:pointer;box-sizing:border-box}
+.admin-dropdown-trigger:hover:not(:disabled){border-color:#5a778c;background:#1a2a3e}
+.admin-dropdown-trigger:focus-visible{outline:3px solid rgba(67,182,200,.4);outline-offset:1px;border-color:#299aac}
+.admin-dropdown-trigger:disabled{cursor:not-allowed;opacity:.6}
+.admin-dropdown-trigger-copy{display:grid;min-width:0;flex:1;gap:2px;overflow:hidden}
+.dropdown-trigger-name,.dropdown-trigger-email,.dropdown-trigger-id{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dropdown-trigger-name{font-size:14px;font-weight:600}
+.dropdown-trigger-email{color:#94a3b8;font-size:12px}
+.dropdown-trigger-id{color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}
+.admin-dropdown-caret{width:9px;height:9px;flex:none;margin:0 3px 4px 0;transform:rotate(45deg);border-right:2px solid currentColor;border-bottom:2px solid currentColor;transition:transform .16s ease}
+.admin-dropdown-trigger[aria-expanded="true"] .admin-dropdown-caret{margin-bottom:-4px;transform:rotate(225deg)}
+.admin-dropdown-popup{position:fixed;z-index:10000;display:flex;flex-direction:column;min-width:0;max-width:calc(100vw - 16px);overflow:hidden;border:1px solid #344256;border-radius:10px;background:#0f172a;color:#eef4fa;box-shadow:0 16px 36px rgba(0,0,0,.48);font-family:inherit}
+.admin-dropdown-popup[hidden],.admin-dropdown-search-wrap[hidden],.admin-dropdown-no-results[hidden],.admin-dropdown-error[hidden]{display:none!important}
+.admin-dropdown-search-wrap{flex:none;padding:8px;border-bottom:1px solid #263449}
+.admin-dropdown-search{display:block;width:100%;min-width:0;min-height:40px;padding:8px 10px;border:1px solid #344256;border-radius:7px;background:#172235;color:#eef4fa;font:inherit;font-size:14px}
+.admin-dropdown-search::placeholder{color:#94a3b8}
+.admin-dropdown-search:focus{outline:2px solid rgba(67,182,200,.45);outline-offset:1px;border-color:#299aac}
+.admin-dropdown-list{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:5px}
+.dropdown-option{display:flex;min-width:0;min-height:44px;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:6px;color:#cbd5e1;cursor:pointer}
+.dropdown-option:hover,.dropdown-option.is-active{background:#1e293b;color:#bae6fd}
+.dropdown-option[aria-selected="true"]{background:#164e63;color:#cffafe}
+.dropdown-option[aria-disabled="true"]{opacity:.48;cursor:not-allowed}
+.dropdown-option-copy{display:grid;min-width:0;gap:2px}
+.dropdown-option-name,.dropdown-option-email,.dropdown-option-id,.dropdown-option-label{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dropdown-option-name{font-size:14px;font-weight:700}
+.dropdown-option-email{color:#94a3b8;font-size:12px}
+.dropdown-option-id{flex:none;color:#94a3b8;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px}
+.dropdown-option-label{min-width:0;flex:1;font-size:14px}
+.admin-dropdown-no-results{padding:14px 12px;color:#94a3b8;font-size:13px;text-align:center}
+.admin-dropdown-error{margin-top:5px;color:#f87171;font-size:12px;line-height:1.4}
+
+body:not(.dark-mode) .admin-dropdown-trigger{border-color:#d5e0e6;background:#fff;color:#26343d}
+body:not(.dark-mode) .admin-dropdown-trigger:hover:not(:disabled){border-color:#9bbbc7;background:#f8fbfc}
+body:not(.dark-mode) .dropdown-trigger-email,body:not(.dark-mode) .dropdown-trigger-id{color:#718096}
+body:not(.dark-mode) .admin-dropdown-popup{border-color:#cbdde6;background:#fff;color:#26343d;box-shadow:0 16px 36px rgba(15,23,42,.22)}
+body:not(.dark-mode) .admin-dropdown-search-wrap{border-color:#e2e8f0}
+body:not(.dark-mode) .admin-dropdown-search{border-color:#d5e0e6;background:#fff;color:#26343d}
+body:not(.dark-mode) .admin-dropdown-search::placeholder{color:#718096}
+body:not(.dark-mode) .dropdown-option{color:#334155}
+body:not(.dark-mode) .dropdown-option:hover,body:not(.dark-mode) .dropdown-option.is-active{background:#e0f2fe;color:#075985}
+body:not(.dark-mode) .dropdown-option[aria-selected="true"]{background:#cffafe;color:#155e75}
+body:not(.dark-mode) .dropdown-option-email,body:not(.dark-mode) .dropdown-option-id,body:not(.dark-mode) .admin-dropdown-no-results{color:#64748b}
+
+@media(max-width:600px){
+  .admin-dropdown-trigger{min-height:48px}
+  .admin-dropdown-search{min-height:44px;font-size:16px}
+  .dropdown-option{min-height:48px}
+}

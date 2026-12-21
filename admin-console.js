@@ -9,7 +9,7 @@
     { key: 'finance', label: 'Wallets & Ledger', href: 'admin-finance.html', title: 'Wallets & Ledger', description: 'Review customer balances and wallet transaction history.' },
     { key: 'requests', label: 'Requests', href: 'admin-requests.html', title: 'Requests', description: 'Review customer deposit and withdrawal requests.' },
     { key: 'trading', label: 'Trading', href: 'admin-trading.html', title: 'Trading', description: 'Open and close customer trades.' },
-    { key: 'adjustments', label: 'Adjustments & Profit', href: 'admin-adjustments.html', title: 'Adjustments & Profit', description: 'Manage audited wallet balance and profit entries.' }
+    { key: 'adjustments', label: 'Adjustments & Profit', href: 'admin-adjustments.html', title: 'Adjustments & Profit', description: 'Manage audited wallet, deposit, and profit adjustments.' }
   ];
 
   const PAGE_KEY = document.body.dataset.adminPage || 'overview';
@@ -244,6 +244,7 @@
     renderWallets();
     fillWalletSelect();
     fillProfitUserSelect();
+    fillDepositAdjustmentUserSelect();
     fillTradeUserSelect();
     feedback('usersFeedback', `${profiles.length} profile record(s) loaded.`);
   }
@@ -263,10 +264,41 @@
     const select = $('profitUser');
     if (!select) return;
     const selected = select.value;
-    select.innerHTML = '<option value="">Choose a customer…</option>' + profiles.map(profile => {
+    const options = profiles.map(profile => {
       const owner = ownerByUserId(profile.id, 'Customer');
-      return `<option value="${esc(profile.id)}">${esc(owner.name)} · ${esc(owner.email)} · ${esc(profile.id)}</option>`;
-    }).join('');
+      const option = document.createElement('option');
+      option.value = String(profile.id);
+      option.textContent = `${owner.name} · ${owner.email} · ${profile.id}`;
+      option.dataset.dropdownName = owner.name;
+      option.dataset.dropdownEmail = owner.email;
+      option.dataset.dropdownId = String(profile.id);
+      return option;
+    });
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Choose a customer…';
+    select.replaceChildren(placeholder, ...options);
+    if (selected && profiles.some(profile => String(profile.id) === selected)) select.value = selected;
+  }
+
+  function fillDepositAdjustmentUserSelect() {
+    const select = $('depositAdjustUser');
+    if (!select) return;
+    const selected = select.value;
+    const options = profiles.map(profile => {
+      const owner = ownerByUserId(profile.id, 'Customer');
+      const option = document.createElement('option');
+      option.value = String(profile.id);
+      option.textContent = `${owner.name} · ${owner.email} · ${profile.id}`;
+      option.dataset.dropdownName = owner.name;
+      option.dataset.dropdownEmail = owner.email;
+      option.dataset.dropdownId = String(profile.id);
+      return option;
+    });
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Choose a customer…';
+    select.replaceChildren(placeholder, ...options);
     if (selected && profiles.some(profile => String(profile.id) === selected)) select.value = selected;
   }
 
@@ -275,10 +307,20 @@
     if (!select) return;
     const selected = select.value;
     const eligible = profiles.filter(isActiveTradeCustomer);
-    select.innerHTML = '<option value="">Choose an active customer…</option>' + eligible.map(profile => {
+    const options = eligible.map(profile => {
       const owner = ownerByUserId(profile.id, 'Customer');
-      return `<option value="${esc(profile.id)}">${esc(owner.name)} · ${esc(owner.email)}</option>`;
-    }).join('');
+      const option = document.createElement('option');
+      option.value = String(profile.id);
+      option.textContent = `${owner.name} · ${owner.email}`;
+      option.dataset.dropdownName = owner.name;
+      option.dataset.dropdownEmail = owner.email;
+      option.dataset.dropdownId = String(profile.id);
+      return option;
+    });
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Choose an active customer…';
+    select.replaceChildren(placeholder, ...options);
     if (selected && eligible.some(profile => String(profile.id) === selected)) select.value = selected;
   }
 
@@ -341,16 +383,49 @@
     }).join('') || '<tr><td colspan="8" class="empty">No matching wallets.</td></tr>';
   }
 
+  async function loadDepositAdjustmentHistory() {
+    const body = $('depositAdjustmentsBody');
+    if (!body) return;
+    body.innerHTML = '<tr><td colspan="6" class="empty">Loading adjustments…</td></tr>';
+    const { data, error } = await db
+      .from('admin_deposit_adjustments')
+      .select('id,user_id,direction,amount,reason,created_by,created_at')
+      .order('created_at', { ascending: false })
+      .limit(100);
+    if (error) {
+      body.innerHTML = `<tr><td colspan="6" class="empty">${esc(error.message)}</td></tr>`;
+      feedback('depositAdjustmentFeedback', `Could not load deposit adjustment history: ${error.message}`, 'error');
+      return;
+    }
+    const adjustments = data || [];
+    body.innerHTML = adjustments.map(adjustment => {
+      const owner = ownerByUserId(adjustment.user_id, adjustment.user_id);
+      const direction = adjustment.direction === 'credit' ? 'Added to deposit' : 'Reduced deposit';
+      return `<tr><td>${esc(dateText(adjustment.created_at))}</td><td>${esc(owner.name)}<br><span class="user-id">${esc(owner.email)}</span></td><td>${esc(direction)}</td><td>${esc(money(adjustment.amount, 'USD'))}</td><td>${esc(adjustment.reason)}</td><td class="user-id">${esc(adjustment.created_by)}</td></tr>`;
+    }).join('') || '<tr><td colspan="6" class="empty">No manual deposit adjustments yet.</td></tr>';
+  }
+
   function fillWalletSelect() {
     const select = $('adjustWallet');
     if (!select) return;
     const selected = select.value;
     usdWallets = wallets.filter(w => String(val(w, ['currency_code', 'currency'])).trim().toUpperCase() === 'USD');
-    select.innerHTML = '<option value="">Choose a USD wallet…</option>' + usdWallets.map(w => {
+    const options = usdWallets.map(w => {
       const id = val(w, ['id', 'wallet_id']);
       const owner = ownerByUserId(w.user_id);
-      return `<option value="${esc(id)}">USD · ${esc(owner.name)} · ${esc(owner.email)} · ${esc(id)}</option>`;
-    }).join('');
+      const option = document.createElement('option');
+      option.value = String(id);
+      option.textContent = `USD · ${owner.name} · ${owner.email} · ${id}`;
+      option.dataset.dropdownName = owner.name;
+      option.dataset.dropdownEmail = owner.email;
+      option.dataset.dropdownId = String(id);
+      option.dataset.dropdownPrefix = 'USD';
+      return option;
+    });
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = 'Choose a USD wallet…';
+    select.replaceChildren(placeholder, ...options);
     if (selected && usdWallets.some(w => String(val(w, ['id', 'wallet_id'])) === selected)) select.value = selected;
     else select.value = '';
   }
@@ -681,7 +756,7 @@
     fillTradeUserSelect();
     feedback('tradeOpenFeedback', '');
     $('openTradeModal').hidden = false;
-    $('tradeCustomer').focus();
+    $('tradeCustomer-dropdown-trigger').focus();
     renderTradeMarginPreview();
   }
 
@@ -989,7 +1064,59 @@
       });
     }
 
+    if ($('depositAdjustmentForm')) {
+      $('depositAdjustmentForm').addEventListener('input', () => { delete $('submitDepositAdjustment').dataset.idempotencyKey; });
+      $('depositAdjustmentForm').addEventListener('change', () => { delete $('submitDepositAdjustment').dataset.idempotencyKey; });
+      $('depositAdjustmentForm').addEventListener('submit', async event => {
+        event.preventDefault();
+        const userId = $('depositAdjustUser').value;
+        const direction = $('depositAdjustDirection').value;
+        const amount = Number($('depositAdjustAmount').value);
+        const reason = $('depositAdjustReason').value.trim();
+        const button = $('submitDepositAdjustment');
+        if (!userId || !profiles.some(profile => String(profile.id) === userId)
+          || !['credit', 'debit'].includes(direction)
+          || !Number.isFinite(amount) || amount <= 0 || Number(amount.toFixed(2)) !== amount
+          || !reason || reason.length > 500) {
+          feedback('depositAdjustmentFeedback', 'Choose a customer and valid adjustment, enter a positive USD amount with at most two decimal places, and provide a reason.', 'error');
+          return;
+        }
+        const customerName = ownerByUserId(userId, userId).name;
+        const action = direction === 'credit' ? 'Add' : 'Reduce';
+        if (!confirm(`${action} ${money(amount, 'USD')} to ${customerName}'s deposit balance?\n\nThis also changes their available USD wallet balance and creates an audited deposit adjustment.\n\nReason: ${reason}`)) return;
+        if (!button.dataset.idempotencyKey) button.dataset.idempotencyKey = crypto.randomUUID();
+        const formFields = $('depositAdjustmentForm').querySelectorAll('input,select,textarea');
+        formFields.forEach(field => { field.disabled = true; });
+        button.disabled = true;
+        feedback('depositAdjustmentFeedback', 'Submitting audited deposit adjustment…');
+        try {
+          const { data, error } = await db.rpc('admin_adjust_customer_deposit', {
+            p_user_id: userId,
+            p_direction: direction,
+            p_amount: amount,
+            p_reason: reason,
+            p_idempotency_key: button.dataset.idempotencyKey
+          });
+          if (error) throw error;
+          if (!data?.success) throw new Error(data?.message || 'The database did not confirm the deposit adjustment.');
+          feedback('depositAdjustmentFeedback', `${data.message || 'Deposit adjustment recorded.'} Updated USD wallet balance: ${money(data.new_balance, 'USD')}.`, 'success');
+          $('depositAdjustAmount').value = '';
+          $('depositAdjustReason').value = '';
+          delete button.dataset.idempotencyKey;
+          await Promise.all([loadWallets(), loadDepositAdjustmentHistory()]);
+          updateLastUpdated();
+        } catch (error) {
+          feedback('depositAdjustmentFeedback', error.message || 'Deposit adjustment failed. No success was assumed. You can retry without risking a duplicate.', 'error');
+        } finally {
+          formFields.forEach(field => { field.disabled = false; });
+          button.disabled = false;
+        }
+      });
+    }
+
     if ($('adjustForm')) {
+      $('adjustForm').addEventListener('input', () => { delete $('submitAdjustment').dataset.idempotencyKey; });
+      $('adjustForm').addEventListener('change', () => { delete $('submitAdjustment').dataset.idempotencyKey; });
       $('adjustForm').addEventListener('submit', async e => {
         e.preventDefault();
         const walletId = $('adjustWallet').value;
@@ -1017,27 +1144,37 @@
           feedback('adjustFeedback', `This currency accepts at most ${decimals} decimal places.`, 'error');
           return;
         }
-        if (!confirm(`${direction.toUpperCase()} ${amount} ${currency} for wallet ${walletId}?\n\nReason: ${description}`)) return;
+        const action = direction === 'credit' ? 'ADD TO TOTAL' : 'REDUCE TOTAL';
+        if (!confirm(`${action}: ${money(amount, currency)} for wallet ${walletId}?\n\nReason: ${description}`)) return;
         const button = $('submitAdjustment');
+        if (!button.dataset.idempotencyKey) button.dataset.idempotencyKey = crypto.randomUUID();
+        const formFields = $('adjustForm').querySelectorAll('input,select,textarea');
+        formFields.forEach(field => { field.disabled = true; });
         button.disabled = true;
-        feedback('adjustFeedback', 'Submitting secure adjustment…');
+        feedback('adjustFeedback', 'Submitting audited total adjustment…');
         try {
           const { data, error } = await db.rpc('admin_adjust_wallet', {
             p_wallet_id: walletId,
             p_direction: direction,
             p_amount: amount,
             p_description: description,
-            p_idempotency_key: crypto.randomUUID()
+            p_idempotency_key: button.dataset.idempotencyKey
           });
           if (error) throw error;
-          feedback('adjustFeedback', 'Adjustment accepted by the database function. Result: ' + JSON.stringify(data), 'success');
+          if (!data?.success) throw new Error(data?.message || 'The database did not confirm the balance adjustment.');
+          const balanceMessage = Number.isFinite(Number(data.new_balance))
+            ? ` Updated total: ${money(Number(data.new_balance), currency)}.`
+            : '';
+          feedback('adjustFeedback', `${data.message || 'Total adjustment recorded.'}${balanceMessage}`, 'success');
           $('adjustAmount').value = '';
           $('adjustReason').value = '';
+          delete button.dataset.idempotencyKey;
           await loadWallets();
           updateLastUpdated();
         } catch (err) {
-          feedback('adjustFeedback', err.message || 'Adjustment failed. No success was assumed.', 'error');
+          feedback('adjustFeedback', err.message || 'Adjustment failed. No success was assumed. You can retry without risking a duplicate.', 'error');
         } finally {
+          formFields.forEach(field => { field.disabled = false; });
           button.disabled = false;
         }
       });
@@ -1080,6 +1217,17 @@
   }
 
   async function refreshCurrentPage() {
+    if (PAGE_KEY === 'overview' && ($('statCurrencies') || $('statCurrenciesNote'))) {
+      const countryCurrencies = window.SYNERGY_COUNTRY_CURRENCIES || {};
+      const unsupported = new Set(window.SYNERGY_UNSUPPORTED_FX_CURRENCIES || []);
+      const supportedCount = new Set(
+        Object.values(countryCurrencies).filter(code => code && !unsupported.has(code))
+      ).size;
+      if (supportedCount > 0) {
+        if ($('statCurrencies')) $('statCurrencies').textContent = `${supportedCount} FX`;
+        if ($('statCurrenciesNote')) $('statCurrenciesNote').textContent = 'Converted per user location · USD / USDT ledger';
+      }
+    }
     const loaders = {
       overview: [loadUsers, loadWallets, loadTransactions],
       users: [loadUsers],
@@ -1091,10 +1239,12 @@
     const tasks = loaders[PAGE_KEY] || [];
     await Promise.all(tasks.map(loader => loader()));
     if (PAGE_KEY === 'adjustments') {
+      await loadDepositAdjustmentHistory();
       const requestedWallet = new URLSearchParams(location.search).get('wallet');
       if (requestedWallet && $('adjustWallet')) {
         if (usdWallets.some(wallet => String(val(wallet, ['id', 'wallet_id'])) === requestedWallet)) {
           $('adjustWallet').value = requestedWallet;
+          $('adjustWallet').dispatchEvent(new Event('change', { bubbles: true }));
           feedback('adjustFeedback', 'USD wallet selected. Confirm the amount and reason before submitting.');
         } else {
           feedback('adjustFeedback', 'The requested wallet is not available for adjustment.', 'error');

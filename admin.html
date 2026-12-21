@@ -13,6 +13,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="synergy-design.css">
 <link rel="stylesheet" href="admin-console.css">
+<link rel="stylesheet" href="dropdown.css">
+<script src="country-currencies.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body data-admin-page="overview">
@@ -27,7 +29,7 @@
       <div class="stat"><div class="stat-label">Registered profiles</div><div class="stat-value" id="statUsers">—</div><div class="stat-note">Registered customer profiles</div></div>
       <div class="stat"><div class="stat-label">USD Wallet Accounts</div><div class="stat-value" id="statWallets">—</div><div class="stat-note">USD wallets across customers</div></div>
       <div class="stat"><div class="stat-label">Ledger entries</div><div class="stat-value" id="statTransactions">—</div><div class="stat-note">Total wallet transactions</div></div>
-      <div class="stat"><div class="stat-label">Supported currencies</div><div class="stat-value">4</div><div class="stat-note">USD · USDT · EUR · GBP</div></div>
+      <div class="stat"><div class="stat-label">Display currencies</div><div class="stat-value" id="statCurrencies">Location FX</div><div class="stat-note" id="statCurrenciesNote">Local currency per user · USD / USDT ledger</div></div>
     </div>
     <div class="overview-grid">
       <a class="overview-card" href="admin-users.html"><strong>Users</strong><span>Review customer accounts and verification.</span></a>
@@ -39,6 +41,7 @@
   </section>
 </main>
 <div class="login-state" id="gate"><h2>Checking administrator access</h2><p class="muted" id="gateMessage">Please wait…</p><p><a href="admin-login.html">Go to sign in</a></p></div>
+<script src="dropdown.js"></script>
 <script src="admin-console.js"></script>
 </body>
 </html>

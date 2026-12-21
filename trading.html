@@ -703,9 +703,22 @@
       window.scrollTo({top:0,behavior:'instant'});
     }
     function currencyRateFromUsd(currency){
-      if(currency==='USD')return 1;
-      const rate=toFinite(fxRatesFromUsd[currency]);
+      const code=String(currency||'').trim().toUpperCase();
+      if(code==='USD')return 1;
+      const rate=toFinite(fxRatesFromUsd[code]);
       return rate!==null&&rate>0?rate:null;
+    }
+    function accountCurrencyForUser(metadata){
+      const countryCurrencies=window.SYNERGY_COUNTRY_CURRENCIES||{};
+      const unsupported=new Set(window.SYNERGY_UNSUPPORTED_FX_CURRENCIES||[]);
+      const supported=new Set(Object.values(countryCurrencies).filter(code=>code&&!unsupported.has(code)));
+      const countryCurrency=countryCurrencies[metadata.country];
+      const metadataCurrency=String(metadata.display_currency||'').toUpperCase();
+      const legacyCurrency=String(metadata.currency||'').toUpperCase();
+      return (supported.has(countryCurrency)?countryCurrency:'')
+        ||(supported.has(metadataCurrency)?metadataCurrency:'')
+        ||(supported.has(legacyCurrency)?legacyCurrency:'')
+        ||'USD';
     }
     function formatCurrencyAmount(value,currency){
       if(!Number.isFinite(value))return '—';
@@ -740,6 +753,24 @@
           ||(asset.type==='crypto'&&[`${assetSymbol}USD`,`${assetSymbol}USDT`].includes(normalized));
       })||null;
     }
+    function tradeDisplayCurrency(trade){
+      if(activeUser&&accountCurrency)return accountCurrency;
+      return String(trade?.display_currency||'USD').toUpperCase();
+    }
+    function tradeDisplayAmount(trade,currency){
+      if(String(trade?.display_currency||'').toUpperCase()===currency){
+        const stored=toFinite(trade.display_amount);
+        if(stored!==null)return stored;
+      }
+      const notionalUsd=toFinite(trade?.notional_usd);
+      const rate=currencyRateFromUsd(currency);
+      return notionalUsd!==null&&rate!==null?notionalUsd*rate:null;
+    }
+    function closedTradePnlDisplay(trade,currency){
+      const pnlUsd=toFinite(trade?.pnl);
+      const rate=currencyRateFromUsd(currency);
+      return pnlUsd!==null&&rate!==null?pnlUsd*rate:null;
+    }
     function estimatedTradePnl(trade){
       const asset=assetForTradeSymbol(trade.symbol);
       const entry=toFinite(trade.entry_price);
@@ -749,7 +780,7 @@
       if(entry===null||entry<=0||current===null||margin===null||leverage===null)return null;
       const direction=String(trade.side).toLowerCase()==='buy'?1:-1;
       const pnlUsd=margin*leverage*((current-entry)/entry)*direction;
-      const rate=currencyRateFromUsd(String(trade.display_currency||accountCurrency).toUpperCase());
+      const rate=currencyRateFromUsd(tradeDisplayCurrency(trade));
       return rate===null?null:pnlUsd*rate;
     }
     function tradeTimeLeft(trade){
@@ -777,8 +808,8 @@
       if(!activeUser){list.innerHTML='<p class="empty-state">Sign in to view open trades.</p>';return;}
       if(!trades.length){list.innerHTML='<p class="empty-state">No open trades.</p>';return;}
       list.innerHTML=trades.map(trade=>{
-        const currency=String(trade.display_currency||'USD').toUpperCase();
-        const displayAmount=toFinite(trade.display_amount);
+        const currency=tradeDisplayCurrency(trade);
+        const displayAmount=tradeDisplayAmount(trade,currency);
         const quantity=toFinite(trade.position_size);
         const pnl=estimatedTradePnl(trade);
         const pnlClass=pnl===null?'':pnl>=0?'positive':'negative';
@@ -953,20 +984,24 @@
       }
       const side=String(trade.side||'').toUpperCase();
       const quantity=toFinite(trade.position_size);
-      const amount=quantity===null?String(trade.display_amount??''):formatAssetAmount(quantity);
+      const currency=tradeDisplayCurrency(trade);
+      const displayAmount=tradeDisplayAmount(trade,currency);
+      const positionLabel=quantity!==null
+        ?`${formatAssetAmount(quantity)} ${asset.symbol}`
+        :displayAmount!==null?formatCurrencyAmount(displayAmount,currency):'Unavailable';
       const entry=toFinite(trade.entry_price);
-      chart.innerHTML=`<iframe title="${escapeHtml(asset.name)} trade chart" src="https://www.tradingview.com/widgetembed/?frameElementId=trade_position_${encodeURIComponent(String(trade.id))}&symbol=${encodeURIComponent(symbol)}&interval=5&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=000000&studies=[]&theme=dark&style=3&timezone=Etc%2FUTC&withdateranges=0&hideideas=1" loading="lazy" allowtransparency="true" allowfullscreen></iframe><h1 class="trade-position-chart-heading">${escapeHtml(asset.symbol)}</h1><div class="trade-position-chart-label">${escapeHtml(side)} ${escapeHtml(amount)} ${escapeHtml(asset.symbol)} · ${entry===null?'—':formatPrice(entry,asset.type)}</div>`;
+      chart.innerHTML=`<iframe title="${escapeHtml(asset.name)} trade chart" src="https://www.tradingview.com/widgetembed/?frameElementId=trade_position_${encodeURIComponent(String(trade.id))}&symbol=${encodeURIComponent(symbol)}&interval=5&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=000000&studies=[]&theme=dark&style=3&timezone=Etc%2FUTC&withdateranges=0&hideideas=1" loading="lazy" allowtransparency="true" allowfullscreen></iframe><h1 class="trade-position-chart-heading">${escapeHtml(asset.symbol)}</h1><div class="trade-position-chart-label">${escapeHtml(side)} ${escapeHtml(positionLabel)} · ${entry===null?'—':formatPrice(entry,asset.type)}</div>`;
       positionChartTradeId=trade.id;
     }
     function renderTradePosition(){
       const trade=activePositionTrade;
       if(!trade)return;
       const asset=tradeAssetForPosition(trade);
-      const currency=String(trade.display_currency||accountCurrency).toUpperCase();
+      const currency=tradeDisplayCurrency(trade);
       const currencyRate=currencyRateFromUsd(currency);
       const balance=tradeBalanceLoaded&&currencyRate!==null?availableTradeBalanceUsd*currencyRate:null;
       const isClosed=String(trade.status||'').toLowerCase()==='closed';
-      const pnl=isClosed?toFinite(trade.pnl):estimatedTradePnl(trade);
+      const pnl=isClosed?closedTradePnlDisplay(trade,currency):estimatedTradePnl(trade);
       const profit=$('#positionTradeProfit');
       $('#positionTradingBalance').textContent=balance===null?'Unavailable':formatCurrencyAmount(balance,currency);
       profit.textContent=pnl===null?'Unavailable':formatCurrencyAmount(pnl,currency);
@@ -997,7 +1032,7 @@
       $('#positionSide').textContent=String(trade.side||'').toUpperCase();
       $('#positionSymbol').textContent=asset.symbol;
       const quantity=toFinite(trade.position_size);
-      const displayAmount=toFinite(trade.display_amount);
+      const displayAmount=tradeDisplayAmount(trade,currency);
       $('#positionAmount').textContent=quantity!==null?`${formatAssetAmount(quantity)} ${asset.symbol}`:displayAmount!==null?formatCurrencyAmount(displayAmount,currency):'Unavailable';
       const leverage=toFinite(trade.leverage);
       $('#positionLeverage').textContent=leverage!==null?`${leverage}x`:'Unavailable';
@@ -1082,18 +1117,22 @@
           const amount=toFinite(trade.amount_usd);
           const notional=toFinite(trade.notional_usd);
           const positionSize=toFinite(trade.position_size);
-          const displayAmount=toFinite(trade.display_amount);
-          const currency=String(trade.display_currency||'USD').toUpperCase();
+          const currency=tradeDisplayCurrency(trade);
+          const rate=currencyRateFromUsd(currency);
+          const marginDisplay=amount!==null&&rate!==null?amount*rate:null;
+          const notionalDisplay=notional!==null&&rate!==null?notional*rate:null;
+          const displayAmount=tradeDisplayAmount(trade,currency);
           const entry=toFinite(trade.entry_price);
           const exit=toFinite(trade.exit_price);
           const pnl=toFinite(trade.pnl);
+          const closedPnl=closedTradePnlDisplay(trade,currency);
           const asset=assetForTradeSymbol(trade.symbol);
           const formattedEntry=entry!==null?formatPrice(entry,asset?.type||'stocks'):'—';
           const formattedExit=exit!==null?formatPrice(exit,asset?.type||'stocks'):'—';
           return`<article class="trade-row">
             <span class="trade-symbol">${escapeHtml(trade.symbol)} <span class="trade-side">${escapeHtml(String(trade.side||'').toUpperCase())}</span></span>
             <span class="trade-side">${escapeHtml(String(trade.status||'').toUpperCase())}</span>
-            <span class="trade-detail"><span>Margin: ${amount!==null?`$${amount.toFixed(2)}`:'—'}</span>${notional!==null?`<span>Position: ${escapeHtml(formatCurrencyAmount(notional,'USD'))}</span>`:''}${positionSize!==null?`<span>Asset amount: ${escapeHtml(formatAssetAmount(positionSize))}</span>`:''}${displayAmount!==null?`<span>Account amount: ${escapeHtml(formatCurrencyAmount(displayAmount,currency))}</span>`:''}<span>Leverage: ${toFinite(trade.leverage)!==null?`${toFinite(trade.leverage)}×`:'—'}</span><span>Entry: ${formattedEntry}</span>${status==='closed'?`<span>Exit: ${formattedExit}</span><span>Recorded P/L: ${pnl!==null?`$${pnl.toFixed(2)}`:'—'}</span>`:''}<span>${escapeHtml(opened)}</span></span>
+            <span class="trade-detail"><span>Margin: ${marginDisplay!==null?escapeHtml(formatCurrencyAmount(marginDisplay,currency)):amount!==null?`$${amount.toFixed(2)}`:'—'}</span>${notionalDisplay!==null?`<span>Position: ${escapeHtml(formatCurrencyAmount(notionalDisplay,currency))}</span>`:notional!==null?`<span>Position: ${escapeHtml(formatCurrencyAmount(notional,'USD'))}</span>`:''}${positionSize!==null?`<span>Asset amount: ${escapeHtml(formatAssetAmount(positionSize))}</span>`:''}${displayAmount!==null?`<span>Account amount: ${escapeHtml(formatCurrencyAmount(displayAmount,currency))}</span>`:''}<span>Leverage: ${toFinite(trade.leverage)!==null?`${toFinite(trade.leverage)}×`:'—'}</span><span>Entry: ${formattedEntry}</span>${status==='closed'?`<span>Exit: ${formattedExit}</span><span>Recorded P/L: ${closedPnl!==null?escapeHtml(formatCurrencyAmount(closedPnl,currency)):pnl!==null?`$${pnl.toFixed(2)}`:'—'}</span>`:''}<span>${escapeHtml(opened)}</span></span>
           </article>`;
         }).join('');
       }catch(error){
@@ -1117,9 +1156,7 @@
           return;
         }
         const metadata=activeUser.user_metadata||{};
-        const countryCurrencies=window.SYNERGY_COUNTRY_CURRENCIES||{};
-        const countryCurrency=countryCurrencies[metadata.country];
-        accountCurrency=countryCurrency||'USD';
+        accountCurrency=accountCurrencyForUser(metadata);
         name.textContent=metadata.full_name||metadata.name||activeUser.email?.split('@')[0]||'Account';
         $('#drawerUserName').textContent=name.textContent;
         name.href='dashboard.html';

@@ -39,6 +39,13 @@ td{color:#34434c}
 .form-field label{font-size:13.5px;color:#667781}
 .form-field.full{grid-column:1/-1}
 .form-field textarea{min-height:85px;resize:vertical}
+.form-field>select,select:not(.wallet-native-select){width:100%;max-width:100%;min-height:44px;padding:10px 40px 10px 12px;appearance:none;-webkit-appearance:none;border:1px solid #d5e0e6;border-radius:8px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364758b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:16px;color:#26343d;cursor:pointer;text-overflow:ellipsis;white-space:nowrap}
+select:not(.wallet-native-select):hover:not(:disabled){border-color:#9bbbc7}
+select:not(.wallet-native-select):focus-visible{outline:3px solid rgba(67,182,200,.35);outline-offset:1px;border-color:#299aac}
+select:not(.wallet-native-select):disabled{cursor:not-allowed;opacity:.65}
+select:not(.wallet-native-select) option{background:#fff;color:#26343d}
+select:not(.wallet-native-select) option:checked{background:#dff5f7;color:#155e68}
+.wallet-picker-hint{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .danger{background:#fff1f1;color:#c44848;border:1px solid #f0d1d1}
 .notice{font-size:13.5px;line-height:1.5;color:#687984;background:#f4fafc;border-radius:7px;padding:12px;margin-top:12px}
@@ -163,7 +170,10 @@ body.dark-mode .top-right{color:#cbd5e1}
 body.dark-mode .stat,body.dark-mode .panel,body.dark-mode .login-state{background:var(--panel);border-color:#344256}
 body.dark-mode th{background:#172235;color:#cbd5e1;border-color:#344256}
 body.dark-mode td{color:#e2e8f0;border-color:#263449}
-body.dark-mode .field,body.dark-mode select,body.dark-mode textarea{background:#172235;color:#eef4fa;border-color:#344256}
+body.dark-mode .field,body.dark-mode textarea{background:#172235;color:#eef4fa;border-color:#344256}
+body.dark-mode select:not(.wallet-native-select){background-color:#172235;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");color:#eef4fa;border-color:#344256;color-scheme:dark}
+body.dark-mode select:not(.wallet-native-select) option{background:#172235;color:#eef4fa}
+body.dark-mode select:not(.wallet-native-select) option:checked{background:#164e63;color:#cffafe}
 body.dark-mode .notice{background:#172235;color:#cbd5e1}
 body.dark-mode #theme-toggle .moon-icon{display:none!important}
 body.dark-mode #theme-toggle .sun-icon{display:block!important}
