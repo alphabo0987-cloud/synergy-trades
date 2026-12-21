@@ -13,6 +13,7 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="country-currencies.js"></script>
 
   <script>
     tailwind.config = {
@@ -42,6 +43,118 @@
     body.dark-mode #theme-toggle .moon-icon { display:none !important; }
     body.dark-mode #theme-toggle .sun-icon { display:block !important; }
     html, body { overflow-x: hidden; max-width: 100%; }
+    #register-card { width:100%; min-width:0; }
+    #register-form > div, #register-form > div > div { min-width:0; }
+    #register-form input:not([type="checkbox"]), #register-form select:not(.country-native-select) {
+      width:100%;
+      min-width:0;
+      min-height:48px;
+      font-size:16px;
+    }
+    .country-picker { position:relative; }
+    .country-picker-control { position:relative; }
+    #country-search { padding-right:3rem; }
+    #country-picker-toggle {
+      position:absolute;
+      top:50%;
+      right:.35rem;
+      display:grid;
+      width:40px;
+      height:40px;
+      place-items:center;
+      transform:translateY(-50%);
+      border:0;
+      border-radius:.6rem;
+      background:transparent;
+      color:#64748b;
+      cursor:pointer;
+    }
+    #country-picker-toggle:hover { background:#e2e8f0; }
+    .country-options {
+      position:absolute;
+      z-index:90;
+      top:calc(100% + .4rem);
+      right:0;
+      left:0;
+      max-height:min(18rem,40vh);
+      overflow-y:auto;
+      overscroll-behavior:contain;
+      padding:.35rem;
+      border:1px solid #cbd5e1;
+      border-radius:.85rem;
+      background:#fff;
+      color:#0f172a;
+      box-shadow:0 16px 36px rgba(15,23,42,.22);
+    }
+    .country-options[hidden] { display:none; }
+    .country-option {
+      display:flex;
+      width:100%;
+      min-height:40px;
+      align-items:center;
+      padding:.55rem .75rem;
+      border-radius:.55rem;
+      color:#334155;
+      cursor:pointer;
+      font-size:.9375rem;
+      text-align:left;
+    }
+    .country-option:hover, .country-option.is-active {
+      background:#e0f2fe;
+      color:#075985;
+    }
+    .country-option[aria-selected="true"] {
+      background:#cffafe;
+      color:#155e75;
+      font-weight:600;
+    }
+    .country-empty { padding:.75rem; color:#64748b; font-size:.875rem; }
+    .country-native-select {
+      position:absolute !important;
+      width:1px !important;
+      height:1px !important;
+      overflow:hidden !important;
+      clip:rect(0,0,0,0) !important;
+      clip-path:inset(50%) !important;
+      white-space:nowrap !important;
+    }
+    #register-form input:focus-visible, #register-form select:focus-visible,
+    #register-form button:focus-visible {
+      outline:3px solid rgba(14,165,233,.55);
+      outline-offset:2px;
+    }
+    #country-search:focus-visible, #country-picker-toggle:focus-visible {
+      outline:3px solid rgba(14,165,233,.55);
+      outline-offset:2px;
+    }
+    body.dark-mode .country-options {
+      border-color:#334155;
+      background:#0f172a;
+      color:#f8fafc;
+      box-shadow:0 16px 36px rgba(0,0,0,.5);
+    }
+    body.dark-mode .country-option { color:#cbd5e1; }
+    body.dark-mode .country-option:hover,
+    body.dark-mode .country-option.is-active {
+      background:#1e293b;
+      color:#bae6fd;
+    }
+    body.dark-mode .country-option[aria-selected="true"] {
+      background:#164e63;
+      color:#cffafe;
+    }
+    body.dark-mode .country-empty { color:#94a3b8; }
+    body.dark-mode #country-picker-toggle { color:#94a3b8; }
+    body.dark-mode #country-picker-toggle:hover { background:#334155; }
+    @media (max-width:640px) {
+      #register-card { padding:1rem; }
+      #register-page-title { padding:1.5rem 1rem 1rem; }
+      #register-form { gap:1rem; }
+      #country-currency-help { font-size:.8125rem; line-height:1.4; }
+    }
+    @media (max-width:360px) {
+      #register-card { padding:.875rem; }
+    }
   </style>
   <link rel="stylesheet" href="synergy-design.css">
 </head>
@@ -65,30 +178,19 @@
   </header>
 
   <!-- Page Title -->
-  <div class="text-center pt-10 pb-6">
+  <div id="register-page-title" class="text-center pt-10 pb-6">
     <h1 class="text-2xl font-semibold text-slate-900">Create An Account</h1>
     <p class="text-xs text-slate-500 mt-1">Join SynergyechoTrade and start trading in minutes</p>
   </div>
 
   <!-- Registration Form -->
   <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
-    <div class="bg-white/95 backdrop-blur rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-100 p-6 md:p-8">
+    <div id="register-card" class="bg-white/95 backdrop-blur rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-100 p-6 md:p-8">
 
       <form id="register-form" method="POST" class="space-y-5">
 
-        <!-- Currency + Email -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div>
-            <label for="currency" class="block text-sm text-gray-600 mb-1.5">Currency</label>
-            <select id="currency" name="currency" required
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
-              <option value="USD" selected>USD</option>
-              <option value="USDT">USDT</option>
-              <option value="EUR">EUR</option>
-              <option value="GBP">GBP</option>
-            </select>
-          </div>
-
+        <!-- Email -->
+        <div class="grid grid-cols-1 gap-5">
           <div>
             <label for="email" class="block text-sm text-gray-600 mb-1.5">Email</label>
             <input type="email" id="email" name="email" placeholder="you@example.com" required
@@ -98,24 +200,42 @@
         </div>
 
         <!-- Passwords -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label for="password" class="block text-sm text-gray-600 mb-1.5">Password</label>
-            <input type="password" id="password" name="password" placeholder="At least 8 characters" required minlength="8"
-              autocomplete="new-password"
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
+            <div class="relative">
+              <input type="password" id="password" name="password" placeholder="At least 8 characters" required minlength="8"
+                autocomplete="new-password"
+                class="w-full px-4 pr-11 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
+              <button type="button" id="toggle-password" aria-label="Show password" aria-controls="password" title="Show password"
+                class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-sky-500 focus:outline-none transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+              </button>
+            </div>
           </div>
 
           <div>
             <label for="confirm_password" class="block text-sm text-gray-600 mb-1.5">Confirm Password</label>
-            <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter your password" required minlength="8"
-              autocomplete="new-password"
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
+            <div class="relative">
+              <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter your password" required minlength="8"
+                autocomplete="new-password"
+                class="w-full px-4 pr-11 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
+              <button type="button" id="toggle-confirm-password" aria-label="Show confirm password" aria-controls="confirm_password" title="Show confirm password"
+                class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-sky-500 focus:outline-none transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
 
         <!-- First Name + Last Name -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label for="first_name" class="block text-sm text-gray-600 mb-1.5">First Name</label>
             <input type="text" id="first_name" name="first_name" placeholder="First name" required
@@ -132,7 +252,7 @@
         </div>
 
         <!-- Mobile + Country -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label for="mobile" class="block text-sm text-gray-600 mb-1.5">Mobile Number</label>
             <input type="tel" id="mobile" name="mobile" placeholder="+1 555 000 0000" required
@@ -140,25 +260,30 @@
               class="w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
           </div>
 
-          <div>
-            <label for="country" class="block text-sm text-gray-600 mb-1.5">Country</label>
-            <select id="country" name="country" required
-              class="w-full px-4 py-2.5 border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
-              <option value="United States" selected>United States</option>
-              <option value="United Kingdom">United Kingdom</option>
-              <option value="Canada">Canada</option>
-              <option value="Australia">Australia</option>
-              <option value="Germany">Germany</option>
-              <option value="France">France</option>
-              <option value="South Africa">South Africa</option>
-              <option value="India">India</option>
-              <option value="Other">Other</option>
-            </select>
+          <div class="country-picker" id="country-picker">
+            <label for="country-search" class="block text-sm text-gray-600 mb-1.5">Country</label>
+            <div class="country-picker-control">
+              <input id="country-search" type="text" role="combobox" aria-autocomplete="list"
+                aria-expanded="false" aria-controls="country-options" aria-haspopup="listbox"
+                aria-required="true" aria-describedby="country-currency-help"
+                autocomplete="off" placeholder="Search or choose a country"
+                class="w-full px-4 py-2.5 border border-gray-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-transparent transition">
+              <button type="button" id="country-picker-toggle" aria-label="Show country options"
+                aria-controls="country-options" aria-expanded="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <select id="country" name="country" class="country-native-select" tabindex="-1" aria-hidden="true" hidden></select>
+            </div>
+            <div id="country-options" class="country-options" role="listbox"
+              aria-label="Country options" hidden></div>
+            <p id="country-currency-help" class="mt-1.5 text-xs text-gray-500">Your dashboard automatically uses the currency for your country. Wallet and transaction currencies remain unchanged.</p>
           </div>
         </div>
 
         <!-- State + City -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label for="state" class="block text-sm text-gray-600 mb-1.5">State / Province</label>
             <input type="text" id="state" name="state" placeholder="State or province"
@@ -173,7 +298,7 @@
         </div>
 
         <!-- Address + Date of Birth -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
             <label for="address" class="block text-sm text-gray-600 mb-1.5">Address</label>
             <input type="text" id="address" name="address" placeholder="Street address"
@@ -233,6 +358,151 @@
     const registrationError = document.getElementById('register-error');
     const registrationSuccess = document.getElementById('register-success');
     const dobInput = document.getElementById('dob');
+    const countrySelect = document.getElementById('country');
+    const countryCurrencies = window.SYNERGY_COUNTRY_CURRENCIES;
+    const unsupportedFxCurrencies = new Set(window.SYNERGY_UNSUPPORTED_FX_CURRENCIES || []);
+    [
+      ['password', 'toggle-password', 'password'],
+      ['confirm_password', 'toggle-confirm-password', 'confirm password']
+    ].forEach(([inputId, buttonId, fieldName]) => {
+      const input = document.getElementById(inputId);
+      document.getElementById(buttonId).addEventListener('click', function() {
+        const show = input.type === 'password';
+        input.type = show ? 'text' : 'password';
+        const action = show ? 'Hide' : 'Show';
+        this.setAttribute('aria-label', `${action} ${fieldName}`);
+        this.setAttribute('title', `${action} ${fieldName}`);
+      });
+    });
+    const countrySearch = document.getElementById('country-search');
+    const countryPicker = document.getElementById('country-picker');
+    const countryPickerToggle = document.getElementById('country-picker-toggle');
+    const countryOptionsList = document.getElementById('country-options');
+    const countryNames = Object.keys(countryCurrencies).sort((a, b) => a.localeCompare(b));
+    countryNames.forEach(country => {
+      const option = document.createElement('option');
+      option.value = country;
+      option.textContent = country;
+      countrySelect.appendChild(option);
+    });
+    countrySelect.value = 'United States';
+    countrySearch.value = countrySelect.value;
+    let activeCountryIndex = -1;
+    function setActiveCountry(index) {
+      const options = Array.from(countryOptionsList.querySelectorAll('[role="option"]'));
+      if (!options.length) return;
+      activeCountryIndex = (index + options.length) % options.length;
+      options.forEach((option, optionIndex) => {
+        option.classList.toggle('is-active', optionIndex === activeCountryIndex);
+      });
+      const activeOption = options[activeCountryIndex];
+      countrySearch.setAttribute('aria-activedescendant', activeOption.id);
+      activeOption.scrollIntoView({ block: 'nearest' });
+    }
+    function closeCountryOptions(restoreSelection = true) {
+      countryOptionsList.hidden = true;
+      countrySearch.setAttribute('aria-expanded', 'false');
+      countryPickerToggle.setAttribute('aria-expanded', 'false');
+      countrySearch.removeAttribute('aria-activedescendant');
+      activeCountryIndex = -1;
+      if (restoreSelection) countrySearch.value = countrySelect.value;
+    }
+    function selectCountry(country) {
+      if (!countryCurrencies[country]) return;
+      countrySelect.value = country;
+      countrySearch.value = country;
+      closeCountryOptions(false);
+      countrySelect.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    function renderCountryOptions(query = '') {
+      const normalizedQuery = query.trim().toLocaleLowerCase();
+      const matchingCountries = countryNames.filter(country =>
+        country.toLocaleLowerCase().includes(normalizedQuery)
+      );
+      countryOptionsList.replaceChildren();
+      if (!matchingCountries.length) {
+        const emptyMessage = document.createElement('div');
+        emptyMessage.className = 'country-empty';
+        emptyMessage.setAttribute('role', 'status');
+        emptyMessage.textContent = 'No countries found.';
+        countryOptionsList.appendChild(emptyMessage);
+      } else {
+        matchingCountries.forEach((country, index) => {
+          const option = document.createElement('div');
+          option.className = 'country-option';
+          option.id = `country-option-${index}`;
+          option.setAttribute('role', 'option');
+          option.setAttribute('aria-selected', String(country === countrySelect.value));
+          option.textContent = country;
+          option.addEventListener('mousedown', event => event.preventDefault());
+          option.addEventListener('click', () => selectCountry(country));
+          countryOptionsList.appendChild(option);
+        });
+      }
+      countryOptionsList.hidden = false;
+      countrySearch.setAttribute('aria-expanded', 'true');
+      countryPickerToggle.setAttribute('aria-expanded', 'true');
+      activeCountryIndex = -1;
+      countrySearch.removeAttribute('aria-activedescendant');
+    }
+    countrySearch.addEventListener('focus', () => {
+      countrySearch.select();
+      renderCountryOptions();
+    });
+    countrySearch.addEventListener('input', () => renderCountryOptions(countrySearch.value));
+    countrySearch.addEventListener('keydown', event => {
+      const optionsOpen = !countryOptionsList.hidden;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        if (!optionsOpen) renderCountryOptions(countrySearch.value === countrySelect.value ? '' : countrySearch.value);
+        const direction = event.key === 'ArrowDown' ? 1 : -1;
+        const optionCount = countryOptionsList.querySelectorAll('[role="option"]').length;
+        if (optionCount) {
+          const nextIndex = activeCountryIndex < 0
+            ? (direction > 0 ? 0 : optionCount - 1)
+            : activeCountryIndex + direction;
+          setActiveCountry(nextIndex);
+        }
+      } else if (event.key === 'Enter' && optionsOpen) {
+        const activeOption = countryOptionsList.querySelector('.country-option.is-active');
+        const exactMatch = countryNames.find(country =>
+          country.toLocaleLowerCase() === countrySearch.value.trim().toLocaleLowerCase()
+        );
+        event.preventDefault();
+        if (activeOption || exactMatch) {
+          selectCountry(activeOption?.textContent || exactMatch);
+        }
+      } else if (event.key === 'Escape' && optionsOpen) {
+        event.preventDefault();
+        closeCountryOptions();
+      } else if (event.key === 'Tab') {
+        closeCountryOptions();
+      }
+    });
+    countryPickerToggle.addEventListener('click', () => {
+      if (!countryOptionsList.hidden) {
+        closeCountryOptions();
+        return;
+      }
+      countrySearch.focus();
+      countrySearch.select();
+      renderCountryOptions();
+    });
+    document.addEventListener('pointerdown', event => {
+      if (!countryPicker.contains(event.target)) closeCountryOptions();
+    });
+    function updateCountryCurrencyHelp() {
+      const countryCurrency = countryCurrencies[countrySelect.value];
+      if (unsupportedFxCurrencies.has(countryCurrency)) {
+        document.getElementById('country-currency-help').textContent =
+          `Your country uses ${countryCurrency}. A conversion rate is unavailable, so converted dashboard totals may not display.`;
+      } else {
+        document.getElementById('country-currency-help').textContent =
+          `Your dashboard automatically uses ${countryCurrency} for ${countrySelect.value}. Wallet and transaction currencies remain unchanged.`;
+      }
+    }
+    countrySelect.addEventListener('change', updateCountryCurrencyHelp);
+    updateCountryCurrencyHelp();
     const maxDobDate = new Date();
     maxDobDate.setFullYear(maxDobDate.getFullYear() - 18);
     dobInput.max = maxDobDate.toISOString().split('T')[0];
@@ -245,6 +515,14 @@
 
       if (!dobInput.value || dobInput.value > dobInput.max) {
         registrationError.textContent = 'You must be at least 18 years old to register.';
+        registrationError.classList.remove('hidden');
+        return;
+      }
+
+      const selectedCountry = countrySelect.value;
+      const selectedCountryCurrency = countryCurrencies[selectedCountry];
+      if (!selectedCountryCurrency) {
+        registrationError.textContent = 'Choose a country from the list.';
         registrationError.classList.remove('hidden');
         return;
       }
@@ -281,8 +559,9 @@
               first_name: firstName,
               last_name: lastName,
               phone: document.getElementById('mobile').value.trim(),
-              currency: document.getElementById('currency').value,
-              country: document.getElementById('country').value,
+              currency: selectedCountryCurrency,
+              display_currency: selectedCountryCurrency,
+              country: selectedCountry,
               state: document.getElementById('state').value.trim(),
               city: document.getElementById('city').value.trim(),
               address: document.getElementById('address').value.trim(),
@@ -295,16 +574,14 @@
           throw error;
         }
 
-        if (data.session) {
-          registrationSuccess.textContent =
-            'Account created successfully! You can now log in.';
-        } else {
-          registrationSuccess.textContent =
-            'Your registration was received. Check your email if verification is required.';
-        }
+        const destination = data.session ? 'dashboard.html' : 'login.html?registered=1';
+        registrationSuccess.textContent = data.session
+          ? 'Account created successfully. Opening your dashboard...'
+          : 'Check your email if verification is required. Redirecting to sign in...';
 
         registrationSuccess.classList.remove('hidden');
         registrationButton.textContent = 'Account Created';
+        window.setTimeout(() => window.location.replace(destination), 1000);
 
       } catch (error) {
         console.error('Registration error:', error);

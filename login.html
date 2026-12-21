@@ -186,6 +186,10 @@
     const loginError = document.getElementById('login-error');
     const loginSuccess = document.getElementById('login-success');
     const pwInput = document.getElementById('password');
+    if (new URLSearchParams(window.location.search).get('registered') === '1') {
+      loginSuccess.textContent = 'Your account was created. Verify your email if prompted, then sign in.';
+      loginSuccess.classList.remove('hidden');
+    }
     document.getElementById('toggle-pw').addEventListener('click', function() {
       const show = pwInput.type === 'password';
       pwInput.type = show ? 'text' : 'password';

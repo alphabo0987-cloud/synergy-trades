@@ -14,6 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="country-currencies.js"></script>
   <style>
     :root{--page:#e7f5ff;--top:#fff;--ink:#111827;--muted:#7a8792;--line:#42b7c8;--panel:#fff;--navy:#070a3c;--accent:#43b6c8;--shadow:0 8px 24px rgba(18,55,75,.07)}
     *{box-sizing:border-box} body{margin:0;font-family:"Outfit",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--page);min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px));overflow-x:hidden}
@@ -29,9 +30,12 @@
     .trades-area{min-width:0;padding-top:1px}.trade-tabs{display:grid;grid-template-columns:1fr 1fr;gap:0;height:44px;margin:0 10px 14px}.trade-tab{border:0;border-bottom:2px solid transparent;background:transparent;color:#8b969e;font-size:15.8px}.trade-tab.active{border-bottom-color:#38aabd;color:#303a40;font-weight:600}.trade-tab .hourglass{font-size:21.4px;vertical-align:-2px;margin-right:7px}.empty-trades{height:98px;border-radius:9px;background:#fff;display:flex;align-items:center;justify-content:center;color:#737b80;font-size:12.4px;letter-spacing:.2px}
     .copied-trades-list,.active-copy-subs{display:grid;gap:8px;margin-top:10px}
     .trade-item,.copy-sub-card{background:#fff;border:1px solid #e1e8ed;border-radius:9px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13.5px}
+    .trade-item>div:first-child,.copy-sub-card>div:first-child{min-width:0;flex:1 1 0;overflow-wrap:anywhere}
+    .trade-item>div:last-child{flex:0 0 auto;max-width:42%;overflow-wrap:anywhere}
     .trade-item strong,.copy-sub-card strong{display:block;font-size:14.6px;color:#111827}
     .trade-item small,.copy-sub-card small{color:#64748b}
-    .copy-sub-stop{border:1px solid #e11d48;background:transparent;color:#e11d48;border-radius:6px;padding:6px 10px;font-size:12.4px;font-weight:600}
+    button.trade-item{width:100%;font:inherit;text-align:left;cursor:pointer}button.trade-item:hover,button.trade-item:focus-visible{outline:2px solid #38aabd;outline-offset:1px}
+    .copy-sub-stop{flex:none;border:1px solid #e11d48;background:transparent;color:#e11d48;border-radius:6px;padding:6px 10px;font-size:12.4px;font-weight:600}
     .copy-sub-stop:hover{background:rgba(225,29,72,.08)}
     body.dark-mode .trade-item,body.dark-mode .copy-sub-card{background:#1b293c;border-color:#344256;color:#e2e8f0}
     body.dark-mode .trade-item strong,body.dark-mode .copy-sub-card strong{color:#eef4fa}
@@ -137,52 +141,36 @@
     }
 
 
-    /* My Traders directory and individual trader profiles */
-    .traders-page,.trader-profile-page{width:calc(100% - 72px);max-width:1695px;margin:30px auto 95px;background:transparent}
+    /* My Traders directory */
+    .traders-page{width:calc(100% - 72px);max-width:1695px;margin:30px auto 95px;background:transparent}
     .trader-search{width:100%;height:48px;padding:0 12px;border:1px solid #d5dce2;border-radius:8px;background:transparent;font:inherit;font-size:16.9px;margin-bottom:32px;outline:none;color:var(--ink)}
-    .trader-list-card{display:grid;grid-template-columns:minmax(420px,1fr) repeat(3,minmax(130px,16.66%));min-height:335px;background:#fff;border-radius:5px;margin-bottom:32px;overflow:hidden;cursor:pointer;color:#17212c}
-    .trader-list-card:hover{filter:brightness(.985)}
+    .trader-list-card{display:grid;grid-template-columns:minmax(420px,1fr) repeat(3,minmax(130px,16.66%));min-height:335px;background:#fff;border-radius:5px;margin-bottom:32px;overflow:hidden;color:#17212c}
     .trader-list-profile{padding:10px 14px 18px;min-width:0}
     .trader-list-avatar{width:265px;height:265px;max-width:100%;object-fit:cover;border-radius:50%;border:2px solid #111;display:block;background:#e4edf3}
     .trader-list-name{font-size:30.4px;font-weight:400;margin:12px 0 2px}
     .trader-list-role{font-size:18px;color:#999;margin-bottom:10px}
     .trader-list-bio{font-size:14.6px;line-height:1.55;color:#66717a;max-width:95%;margin:0 0 10px}
-    .trader-copy-btn{width:100%;max-width:260px;height:40px;background:#2da8c2;color:#fff;border:0;border-radius:2px;font-size:16.9px;cursor:pointer}
+    .trader-copy-btn{width:100%;max-width:260px;height:40px;background:#2da8c2;color:#fff;border:0;border-radius:2px;font-size:16.9px;cursor:pointer}.trader-copy-btn:disabled{background:#64748b;cursor:not-allowed;opacity:.9}
     .trader-list-stat{text-align:center;padding:20px 5px;border-left:1px solid #ddd;min-height:95px}
     .trader-list-stat strong{display:block;font-size:30.4px;font-weight:400;color:#17212c}
     .trader-list-stat span{font-size:18px;color:#666}
     .trader-page-back{border:1px solid #2da8c2;background:transparent;color:#2da8c2;padding:10px 18px;margin:0 0 15px;cursor:pointer}
-    .trader-detail-card{display:grid;grid-template-columns:34% 66%;gap:12px;background:#fff;min-height:425px;padding:30px 14px;color:#111}
-    .trader-detail-left{text-align:center;padding:0 0 20px;min-width:0}
-    .trader-detail-avatar{width:165px;height:165px;border-radius:50%;border:2px solid #111;object-fit:cover;background:#e4edf3}
-    .trader-detail-name{font-size:39.4px;font-weight:400;margin:5px 0 42px;overflow-wrap:anywhere}
-    .trader-detail-copy{width:95%;height:38px;background:#2da8c2;color:#fff;border:0;border-radius:2px;cursor:pointer;font-size:16.9px}
-    .trader-detail-stats{min-width:0}
-    .trader-detail-stat{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 13px}
-    .trader-detail-stat:nth-child(odd){background:#e6f4ff}
-    .trader-detail-stat span{font-size:12.4px;color:#111}
-    .trader-detail-stat strong{font-size:19.1px;font-weight:400;color:#111}
-    body.dark-mode .trader-list-card,body.dark-mode .trader-detail-card{background:#1b293c;color:#eef4fa}
+    body.dark-mode .trader-list-card{background:#1b293c;color:#eef4fa}
     body.dark-mode .trader-list-name,body.dark-mode .trader-list-stat strong{color:#eef4fa}
     body.dark-mode .trader-list-stat{border-color:#344256}
-    body.dark-mode .trader-detail-stat:nth-child(odd){background:#263a50}
-    body.dark-mode .trader-detail-stat span,body.dark-mode .trader-detail-stat strong{color:#eef4fa}
-    @media(max-width:950px){.traders-page,.trader-profile-page{width:min(680px,calc(100% - 30px))}.trader-list-card{grid-template-columns:repeat(3,minmax(0,1fr))}.trader-list-profile{grid-column:1/-1}.trader-list-avatar{width:180px;height:180px}}
-    @media(max-width:650px){.trader-detail-card{grid-template-columns:1fr}.trader-detail-name{margin-bottom:20px;font-size:31.5px}.trader-detail-avatar{width:145px;height:145px}.trader-list-card{grid-template-columns:1fr 1fr}.trader-list-stat strong{font-size:23.6px}.trader-list-stat span{font-size:14.6px}}
+    @media(max-width:950px){.traders-page{width:min(680px,calc(100% - 30px))}.trader-list-card{grid-template-columns:repeat(3,minmax(0,1fr))}.trader-list-profile{grid-column:1/-1}.trader-list-avatar{width:180px;height:180px}}
+    @media(max-width:650px){.trader-list-card{grid-template-columns:1fr 1fr}.trader-list-stat strong{font-size:23.6px}.trader-list-stat span{font-size:14.6px}}
 
-    /* Individual image framing: trader cards and profile pages */
-    .trader-list-avatar[src*="kathy-lien"],
-    .trader-detail-avatar[src*="kathy-lien"] {
+    /* Individual image framing for trader cards */
+    .trader-list-avatar[src*="kathy-lien"] {
       object-position: 25% center;
     }
 
-    .trader-list-avatar[src*="christopher-mackay"],
-    .trader-detail-avatar[src*="christopher-mackay"] {
+    .trader-list-avatar[src*="christopher-mackay"] {
       object-position: 70% center;
     }
 
-    .trader-list-avatar[src*="martin-luk"],
-    .trader-detail-avatar[src*="martin-luk"] {
+    .trader-list-avatar[src*="martin-luk"] {
       object-position: 30% center;
     }
 
@@ -373,18 +361,17 @@
     .payment-wrap{width:min(680px,calc(100% - 30px));margin:35px auto;background:#fff;padding:32px 26px;box-shadow:0 2px 6px #0002;text-align:center;color:#303941}
     .payment-wrap h1{font-size:38.3px;font-weight:400;margin:8px 0}.payment-sub{color:#65727a;margin:0 0 32px}.payment-choice{display:block;width:100%;padding:27px 16px;margin:10px 0;border:0;border-radius:10px;background:#f0f4f6;color:#36aabd;font-size:18px}.payment-choice small{display:block;color:#89939a;margin-top:7px}.payment-card{background:#fff;border:1px solid #e1e5e8;padding:28px 22px;margin:20px auto;max-width:540px}.payment-address{overflow-wrap:anywhere;margin:28px 0 14px;font-size:16.9px}.payment-qr{width:132px;height:132px;margin:12px auto;background:repeating-conic-gradient(#111 0 25%,#fff 0 50%) 0/12px 12px;border:9px solid white;outline:1px solid #ddd}.payment-feedback{min-height:20px;color:#399eae;font-size:14.6px}
     .withdrawal-view[hidden]{display:none}.withdrawal-new{display:block;width:min(440px,100%);min-height:48px;margin:0 auto 34px;border:0;border-radius:5px;background:#39afc1;color:#fff;font-size:15.8px;font-weight:600;letter-spacing:.3px}.withdrawal-new:hover,.withdraw-method-option:hover{background:#299bad;color:#fff}.withdrawal-section-heading{text-align:center;font-size:20.3px;font-weight:500;margin:0 0 16px}.withdrawal-back{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:8px 0;border:0;background:transparent;color:#299bad;font:inherit;cursor:pointer}.withdrawal-methods{display:grid;gap:10px;width:min(520px,100%);margin:0 auto}.withdraw-method-option{display:grid;grid-template-columns:48px minmax(0,1fr) 24px;align-items:center;gap:14px;min-height:70px;padding:10px 18px;border:1px solid #e0e6ea;border-radius:8px;background:#fff;color:#2d3a43;text-align:left;font:inherit;cursor:pointer}.withdraw-method-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#e8f7f9;color:#299bad;font-size:18px;font-weight:700}.withdraw-method-option>span:last-child{justify-self:end;color:#8b969d;font-size:24px}.withdraw-card{width:min(520px,100%);margin:0 auto;background:#fff;padding:28px;border-radius:8px;box-shadow:0 2px 8px #0001}.withdraw-card label{display:block;font-size:14.6px;color:#687781;margin:16px 0 7px}.withdraw-card input,.withdraw-card select{width:100%;height:46px;border:1px solid #d5dde2;border-radius:5px;padding:0 12px;font:inherit;background:white}.withdraw-amount-row{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:8px}.withdraw-source-status{min-height:18px;margin:8px 0 0;color:#75818a;font-size:12.4px}.withdraw-info{color:#75818a;font-size:13.5px;line-height:1.5;margin:15px 0}
-    .copy-page-list{display:grid;gap:14px}.copy-profile-row{background:#fff;border-radius:10px;display:grid;grid-template-columns:112px minmax(140px,1fr) repeat(3,minmax(90px,.6fr));gap:18px;align-items:center;padding:16px}.copy-profile-row img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid #111}.copy-profile-name{font-size:20.3px;color:#222}.copy-stat{text-align:center;border-left:1px solid #e5e8ea;padding:8px}.copy-stat strong{display:block;font-size:24.8px;font-weight:400}.copy-stat small{color:#75818a}.copy-action{grid-column:1/-1;width:100%;height:38px;border:0;background:#3ab0c1;color:#fff}
-    body.dark-mode .menu-page{color:#eef4fa}body.dark-mode .plan-card,body.dark-mode .menu-notice,body.dark-mode .history-row,body.dark-mode .payment-wrap,body.dark-mode .payment-card,body.dark-mode .withdraw-card,body.dark-mode .withdraw-method-option,body.dark-mode .copy-profile-row{background:#1b293c;color:#e5edf5}body.dark-mode .plan-card h3,body.dark-mode .copy-profile-name{color:#e5edf5}body.dark-mode .plan-features li{border-color:#304052}body.dark-mode .withdraw-card input,body.dark-mode .withdraw-card select,body.dark-mode #paymentCurrency{background:#101827;color:#eef4fa;border-color:#344256}body.dark-mode .withdraw-method-option{border-color:#344256}body.dark-mode .withdraw-method-icon{background:#173340;color:#67e8f9}
+    body.dark-mode .menu-page{color:#eef4fa}body.dark-mode .plan-card,body.dark-mode .menu-notice,body.dark-mode .history-row,body.dark-mode .payment-wrap,body.dark-mode .payment-card,body.dark-mode .withdraw-card,body.dark-mode .withdraw-method-option{background:#1b293c;color:#e5edf5}body.dark-mode .plan-card h3{color:#e5edf5}body.dark-mode .plan-features li{border-color:#304052}body.dark-mode .withdraw-card input,body.dark-mode .withdraw-card select,body.dark-mode #paymentCurrency{background:#101827;color:#eef4fa;border-color:#344256}body.dark-mode .withdraw-method-option{border-color:#344256}body.dark-mode .withdraw-method-icon{background:#173340;color:#67e8f9}
     body.dark-mode .deposit-evidence-button{color:#67e8f9;border-color:#43b6c8}body.dark-mode .deposit-evidence-note{color:#94a3b8}
     body.dark-mode .payment-choice{background:#172235;color:#5fd4e6;border:1px solid #344256}body.dark-mode .payment-choice small{color:#94a3b8}body.dark-mode .payment-sub{color:#94a3b8}
-    @media(max-width:850px){.plan-grid{grid-template-columns:1fr 1fr}.copy-profile-row{grid-template-columns:80px 1fr 1fr}.copy-profile-row img{width:72px;height:72px}.copy-stat{border-left:0}.menu-page-title{font-size:31.5px}}
-    @media(max-width:560px){.menu-page{width:calc(100% - 22px);margin-top:14px}.plan-grid,.plan-secondary{grid-template-columns:1fr}.plan-card{padding:22px}.history-row{grid-template-columns:58px 1fr auto;padding:10px}.history-date strong{font-size:25.9px}.history-description{font-size:13.5px}.copy-profile-row{grid-template-columns:68px 1fr;gap:10px}.copy-stat{grid-column:auto;text-align:left}.copy-action{grid-column:1/-1}.payment-wrap{padding:24px 14px}}
+    @media(max-width:850px){.plan-grid{grid-template-columns:1fr 1fr}.menu-page-title{font-size:31.5px}}
+    @media(max-width:560px){.menu-page{width:calc(100% - 22px);margin-top:14px}.plan-grid,.plan-secondary{grid-template-columns:1fr}.plan-card{padding:22px}.history-row{grid-template-columns:58px 1fr auto;padding:10px}.history-date strong{font-size:25.9px}.history-description{font-size:13.5px}.payment-wrap{padding:24px 14px}}
 
     /* Responsive refinement for dashboard sections and full-width panels. */
     @media(min-width:951px){
       .dashboard{width:min(1320px,calc(100% - 64px));grid-template-columns:minmax(360px,42%) minmax(0,58%);gap:36px}
       .bottom-nav{height:78px}.nav-item{font-size:14.6px}
-      .user-wallet-panel,.mining-dashboard,.staking-dashboard,.holding-dashboard,.traders-page,.trader-profile-page,.menu-page{width:min(1320px,calc(100% - 64px));margin-left:auto;margin-right:auto}
+      .user-wallet-panel,.mining-dashboard,.staking-dashboard,.holding-dashboard,.traders-page,.menu-page{width:min(1320px,calc(100% - 64px));margin-left:auto;margin-right:auto}
       .holding-dashboard{grid-template-columns:minmax(320px,34%) minmax(0,1fr)}
     }
     @media(min-width:951px) and (max-width:1180px){
@@ -397,7 +384,7 @@
       .quick-actions{margin-top:16px}.trade-tabs{height:48px}.empty-trades{min-height:112px}
       .user-wallet-heading{align-items:flex-start}.user-wallet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
       .holding-dashboard{width:min(680px,calc(100% - 30px))}.holding-info{grid-template-columns:90px 1fr 110px}
-      .traders-page,.trader-profile-page,.account-page,.account-subpage,.fund-page,.menu-page,.holding-market,.holding-asset-detail{width:min(680px,calc(100% - 30px));margin-left:auto;margin-right:auto}
+      .traders-page,.account-page,.account-subpage,.fund-page,.menu-page,.holding-market,.holding-asset-detail{width:min(680px,calc(100% - 30px));margin-left:auto;margin-right:auto}
       .bottom-nav{height:74px}
       .plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.payment-wrap{width:min(680px,calc(100% - 30px))}
     }
@@ -407,14 +394,14 @@
       .quick-actions{gap:8px}.outline-btn{height:48px;font-size:13.5px}.btc-card{height:150px}
       .user-wallet-panel{width:calc(100% - 24px);padding:14px}.user-wallet-heading{gap:8px}.wallet-refresh{padding:8px 10px}.user-wallet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.user-wallet-card{padding:12px 10px}.user-wallet-amount{font-size:18px}
       .bottom-nav{height:68px}.nav-item{font-size:12.4px;gap:4px}.nav-item svg{width:20px;height:20px}
-      .traders-page,.trader-profile-page,.account-page,.account-subpage,.fund-page,.menu-page,.holding-market,.holding-asset-detail{width:calc(100% - 24px)}
+      .traders-page,.account-page,.account-subpage,.fund-page,.menu-page,.holding-market,.holding-asset-detail{width:calc(100% - 24px)}
       .holding-info{height:auto;min-height:82px;grid-template-columns:58px minmax(0,1fr) 72px;padding:10px}.holding-balance{font-size:13.5px}.holding-deposit{font-size:13.5px}
       .holding-subtabs{gap:8px}.holding-subtab{padding:10px 8px}.market-controls{grid-template-columns:1fr}.market-row{grid-template-columns:minmax(118px,1.3fr) repeat(3,minmax(52px,.7fr));padding:8px 6px}.market-labels{grid-template-columns:minmax(118px,1.3fr) repeat(3,minmax(52px,.7fr));padding:0 6px}
       .account-options{grid-template-columns:1fr 1fr}.account-option{height:auto;min-height:58px}.account-form-grid,.account-balance-grid,.account-referral-layout,.verification-grid{grid-template-columns:1fr}.verification-card{padding:18px 12px}.verification-file{align-items:stretch}.verification-file label{display:flex;align-items:center}
-      .plan-grid,.plan-secondary{grid-template-columns:1fr}.plan-card{padding:20px 16px}.history-row{grid-template-columns:52px minmax(0,1fr);gap:10px}.history-status{grid-column:2;text-align:right}.withdraw-card{padding:20px 14px}.withdrawal-new{margin-bottom:26px}.withdraw-method-option{padding:10px 12px}.withdraw-amount-row{grid-template-columns:minmax(0,1fr) 88px}.copy-profile-row{grid-template-columns:68px minmax(0,1fr)}
+      .plan-grid,.plan-secondary{grid-template-columns:1fr}.plan-card{padding:20px 16px}.history-row{grid-template-columns:52px minmax(0,1fr);gap:10px}.history-status{grid-column:2;text-align:right}.withdraw-card{padding:20px 14px}.withdrawal-new{margin-bottom:26px}.withdraw-method-option{padding:10px 12px}.withdraw-amount-row{grid-template-columns:minmax(0,1fr) 88px}
     }
     @media(max-width:380px){
-      .topbar{gap:10px}.brand{display:none}.dashboard,.user-wallet-panel,.traders-page,.trader-profile-page,.account-page,.account-subpage,.fund-page,.menu-page,.holding-market,.holding-asset-detail{width:calc(100% - 18px)}
+      .topbar{gap:10px}.brand{display:none}.dashboard,.user-wallet-panel,.traders-page,.account-page,.account-subpage,.fund-page,.menu-page,.holding-market,.holding-asset-detail{width:calc(100% - 18px)}
       .stat-value{font-size:18px}.summary-native-balances{max-width:150px}.quick-actions{grid-template-columns:1fr}.trade-tab{font-size:13.5px}.user-wallet-grid{grid-template-columns:1fr}.account-options{grid-template-columns:1fr}
       .market-row,.market-labels{grid-template-columns:minmax(98px,1.25fr) repeat(3,minmax(48px,.65fr));font-size:10.1px}.market-coin{gap:7px}.market-logo{width:24px;height:24px}
     }
@@ -442,7 +429,7 @@
       
       .deposit-add{bottom:calc(98px + env(safe-area-inset-bottom))}
       .trades-area{min-width:0}.empty-trades{min-height:100px}
-      .copy-profile-row,.history-row,.market-row,.trader-list-card{max-width:100%}
+      .history-row,.market-row,.trader-list-card{max-width:100%}
       .account-status-row{max-width:100%}.verification-file input{min-width:0}
     }
 
@@ -465,7 +452,6 @@
       .market-row{grid-template-columns:minmax(102px,1.25fr) repeat(3,minmax(50px,.7fr))}.market-labels{grid-template-columns:minmax(102px,1.25fr) repeat(3,minmax(50px,.7fr))}
       .market-coin{gap:6px}.market-name{overflow-wrap:anywhere}.market-price,.market-change{overflow-wrap:anywhere}
       .trader-list-card{grid-template-columns:1fr 1fr}.trader-list-profile{grid-column:1/-1}.trader-list-avatar{width:min(180px,55vw);height:min(180px,55vw)}
-      .trader-detail-card{padding:18px 10px}.trader-detail-avatar{width:min(145px,42vw);height:min(145px,42vw)}
       .account-option{font-size:11.3px}.account-option span:last-child{line-height:1.25}.account-status-row{gap:9px}.account-status-icon{width:40px;height:40px;flex:none}
       .account-status-row small{white-space:nowrap}.payment-wrap{width:calc(100% - 24px);padding:24px 12px}.payment-choice{padding:20px 12px}.withdraw-card{width:100%}
       .fund-page{margin-bottom:90px}.fund-card{padding-bottom:32px}.fund-field input,.fund-field select{height:44px}
@@ -642,7 +628,7 @@
     body.dashboard-home .user-name{margin-left:auto!important;padding:7px 0;color:#f5f7fa}
     body.dashboard-home .app-sidebar{display:none}
     body.dashboard-home .section-page{padding-left:0}
-    body.dashboard-home .bottom-nav{position:fixed;left:0;right:0;bottom:0;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));height:74px;padding:0 10px env(safe-area-inset-bottom,0px);background:#090c10;border-top:1px solid #20252b;backdrop-filter:none;z-index:25}
+    body.dashboard-home .bottom-nav{position:fixed;left:0;right:0;bottom:0;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));height:calc(74px + env(safe-area-inset-bottom,0px));padding:0 10px env(safe-area-inset-bottom,0px);background:#090c10;border-top:1px solid #20252b;backdrop-filter:none;z-index:25}
     body.dashboard-home .nav-item{gap:5px;color:#f0f2f4;font-size:13px}
     body.dashboard-home .nav-item svg{width:19px;height:19px}
     body.dashboard-home .nav-item.active{color:#13b6e7}
@@ -686,8 +672,8 @@
     }
     @media(max-width:560px){
       body.dashboard-home .topbar{height:60px;padding-left:14px;padding-right:14px;gap:12px}
-      body.dashboard-home .brand{font-size:15px}
-      body.dashboard-home .user-name{max-width:45vw;font-size:13px}
+      body.dashboard-home .brand{max-width:55vw;overflow:hidden;font-size:15px;text-overflow:ellipsis;white-space:nowrap}
+      body.dashboard-home .user-name{max-width:38vw;overflow:hidden;font-size:13px;text-overflow:ellipsis;white-space:nowrap}
       body.dashboard-home .pro-shell{width:calc(100% - 24px);margin-top:14px}
       body.dashboard-home .dashboard-home-grid{gap:20px}
       body.dashboard-home .dashboard-home-left{gap:12px}
@@ -700,7 +686,14 @@
       body.dashboard-home .dashboard-home-left .btc-card{height:180px}
       body.dashboard-home .trade-tabs{margin-bottom:12px}
       body.dashboard-home .empty-trades{height:90px}
-      body.dashboard-home .bottom-nav{height:68px;padding-bottom:env(safe-area-inset-bottom)}
+      body.dashboard-home .bottom-nav{height:calc(68px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px)}
+    }
+    @media(max-width:380px){
+      body.dashboard-home .topbar{padding-left:10px;padding-right:10px;gap:8px}
+      body.dashboard-home .brand{max-width:48vw;font-size:13px}
+      body.dashboard-home .user-name{max-width:34vw;font-size:12px}
+      body.dashboard-home .summary-card .stat-label{font-size:9px}
+      body.dashboard-home .dashboard-shortcuts .outline-btn{font-size:10px}
     }
 
   </style>
@@ -924,7 +917,7 @@
           <button type="button" class="trade-mode-btn" data-trade-mode="untimed">UNTIMED</button>
         </div>
         <div class="trade-exec-grid">
-          <div class="trade-exec-field"><label for="tradeAmountUsd">Amount (USD)</label><input id="tradeAmountUsd" type="number" min="1" step="any" placeholder="100.00"></div>
+          <div class="trade-exec-field"><label for="tradeAmountUsd">Amount (USD)</label><input id="tradeAmountUsd" type="number" min="0.01" step="0.01" placeholder="100.00"></div>
           <div class="trade-exec-field"><label for="tradeLeverage">Leverage</label><select id="tradeLeverage"><option value="1">1x</option><option value="5">5x</option><option value="10">10x</option><option value="25" selected>25x</option><option value="50">50x</option><option value="100">100x</option></select></div>
           <div class="trade-exec-field" id="tradeDurationWrap"><label for="tradeDuration">Time (Minutes)</label><input id="tradeDuration" type="number" min="1" max="1440" value="5" placeholder="5"></div>
           <div class="trade-exec-field" id="tradeTpWrap" style="display:none"><label for="tradeTakeProfit">Take Profit (USD)</label><input id="tradeTakeProfit" type="number" min="0" step="any" placeholder="Optional"></div>
@@ -1068,28 +1061,6 @@
     </div>
   </section>
 
-  <section class="section-page" id="traderDetailPage" aria-label="Trader profile">
-    <div class="trader-profile-page">
-      <button type="button" class="trader-page-back" id="traderDetailBack">← Back to My Traders</button>
-      <div class="trader-detail-card">
-        <div class="trader-detail-left">
-          <img id="detailTraderImage" class="trader-detail-avatar" src="" alt="Trader profile">
-          <h1 id="detailTraderName" class="trader-detail-name"></h1>
-          <button type="button" class="trader-detail-copy" id="detailCopyButton">▣ &nbsp; Copy</button>
-        </div>
-        <div class="trader-detail-stats">
-          <div class="trader-detail-stat"><span>TRADES</span><strong id="detailTrades">—</strong></div>
-          <div class="trader-detail-stat"><span>TOTAL WINS</span><strong id="detailWins">—</strong></div>
-          <div class="trader-detail-stat"><span>FOLLOWERS</span><strong id="detailFollowers">—</strong></div>
-          <div class="trader-detail-stat"><span>TOTAL LOSSES</span><strong id="detailLosses">—</strong></div>
-          <div class="trader-detail-stat"><span>WIN PERCENT</span><strong id="detailWinPercent">—</strong></div>
-          <div class="trader-detail-stat"><span>PROFIT SHARE</span><strong id="detailProfitShare">—</strong></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
   <section class="section-page" id="plansPage" aria-label="Plans">
     <div class="menu-page"><h1 class="menu-page-title">Plans</h1><h2 class="plan-section-title">Trading</h2>
       <div class="plan-grid">
@@ -1145,9 +1116,6 @@
         </form>
       </div>
     </div>
-  </section>
-  <section class="section-page" id="copyTradingPage" aria-label="Copy Trading">
-    <div class="menu-page"><h1 class="menu-page-title">Copy Trading</h1><div class="copy-page-list" id="copyTradingList"></div></div>
   </section>
   <section class="section-page" id="planPaymentPage" aria-label="Plan payment">
     <div class="payment-wrap"><div id="planPaymentHeading" style="font-size:14.6px;color:#69757d;text-transform:uppercase">PURCHASE TRADING BALANCE TOTAL</div><h1 id="planPaymentAmount">$0.00</h1><p class="payment-sub">SELECT DEPOSIT METHOD</p><button class="payment-choice" id="depositCryptoChoice">Deposit Crypto<small>deposit supported crypto currencies</small></button><button class="payment-choice" id="bitcoinChoice">Bitcoin<small>Deposit via Bitcoin</small></button><a href="buy-crypto.html" class="payment-choice" id="buyCryptoLink" style="background:transparent;text-decoration:none">BUY CRYPTO</a></div>
@@ -1220,23 +1188,6 @@
     <div class="modal"><h3 id="modalTitle">Dashboard</h3><p id="modalText"></p><button class="modal-close" id="modalClose">Close</button></div>
   </div>
 
-  <div class="modal-backdrop" id="copyModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="copyModalTitle">
-    <div class="modal">
-      <h3 id="copyModalTitle">Copy Trader</h3>
-      <p id="copyModalSubtitle" style="margin:0 0 14px"></p>
-      <form id="copyAllocationForm">
-        <div class="fund-field"><label for="copyCurrency">Wallet Currency</label><select id="copyCurrency"><option value="USDT">USDT</option><option value="USD">USD</option></select></div>
-        <div class="fund-field"><label for="copyAmount">Allocation Amount</label><input id="copyAmount" type="number" min="1" step="any" placeholder="Enter amount to allocate" required></div>
-        <div class="fund-field"><label for="copyStopLoss">Stop Loss % (optional)</label><input id="copyStopLoss" type="number" min="1" max="100" step="1" placeholder="e.g. 25"></div>
-        <p id="copyModalFeedback" class="fund-feedback" aria-live="polite" style="margin:4px 0 10px"></p>
-        <div style="display:flex;gap:8px">
-          <button type="submit" id="copyConfirmBtn" class="modal-close" style="flex:1;margin-top:0">Start Copying</button>
-          <button type="button" id="copyCancelBtn" class="modal-close" style="margin-top:0;background:#64748b">Cancel</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
   <script>
 
     // SynergyechoTrade Supabase configuration — use the same public publishable key as admin.html.
@@ -1260,6 +1211,18 @@
       const authenticatedUser = sessionData.session.user;
       let stakingUserId = authenticatedUser.id;
       const metadata = authenticatedUser.user_metadata || {};
+      const countryCurrencies = window.SYNERGY_COUNTRY_CURRENCIES || {};
+      const unsupportedFxCurrencies = new Set(window.SYNERGY_UNSUPPORTED_FX_CURRENCIES || []);
+      const supportedDisplayCurrencies = new Set(
+        Object.values(countryCurrencies).filter(code => !unsupportedFxCurrencies.has(code))
+      );
+      const metadataDisplayCurrency = String(metadata.display_currency || '').toUpperCase();
+      const legacyCurrency = String(metadata.currency || '').toUpperCase();
+      const countryDisplayCurrency = countryCurrencies[metadata.country];
+      const preferredDisplayCurrency = countryDisplayCurrency
+        || (supportedDisplayCurrencies.has(metadataDisplayCurrency) ? metadataDisplayCurrency : '')
+        || (supportedDisplayCurrencies.has(legacyCurrency) ? legacyCurrency : '')
+        || 'USD';
       const metadataName = [
         metadata.first_name || metadata.firstName || '',
         metadata.last_name || metadata.lastName || ''
@@ -1450,9 +1413,6 @@
       let currentTransactions = [];
       let currentBalances = new Map();
       let currentAccountBalances = new Map();
-      let copyEligibilityUsdRates = null;
-      let copyEligibilityBalanceUsd = null;
-      let copyEligibilityReady = false;
       let accountBalancesReady = false;
       let walletDataReady = false;
       let sharedUsdBalance = null;
@@ -1470,9 +1430,18 @@
       const moneyText = (amount, currency) => `${safeText(currency)} ${Number(amount || 0).toLocaleString('en-US',{minimumFractionDigits:currency === 'USDT' ? 2 : 2,maximumFractionDigits:currency === 'USDT' ? 8 : 2})}`;
       const accountTypeLabels = {trading:'Trading Balance',holding:'Holding Balance',staking:'Staking Balance'};
       const historyPageSize = 500;
-      const sharedUsdFormatter = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:8});
+      let dashboardDisplayCurrencyRate = preferredDisplayCurrency === 'USD' ? 1 : null;
+      const dashboardMoneyFormatter = new Intl.NumberFormat(undefined, {style:'currency',currency:preferredDisplayCurrency,minimumFractionDigits:2,maximumFractionDigits:2});
+      let customerProfitUsd = null;
+      function formatDashboardUsd(value) {
+        if (!Number.isFinite(value) || dashboardDisplayCurrencyRate === null) return 'Unavailable';
+        return dashboardMoneyFormatter.format(value * dashboardDisplayCurrencyRate);
+      }
+      function renderCustomerProfitSummary() {
+        summaryProfit.textContent = customerProfitUsd === null ? 'Unavailable' : formatDashboardUsd(customerProfitUsd);
+      }
       function renderSharedUsdBalance(value) {
-        const display = Number.isFinite(value) && value >= 0 ? sharedUsdFormatter.format(value) : 'Unavailable';
+        const display = Number.isFinite(value) && value >= 0 ? formatDashboardUsd(value) : 'Unavailable';
         const portfolioTotal = document.getElementById('summaryTotal');
         const miningBalance = document.getElementById('miningBalanceValue');
         const stakingBalance = document.getElementById('stakingBalanceValue');
@@ -1484,7 +1453,7 @@
         if (miningBalance) miningBalance.textContent = display;
         if (stakingBalance) stakingBalance.textContent = display;
         if (holdingPortfolio) holdingPortfolio.textContent = display;
-        if (holdingSummary) holdingSummary.innerHTML = `<strong>${safeText(display)}</strong><br>USD · Holding Balance`;
+        if (holdingSummary) holdingSummary.innerHTML = `<strong>${safeText(display)}</strong><br>${safeText(preferredDisplayCurrency)} · Holding Balance`;
         if (holdingGrid) holdingGrid.innerHTML = `<article class="user-wallet-card"><div class="user-wallet-currency">HOLDING BALANCE</div><div class="user-wallet-amount">${safeText(display)}</div></article>`;
         if (stakeFormBalance) stakeFormBalance.textContent = display;
         renderSummaryNativeBalances(display);
@@ -1540,21 +1509,6 @@
           console.error('Shared USD balance could not be loaded:', error);
           renderSharedUsdBalance(null);
         }
-      }
-      function refreshCopyEligibilityBalance(){
-        copyEligibilityReady=false;
-        copyEligibilityBalanceUsd=null;
-        if(!walletDataReady||!copyEligibilityUsdRates)return;
-        let totalUsd=0;
-        for(const wallet of currentWallets){
-          const balance=Number(currentBalances.get(String(wallet.id))?.balance??0);
-          const rate=Number(copyEligibilityUsdRates[String(wallet.currency_code||'').toUpperCase()]);
-          if(!Number.isFinite(balance)||balance<0||!Number.isFinite(rate)||rate<=0)return;
-          totalUsd+=balance*rate;
-        }
-        if(!Number.isFinite(totalUsd))return;
-        copyEligibilityBalanceUsd=totalUsd;
-        copyEligibilityReady=true;
       }
       function renderWithdrawalSources() {
         const source = document.getElementById('withdrawAccount');
@@ -1659,7 +1613,6 @@
       const summaryProfit = document.getElementById('summaryProfit');
       const summaryNativeBalances = document.getElementById('summaryNativeBalances');
       const summaryDataStatus = document.getElementById('summaryDataStatus');
-      const usdFormatter = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
       async function loadCustomerProfitSummary() {
         try {
@@ -1679,24 +1632,23 @@
             if (row.direction === 'debit') return total - amount;
             throw new Error('Unknown profit adjustment direction returned by the server.');
           }, 0);
-          summaryProfit.textContent = usdFormatter.format(netProfit);
+          customerProfitUsd = netProfit;
+          renderCustomerProfitSummary();
           return true;
         } catch (error) {
           console.error('Profit summary could not be loaded:', error);
-          summaryProfit.textContent = 'Unavailable';
+          customerProfitUsd = null;
+          renderCustomerProfitSummary();
           return false;
         }
       }
 
       async function loadUserFinancialSummary() {
         const profitSummaryPromise = loadCustomerProfitSummary();
-        copyEligibilityUsdRates=null;
-        copyEligibilityReady=false;
-        copyEligibilityBalanceUsd=null;
         summaryDataStatus.classList.remove('is-error');
         summaryDataStatus.textContent = 'Loading confirmed deposits and reference exchange rates…';
         summaryDeposit.textContent = '—';
-        renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : sharedUsdFormatter.format(sharedUsdBalance));
+        renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : formatDashboardUsd(sharedUsdBalance));
         const depositRowsPromise = fetchAllHistoryRows((from, to) => synergySupabase.from('deposits')
           .select('id,amount,currency,credited_amount')
           .eq('user_id', authenticatedUser.id)
@@ -1706,7 +1658,7 @@
           .range(from, to))
           .then(rows => ({ rows }), error => ({ error }));
         const referenceRatesPromise = Promise.allSettled([
-          fetch('https://api.frankfurter.dev/v2/rates?base=USD&quotes=EUR,GBP')
+          fetch('https://open.er-api.com/v6/latest/USD')
             .then(response => {
               if (!response.ok) throw new Error('Daily currency reference rates are temporarily unavailable.');
               return response.json();
@@ -1723,9 +1675,19 @@
         const usdtData = usdtRateResult.status === 'fulfilled' ? usdtRateResult.value : null;
         if (fiatRateResult.status === 'rejected') console.error('Fiat reference rates could not be loaded:', fiatRateResult.reason);
         if (usdtRateResult.status === 'rejected') console.error('USDT market price could not be loaded:', usdtRateResult.reason);
-        const rates = Object.fromEntries((Array.isArray(fiatData) ? fiatData : []).map(item => [String(item.quote || '').toUpperCase(), Number(item.rate)]));
+        const rates = fiatData?.result === 'success' && fiatData.rates && typeof fiatData.rates === 'object'
+          ? Object.fromEntries(Object.entries(fiatData.rates).map(([code, rate]) => [String(code).toUpperCase(), Number(rate)]))
+          : {};
         const usdtPrice = usdtData && usdtData.coins && usdtData.coins['coingecko:tether'] && Number(usdtData.coins['coingecko:tether'].price);
         const depositStatusMessages = [];
+        const displayRate = preferredDisplayCurrency === 'USD' ? 1 : Number(rates[preferredDisplayCurrency]);
+        dashboardDisplayCurrencyRate = Number.isFinite(displayRate) && displayRate > 0 ? displayRate : null;
+        renderSharedUsdBalance(sharedUsdBalance);
+        renderCustomerProfitSummary();
+        if (dashboardDisplayCurrencyRate === null) {
+          depositStatusMessages.push(`A ${preferredDisplayCurrency} exchange rate is unavailable; dashboard balances cannot be converted.`);
+          summaryDataStatus.classList.add('is-error');
+        }
         if (depositResult.error) {
           console.error('Confirmed deposits could not be loaded:', depositResult.error);
           summaryDeposit.textContent = 'Unavailable';
@@ -1767,7 +1729,7 @@
             }
           }
           if (confirmedDeposits.length === 0 || calculatedDeposits > 0) {
-            summaryDeposit.textContent = usdFormatter.format(confirmedDepositsUsd);
+            summaryDeposit.textContent = formatDashboardUsd(confirmedDepositsUsd);
           } else {
             summaryDeposit.textContent = 'Unavailable';
           }
@@ -1777,22 +1739,8 @@
           }
         }
 
-        copyEligibilityUsdRates=null;
-        if (Number.isFinite(Number(rates.EUR)) && Number(rates.EUR) > 0
-            && Number.isFinite(Number(rates.GBP)) && Number(rates.GBP) > 0
-            && Number.isFinite(usdtPrice) && usdtPrice > 0) {
-          copyEligibilityUsdRates={USD:1,USDT:usdtPrice,EUR:1/Number(rates.EUR),GBP:1/Number(rates.GBP)};
-          refreshCopyEligibilityBalance();
-        } else {
-          copyEligibilityReady=false;
-          copyEligibilityBalanceUsd=null;
-          depositStatusMessages.push('Copy-trading balance conversion is unavailable.');
-        }
-        if (!copyEligibilityReady) {
-          depositStatusMessages.push('Available wallet balances could not be verified for copy trading.');
-        }
-        const rateDates = [...new Set((Array.isArray(fiatData) ? fiatData : []).map(item => item.date).filter(Boolean))];
-        if (rateDates.length) depositStatusMessages.push(`FX reference date: ${safeText(rateDates.join(', '))}.`);
+        if (fiatData?.time_last_update_utc) depositStatusMessages.push(`FX reference rates updated ${safeText(fiatData.time_last_update_utc)}.`);
+        depositStatusMessages.push(`Dashboard balances display in ${preferredDisplayCurrency}; wallet and transaction currencies remain unchanged.`);
         const profitAvailable = await profitSummaryPromise;
         depositStatusMessages.push(profitAvailable
           ? 'Profit shows net recorded adjustments and is separate from Portfolio Total.'
@@ -1806,7 +1754,6 @@
       async function loadUserWalletData() {
         walletDataReady = false;
         loadSharedUsdBalance();
-        refreshCopyEligibilityBalance();
         accountBalancesReady = false;
         renderWithdrawalSources();
         setWalletStatus('Refreshing wallet data…');
@@ -1848,8 +1795,7 @@
           currentTransactions = [];
           walletDataReady = true;
           currentBalances = new Map();
-          renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : sharedUsdFormatter.format(sharedUsdBalance));
-          refreshCopyEligibilityBalance();
+          renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : formatDashboardUsd(sharedUsdBalance));
           renderWithdrawalSources();
           renderUserWallets(); renderUserTransactions();
           setWalletStatus('No wallets are linked to this account.');
@@ -1872,8 +1818,7 @@
         }
         currentBalances = new Map((balancesData || []).map(row => [String(row.wallet_id), row]));
         walletDataReady = true;
-        renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : sharedUsdFormatter.format(sharedUsdBalance));
-        refreshCopyEligibilityBalance();
+        renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : formatDashboardUsd(sharedUsdBalance));
         renderWithdrawalSources();
 
         let txData;
@@ -1897,7 +1842,7 @@
         currentTransactions = txData;
         renderUserWallets();
         renderUserTransactions();
-        renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : sharedUsdFormatter.format(sharedUsdBalance));
+        renderSummaryNativeBalances(sharedUsdBalance === null ? 'Unavailable' : formatDashboardUsd(sharedUsdBalance));
         transactionStatus.textContent = `${currentTransactions.length} wallet transaction(s) loaded.`;
         setWalletStatus(`Updated ${new Date().toLocaleTimeString()}.`);
         if (holdingWalletStatus) holdingWalletStatus.textContent = walletStatus?.textContent || `Updated ${new Date().toLocaleTimeString()}.`;
@@ -2668,7 +2613,7 @@
       selectedStakeCoin=ticker;
       document.getElementById('stakeFormTitle').textContent=`STAKE ${ticker}`;
       document.getElementById('stakeFormQuestion').textContent=`how much ${ticker} would you like to stake?`;
-      document.getElementById('stakeFormBalance').textContent=sharedUsdBalance===null?'Unavailable':sharedUsdFormatter.format(sharedUsdBalance);
+      document.getElementById('stakeFormBalance').textContent=sharedUsdBalance===null?'Unavailable':formatDashboardUsd(sharedUsdBalance);
       document.getElementById('stakeAmount').value='';
       document.getElementById('stakeFeedback').textContent='';
       document.getElementById('stakePeriod').value='30';
@@ -2802,7 +2747,7 @@
     document.getElementById('stakingDeposit').addEventListener('click',()=>openFundPage('Staking Balance'));
     document.getElementById('holdingDeposit').addEventListener('click',e=>{e.preventDefault();openFundPage('Holding Balance');});
     document.getElementById('holdingBuyAssets')?.addEventListener('click',e=>{e.preventDefault();showSection('Tradeables');});
-    document.querySelectorAll('.drawer-link[data-menu-section]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();if(link.dataset.menuSection==='CopyTrading'){openMyTraders();closeDrawer();}else{showSection(link.dataset.menuSection);}}));
+    document.querySelectorAll('.drawer-link[data-menu-section]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();if(link.dataset.menuSection==='CopyTrading'){openMyTraders();closeDrawer();}else{showSection(link.dataset.menuSection);closeDrawer();}}));
     document.getElementById('depositAdd').addEventListener('click',()=>openFundPage('Deposit Balance'));
     let chosenPlan={name:'Trading plan',price:0};
     document.querySelectorAll('.plan-buy').forEach(button=>button.addEventListener('click',()=>{
@@ -2992,7 +2937,7 @@
       if(sellBtn)sellBtn.disabled=true;
       fb.textContent=`Submitting ${side.toUpperCase()} order…`;
       try{
-        const {error}=await synergySupabase.rpc('place_user_trade',{
+        const {data,error}=await synergySupabase.rpc('place_user_trade',{
           p_symbol:activeMarketCoin?.symbol||'BTCUSD',
           p_side:side,
           p_mode:activeTradeMode,
@@ -3002,12 +2947,12 @@
           p_take_profit:activeTradeMode==='untimed'&&tpRaw?Number(tpRaw):null,
           p_stop_loss:activeTradeMode==='untimed'&&slRaw?Number(slRaw):null,
           p_entry_price:Number(activeMarketCoin?.price)||null,
-          p_currency:'USDT',
+          p_currency:'AUTO',
           p_idempotency_key:pendingTradeKey
         });
         if(error)throw error;
         pendingTradeKey=null;
-        fb.textContent=`${side.toUpperCase()} ${activeMarketCoin?.symbol||'BTCUSD'} order opened for $${amount.toFixed(2)}.`;
+        fb.textContent=`${side.toUpperCase()} ${activeMarketCoin?.symbol||'BTCUSD'} order opened for $${amount.toFixed(2)} using ${data?.currency||'USD/USDT'} balance.`;
         document.getElementById('tradeAmountUsd').value='';
         await Promise.all([loadCopyTradingData(),loadUserWalletData()]);
       }catch(err){
@@ -3273,15 +3218,30 @@
     let myTraders = [...fallbackTraders];
     let activeSubscriptions = [];
     let userCopiedTrades = [];
-    let selectedCopyTrader = null;
+    const COPY_ALLOCATION_AMOUNT = 50;
+    const COPY_MINIMUM_WALLET_BALANCE = 200;
 
-    function renderCopyTradingLists() {
-      document.getElementById('copyTradingList').innerHTML=myTraders.map((trader,index)=>`<article class="copy-profile-row"><img src="${trader.image}" alt="${trader.name}" onerror="this.style.visibility='hidden'"><div class="copy-profile-name">${trader.name}<br><small style="color:#7b8790">Trader</small></div><div class="copy-stat"><strong>${trader.winRate||'—'}</strong><small>Win Rate</small></div><div class="copy-stat"><strong>${trader.followers||'—'}</strong><small>Followers</small></div><div class="copy-stat"><strong>${trader.profitShare||'20%'}</strong><small>Profit Share</small></div><button class="copy-action" data-copy-index="${index}">▣ &nbsp; Copy</button></article>`).join('');
+    function isTraderActivelyCopied(trader) {
+      return Boolean(trader?.id && activeSubscriptions.some(subscription =>
+        subscription.status === 'active' && String(subscription.trader_id) === String(trader.id)
+      ));
     }
+
+    function renderActiveCopySubscriptions() {
+      const active = activeSubscriptions.filter(subscription => subscription.status === 'active');
+      const markup = active.map(subscription => {
+        const traderName = myTraders.find(trader =>
+          String(trader.id) === String(subscription.trader_id)
+        )?.name || 'Master Trader';
+        return `<div class="copy-sub-card"><div><strong>Copying ${safeText(traderName)}</strong><small>Allocated: ${Number(subscription.allocated_amount).toFixed(2)} ${safeText(subscription.currency_code)} · Equity: ${Number(subscription.current_equity).toFixed(2)} ${safeText(subscription.currency_code)}</small></div><button type="button" class="copy-sub-stop" data-stop-sub="${safeText(subscription.id)}">Stop</button></div>`;
+      }).join('');
+      const homeList = document.getElementById('activeCopySubs');
+      if (homeList) homeList.innerHTML = markup;
+    }
+
     function renderCopiedTrades() {
       const msgEl = document.getElementById('tradeMessage');
       const listEl = document.getElementById('copiedTradesList');
-      const subsEl = document.getElementById('activeCopySubs');
       const filtered = userCopiedTrades.filter(t => (t.status || 'open') === activeTradeTab);
       msgEl.style.display = filtered.length ? 'none' : 'flex';
       msgEl.textContent = activeTradeTab === 'open' ? 'NO OPEN TRADES' : 'NO CLOSED TRADES';
@@ -3289,59 +3249,69 @@
         const pnl = Number(t.pnl || 0);
         const pnlColor = pnl >= 0 ? '#159b42' : '#e34c59';
         const traderName = myTraders.find(tr => tr.id === t.trader_id)?.name || 'Master Trader';
-        return `<div class="trade-item"><div><strong>${safeText(t.symbol)} · ${safeText(String(t.side || '').toUpperCase())}</strong><small>${safeText(traderName)} · Entry $${Number(t.entry_price).toLocaleString()}</small></div><div style="text-align:right"><strong>$${Number(t.amount).toFixed(2)}</strong><small style="color:${pnlColor}">${t.status === 'closed' ? (pnl >= 0 ? '+' : '') + '$' + pnl.toFixed(2) : 'OPEN'}</small></div></div>`;
+        const content = `<div><strong>${safeText(t.symbol)} · ${safeText(String(t.side || '').toUpperCase())}</strong><small>${safeText(traderName)} · Entry $${Number(t.entry_price).toLocaleString()}</small></div><div style="text-align:right"><strong>$${Number(t.amount).toFixed(2)}</strong><small style="color:${pnlColor}">${t.status === 'closed' ? (pnl >= 0 ? '+' : '') + '$' + pnl.toFixed(2) : 'OPEN'}</small></div>`;
+        if (t.trader_id === null && t.status === 'open' && t.id) {
+          return `<button type="button" class="trade-item" data-trade-id="${safeText(t.id)}" aria-label="View ${safeText(t.symbol)} trade details">${content}</button>`;
+        }
+        return `<div class="trade-item">${content}</div>`;
       }).join('');
-      subsEl.innerHTML = activeSubscriptions.filter(s => s.status === 'active').map(s => {
-        const traderName = myTraders.find(tr => tr.id === s.trader_id)?.name || 'Master Trader';
-        return `<div class="copy-sub-card"><div><strong>Copying ${safeText(traderName)}</strong><small>Allocated: ${Number(s.allocated_amount).toFixed(2)} ${safeText(s.currency_code)} · Equity: ${Number(s.current_equity).toFixed(2)} ${safeText(s.currency_code)}</small></div><button type="button" class="copy-sub-stop" data-stop-sub="${safeText(s.id)}">Stop</button></div>`;
-      }).join('');
+      renderActiveCopySubscriptions();
       const activeCount = activeSubscriptions.filter(s => s.status === 'active').length;
       const myTradersBtn = document.getElementById('myTraders');
       if (myTradersBtn) myTradersBtn.textContent = `MY TRADERS (${activeCount})`;
     }
-    const copyModalBackdrop = document.getElementById('copyModalBackdrop');
-    function openCopyModal(trader) {
+    document.getElementById('copiedTradesList').addEventListener('click', event => {
+      const card = event.target.closest('[data-trade-id]');
+      if (!card) return;
+      const target = new URL('trading.html', window.location.href);
+      target.searchParams.set('current', 'trade');
+      target.searchParams.set('trade', card.dataset.tradeId);
+      window.location.assign(target.href);
+    });
+    function getEligibleCopyCurrency() {
+      const hasMinimumBalance = currency => {
+        const wallet = currentWallets.find(item =>
+          String(item.currency_code || '').toUpperCase() === currency
+        );
+        const balance = Number(currentBalances.get(String(wallet?.id))?.balance ?? 0);
+        return Boolean(wallet && Number.isFinite(balance) && balance >= COPY_MINIMUM_WALLET_BALANCE);
+      };
+      if (hasMinimumBalance('USD')) return 'USD';
+      if (hasMinimumBalance('USDT')) return 'USDT';
+      return null;
+    }
+
+    async function startCopyTrader(trader, button) {
       if (!trader) return;
+      if (isTraderActivelyCopied(trader)) {
+        showModal('Already Copying', `You are already copying ${trader.name}. Manage this subscription under Copy Trading.`);
+        return;
+      }
       if (!trader.id) {
         showModal('Copy Trading Setup Required', `No active trader record is available for ${trader.name} yet.`);
         return;
       }
-      if(!copyEligibilityReady){
-        showModal('Eligibility Could Not Be Verified','Your available wallet balance could not be verified. Please refresh your wallet balances and try again.');
+      if (!walletDataReady) {
+        showModal('Wallet Balance Unavailable', 'Wallet balances are still loading or could not be verified. Refresh your balances and try again.');
         return;
       }
-      if(copyEligibilityBalanceUsd<200){
-        showModal('Copy Trader','You need at least $200.00 in your account to copy this Trader, this amount will not be deducted from your account');
+      const currency = getEligibleCopyCurrency();
+      if (!currency) {
+        showModal('Copy Trader', 'Keep at least 200 USD or 200 USDT in one wallet to copy a trader.');
         return;
       }
-      selectedCopyTrader = trader;
-      document.getElementById('copyModalTitle').textContent = `Copy ${trader.name}`;
-      document.getElementById('copyModalSubtitle').textContent = `Profit share: ${trader.profitShare || '20%'}. Choose the amount you want to allocate from your wallet to this trader.`;
-      document.getElementById('copyAmount').value = '';
-      document.getElementById('copyStopLoss').value = '';
-      document.getElementById('copyModalFeedback').textContent = '';
-      copyModalBackdrop.classList.add('show');
-    }
-    document.getElementById('copyCancelBtn').addEventListener('click', () => copyModalBackdrop.classList.remove('show'));
-    copyModalBackdrop.addEventListener('click', e => { if (e.target === copyModalBackdrop) copyModalBackdrop.classList.remove('show'); });
-    document.getElementById('copyAllocationForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      if (!selectedCopyTrader?.id) return;
-      const btn = document.getElementById('copyConfirmBtn');
-      const fb = document.getElementById('copyModalFeedback');
-      const amount = Number(document.getElementById('copyAmount').value);
-      const currency = document.getElementById('copyCurrency').value;
-      const slRaw = document.getElementById('copyStopLoss').value.trim();
-      const stopLoss = slRaw ? Number(slRaw) : null;
-      if (!Number.isFinite(amount) || amount <= 0) { fb.textContent = 'Enter a valid allocation amount.'; return; }
-      btn.disabled = true; btn.textContent = 'Starting…'; fb.textContent = '';
+      if (!window.confirm('By copying this trader, you agree to SynergyechoTrade’s Copy Trading terms and risk disclosure. Continue?')) return;
+      if (button) {
+        button.disabled = true;
+        button.textContent = 'Copying…';
+      }
       try {
         const { data, error } = await synergySupabase.functions.invoke('copy-trade-start', {
           body: {
-            p_trader_id: selectedCopyTrader.id,
-            p_amount: amount,
+            p_trader_id: trader.id,
+            p_amount: COPY_ALLOCATION_AMOUNT,
             p_currency: currency,
-            p_stop_loss_pct: stopLoss,
+            p_stop_loss_pct: null,
             p_idempotency_key: crypto.randomUUID()
           }
         });
@@ -3353,27 +3323,39 @@
           }
           throw error;
         }
-        if (!data?.success) throw new Error(data?.error || 'Copy trading could not be started.');
-        copyModalBackdrop.classList.remove('show');
-        showModal('Copy Trading Active', `Allocated ${amount} ${currency} to ${selectedCopyTrader.name}.`);
+        if (!data?.success || !data?.subscription_id) {
+          throw new Error(data?.error || 'Copy trading could not be started.');
+        }
+        activeSubscriptions = [
+          ...activeSubscriptions.filter(subscription => String(subscription.id) !== String(data.subscription_id)),
+          {
+            id: data.subscription_id,
+            trader_id: trader.id,
+            status: 'active',
+            allocated_amount: COPY_ALLOCATION_AMOUNT,
+            current_equity: COPY_ALLOCATION_AMOUNT,
+            currency_code: currency
+          }
+        ];
+        if (button) {
+          button.disabled = true;
+          button.textContent = '✓ Copying';
+          button.setAttribute('aria-label', `Already copying ${trader.name}`);
+        }
+        renderTraders(document.getElementById('traderSearch')?.value || '');
+        renderCopiedTrades();
         await Promise.all([loadCopyTradingData(), loadUserWalletData()]);
       } catch (err) {
-        const errorMessage=typeof err?.message==='string'?err.message:'Could not start copy trading.';
-        if(/minimum available account balance/i.test(errorMessage)){
-          copyModalBackdrop.classList.remove('show');
-          showModal(
-            'Copy Trader',
-            'You need at least $200.00 in your account to copy this Trader, this amount will not be deducted from your account',
-            'OK'
-          );
-        }else{
-          fb.textContent=errorMessage;
+        if (button) {
+          button.disabled = false;
+          button.textContent = '▣ Copy';
+          button.setAttribute('aria-label', `Copy ${trader.name}`);
         }
-      } finally {
-        btn.disabled = false; btn.textContent = 'Start Copying';
+        const errorMessage = typeof err?.message === 'string' ? err.message : 'Could not start copy trading.';
+        showModal('Unable to Copy Trader', errorMessage);
       }
-    });
-    document.getElementById('activeCopySubs').addEventListener('click', async e => {
+    }
+    async function handleStopCopySubscription(e) {
       const btn = e.target.closest('[data-stop-sub]');
       if (!btn) return;
       const subId = btn.dataset.stopSub;
@@ -3390,7 +3372,8 @@
         showModal('Unable to Stop', err.message || 'Could not stop copy trading.');
         btn.disabled = false; btn.textContent = 'Stop';
       }
-    });
+    }
+    document.getElementById('activeCopySubs').addEventListener('click', handleStopCopySubscription);
     async function loadCopyTradingData() {
       try {
         const [trRes, subRes, tradesRes, directRes] = await Promise.all([
@@ -3429,30 +3412,32 @@
         })) : [];
         userCopiedTrades = [...copied, ...direct].sort((a, b) => new Date(b.opened_at) - new Date(a.opened_at));
       } catch (_) {}
-      renderCopyTradingLists();
       renderTraders(document.getElementById('traderSearch')?.value || '');
       renderCopiedTrades();
     }
     loadCopyTradingData();
-    document.getElementById('copyTradingList').addEventListener('click',e=>{const b=e.target.closest('[data-copy-index]');if(!b)return;openCopyModal(myTraders[Number(b.dataset.copyIndex)]);});
 
     const tradersList = document.getElementById('tradersList');
     function renderTraders(query='') {
       const q=query.trim().toLowerCase();
       const matches=myTraders.filter(t=>t.name.toLowerCase().includes(q));
-      tradersList.innerHTML=matches.map(t=>`
-        <article class="trader-list-card" data-trader-name="${t.name}">
+      tradersList.innerHTML=matches.map(t=>{
+        const copying=isTraderActivelyCopied(t);
+        const copyLabel=copying?'✓ &nbsp; Copying':'▣ &nbsp; Copy';
+        return `
+        <article class="trader-list-card">
           <div class="trader-list-profile">
             <img class="trader-list-avatar" src="${t.image}" alt="${t.name}" onerror="this.style.visibility='hidden'">
             <h2 class="trader-list-name">${t.name}</h2>
             <div class="trader-list-role">Trader</div>
             <p class="trader-list-bio">${t.bio}</p>
-            <button type="button" class="trader-copy-btn" data-copy-trader="${t.name}">▣ &nbsp; Copy</button>
+            <button type="button" class="trader-copy-btn" data-copy-trader="${t.name}" ${copying?'disabled aria-label=\"Already copying this trader\"':''}>${copyLabel}</button>
           </div>
           <div class="trader-list-stat"><strong>${t.winRate}</strong><span>Win Rate</span></div>
           <div class="trader-list-stat"><strong>${t.followers}</strong><span>Followers</span></div>
           <div class="trader-list-stat"><strong>${t.profitShare}</strong><span>Profit Share</span></div>
-        </article>`).join('') || '<p>No traders found.</p>';
+        </article>`;
+      }).join('') || '<p>No traders found.</p>';
     }
     function showOnlyPage(pageId) {
       document.querySelectorAll('.section-page').forEach(page=>page.classList.toggle('active',page.id===pageId));
@@ -3462,31 +3447,12 @@
       renderTraders(document.getElementById('traderSearch').value);
       showOnlyPage('myTradersPage');
     }
-    function openTraderProfile(name) {
-      const t=myTraders.find(item=>item.name===name);
-      if(!t) return;
-      document.getElementById('detailTraderImage').src=t.image;
-      document.getElementById('detailTraderImage').alt=t.name;
-      document.getElementById('detailTraderName').textContent=t.name;
-      document.getElementById('detailTrades').textContent=t.trades;
-      document.getElementById('detailWins').textContent=t.wins;
-      document.getElementById('detailFollowers').textContent=t.followers;
-      document.getElementById('detailLosses').textContent=t.losses;
-      document.getElementById('detailWinPercent').textContent=t.winRate;
-      document.getElementById('detailProfitShare').textContent=t.profitShare;
-      document.getElementById('detailCopyButton').dataset.copyTrader=name;
-      showOnlyPage('traderDetailPage');
-    }
     document.getElementById('traderSearch').addEventListener('input',e=>renderTraders(e.target.value));
     tradersList.addEventListener('click',e=>{
       const copyButton=e.target.closest('[data-copy-trader]');
-      if(copyButton){e.stopPropagation();openCopyModal(myTraders.find(tr=>tr.name===copyButton.dataset.copyTrader));return;}
-      const card=e.target.closest('[data-trader-name]');
-      if(card) openTraderProfile(card.dataset.traderName);
+      if(copyButton){e.stopPropagation();void startCopyTrader(myTraders.find(tr=>tr.name===copyButton.dataset.copyTrader),copyButton);return;}
     });
     document.getElementById('tradersBackToTrading').addEventListener('click',()=>showSection('Trading'));
-    document.getElementById('traderDetailBack').addEventListener('click',()=>showOnlyPage('myTradersPage'));
-    document.getElementById('detailCopyButton').addEventListener('click',e=>openCopyModal(myTraders.find(tr=>tr.name===e.currentTarget.dataset.copyTrader)));
 
     renderTraders();
     }

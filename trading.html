@@ -56,8 +56,39 @@
     .asset-row:last-child{border-bottom:0}
     .asset-row:hover{background:#152338}
     .asset-row[data-asset-id]{cursor:pointer}
-    .asset-detail{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:12px 18px;border:0;background:transparent;box-shadow:none;padding:0}
+    .asset-detail{display:grid;grid-template-columns:minmax(210px,.85fr) minmax(0,2fr) minmax(260px,.9fr);gap:12px 16px;align-items:start;border:0;background:transparent;box-shadow:none;padding:0}
     .asset-detail-top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-2px}
+    .open-trades-panel,.detail-exec{min-width:0;border:1px solid #263951;border-radius:12px;background:#0d1626;padding:14px}
+    .open-trades-panel{grid-column:1;grid-row:2}
+    .open-trades-heading{margin:0 0 12px;color:#dce4ec;font-size:13px;font-weight:650;text-transform:uppercase;letter-spacing:.04em}
+    .open-trades-list{display:grid;gap:8px;max-height:520px;overflow:auto}
+    .open-trade-card{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:8px;border:0;border-radius:8px;background:#142238;padding:10px;color:inherit;text-align:left;cursor:pointer}
+    .open-trade-card:hover,.open-trade-card:focus-visible{background:#1b2b42;outline:1px solid #087f75}
+    .open-trade-flag{width:32px;height:32px;display:grid;place-items:center;border-radius:8px;background:#20334c;font-size:22px}
+    .open-trade-copy{min-width:0;display:grid;gap:3px}
+    .open-trade-title{overflow:hidden;color:#dce4ec;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+    .open-trade-meta{overflow:hidden;color:#94a3b8;line-height:1.45;text-overflow:ellipsis;white-space:nowrap}
+    .open-trade-side{display:grid;justify-items:end;gap:3px;white-space:nowrap}
+    .open-trade-pnl{font-variant-numeric:tabular-nums}
+    .open-trade-time{color:#94a3b8;font-variant-numeric:tabular-nums}
+    .trade-position-view{min-height:calc(100vh - 180px);padding:24px;background:#000;color:#f8fafc}
+    .trade-position-back{border:1px solid #263243;border-radius:8px;background:#0b0f14;color:#dce4ec;padding:9px 13px;cursor:pointer}
+    .trade-position-layout{display:grid;grid-template-columns:minmax(330px,.75fr) minmax(0,1.5fr);gap:22px;margin-top:18px}
+    .trade-position-info{min-width:0}
+    .trade-position-summary{display:grid;gap:14px;padding:4px 10px 20px;font-size:17px}
+    .trade-position-summary strong{color:#00c42a;font-weight:500}
+    .trade-position-stats{display:grid}
+    .trade-position-stat{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px;font-size:14px}
+    .trade-position-stat:nth-child(even){background:#0b1016}
+    .trade-position-stat span{color:#d4d8dc;font-size:11px}
+    .trade-position-stat strong{overflow-wrap:anywhere;font-size:16px;font-weight:450;text-align:right}
+    .trade-position-stat .positive{color:#00c42a}
+    .trade-position-stat .negative{color:#f33}
+    .trade-position-chart{min-width:0;min-height:440px;position:relative;overflow:hidden;background:#000}
+    .trade-position-chart iframe{width:100%;height:100%;min-height:440px;border:0}
+    .trade-position-chart-heading{position:absolute;z-index:2;top:8px;left:16px;color:#fff;font-size:clamp(22px,2.4vw,36px);line-height:1.15;pointer-events:none}
+    .trade-position-chart-label{position:absolute;z-index:1;top:18%;right:8px;max-width:90%;padding:5px 8px;background:#008b12;color:#fff;font-size:12px}
+    .asset-detail-market{grid-column:2;grid-row:2;display:grid;gap:12px;min-width:0}
     .asset-detail-back{border:1px solid #34445a;border-radius:9px;background:transparent;color:#dce4ec;padding:9px 12px;cursor:pointer}
     .asset-detail-name{margin:0;color:#f8fafc;font-size:18px;font-weight:550}
     .asset-detail-symbol{color:#94a3b8;font-size:12px;margin-top:3px}
@@ -72,23 +103,34 @@
     .detail-buy,.detail-sell{min-height:44px;border:0;border-radius:9px;color:#fff;font-weight:650;cursor:pointer}
     .detail-buy{background:#16a34a}.detail-sell{background:#dc2626}
     .detail-feedback{min-height:20px;color:#94a3b8;font-size:12px;margin:0}
-    .detail-exec{grid-column:2;grid-row:3/7;align-self:start;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 0 0;border:0;border-radius:0;background:transparent}
+    .detail-exec{grid-column:3;grid-row:2;align-self:start;display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .detail-exec-tabs{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .detail-mode-btn{min-height:38px;border:1px solid #34445a;border-radius:8px;background:transparent;color:#a8b6c9;font-size:12px;font-weight:650;cursor:pointer}
     .detail-mode-btn.active{border-color:#087f75;background:#087f75;color:#fff}
-    .detail-field{display:grid;gap:6px}.detail-field label{color:#94a3b8;font-size:11px}.detail-field input,.detail-field select{width:100%;min-height:42px;border:1px solid #34445a;border-radius:8px;background:#101b2b;color:#e7edf4;padding:0 10px;font:14px Outfit,system-ui,sans-serif}.detail-tp,.detail-sl{display:none}.detail-exec .detail-action-row{grid-column:1/-1}
-    .asset-detail > div:not(.asset-detail-top):not(.detail-exec){grid-column:1}
+    .detail-field{display:grid;gap:6px}.detail-field label{color:#94a3b8;font-size:11px}.detail-field input,.detail-field select{width:100%;min-height:42px;border:1px solid #34445a;border-radius:8px;background:#101b2b;color:#e7edf4;padding:0 10px;font:14px Outfit,system-ui,sans-serif}.detail-field input[readonly]{color:#a8b6c9;background:#0b1423}.detail-tp,.detail-sl{display:none}.detail-exec .detail-action-row{grid-column:1/-1}
+    .detail-exec .detail-summary,.detail-exec .detail-action-row,.detail-exec .detail-feedback{grid-column:1/-1}
+    .detail-summary{min-height:32px;margin:0;color:#a8b6c9;font-size:11px;line-height:1.5}
+    .asset-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .asset-detail-star{width:38px;height:38px;flex:none;border:1px solid #34445a;border-radius:9px;background:transparent;color:#a8b6c9;font-size:23px;cursor:pointer}
+    .asset-detail-star[aria-pressed="true"]{color:#f5b942}
     .detail-exec-tabs{padding-bottom:2px}
     .detail-mode-btn{min-height:36px;border:1px solid #34445a;border-radius:8px;background:transparent;color:#a8b6c9}
     .detail-mode-btn.active{border-color:#087f75;background:#087f75;color:#fff}
     .detail-field input,.detail-field select{background:#101b2b;border-color:#34445a;color:#e7edf4}
     body.light-mode .detail-field input,body.light-mode .detail-field select{background:#fff;border-color:#cbd5e1;color:#111827}
     body.light-mode .asset-list{background:#fff;border-color:#d7e0eb}
+    body.light-mode .open-trades-panel,body.light-mode .detail-exec{background:#fff;border-color:#d7e0eb}
+    body.light-mode .open-trade-card{background:#f1f5f9}
+    body.light-mode .open-trade-card:hover,body.light-mode .open-trade-card:focus-visible{background:#e2e8f0}
+    body.light-mode .open-trade-title{color:#111827}
+    body.light-mode .detail-field input[readonly]{background:#f1f5f9;color:#334155}
+    body.light-mode .trade-position-view{background:#000;color:#f8fafc}
     body.light-mode .asset-row{border-bottom-color:#e2e8f0}
     body.light-mode .asset-row:hover{background:#f1f5f9}
     .detail-buy,.detail-sell{min-height:42px;border-radius:8px}
-    @media(max-width:900px){.asset-detail{grid-template-columns:minmax(0,1fr) 220px}.asset-detail-chart{height:380px}}
-    @media(max-width:700px){.asset-detail{grid-template-columns:1fr}.asset-detail-top,.asset-detail > div:not(.asset-detail-top):not(.detail-exec),.detail-exec{grid-column:1}.detail-exec{grid-row:auto}.asset-detail-chart{height:330px}.detail-exec{grid-template-columns:1fr}.detail-exec-tabs,.detail-action-row{grid-column:1}}
+    @media(max-width:1000px){.asset-detail{grid-template-columns:minmax(190px,.8fr) minmax(0,1.5fr)}.asset-detail-market{grid-column:2;grid-row:2}.detail-exec{grid-column:1/-1;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}.detail-exec-tabs,.detail-summary,.detail-action-row,.detail-feedback{grid-column:1/-1}.asset-detail-chart{height:380px}}
+    @media(max-width:700px){.asset-detail{grid-template-columns:1fr}.asset-detail-top,.open-trades-panel,.asset-detail-market,.detail-exec{grid-column:1;grid-row:auto}.asset-detail-chart{height:330px}.detail-exec{grid-template-columns:1fr 1fr}.detail-exec-tabs,.detail-summary,.detail-action-row,.detail-feedback{grid-column:1/-1}}
+    @media(max-width:800px){.trade-position-view{padding:18px 12px}.trade-position-layout{grid-template-columns:1fr;gap:16px}.trade-position-summary{font-size:15px}.trade-position-chart,.trade-position-chart iframe{min-height:360px}}
     .asset-icon{position:relative;width:32px;height:32px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#1d3048;color:#dbe4ee;font-size:12px;font-weight:600}
     .asset-icon img{width:100%;height:100%;object-fit:cover}
     .icon-fallback{position:absolute;inset:0;display:grid;place-items:center;background:#1d3048;color:#dbe4ee;font-size:11.3px;font-weight:600}
@@ -198,6 +240,22 @@
       body.light-mode .asset-row{background:#fff;border-color:#e2e8f0}
       body.light-mode .filters select,body.light-mode .search-input{background:#fff;border-color:#cbd5e1}
     }
+    @media(max-width:430px){
+      .filters select{font-size:11px}
+      .search-input{font-size:12px}
+      .asset-row{grid-template-columns:25px minmax(0,1fr) minmax(78px,.34fr) 24px;gap:7px}
+      .asset-symbol,.asset-price{font-size:12px}
+      .asset-name,.asset-change{font-size:10px}
+      .bottom-nav{min-height:calc(64px + env(safe-area-inset-bottom,0px))}
+      .bottom-nav a,.bottom-nav button{font-size:clamp(9px,2.8vw,11px)}
+      .bottom-nav svg{width:20px;height:20px}
+      .detail-exec{grid-template-columns:1fr}
+      .trade-position-summary{gap:10px;padding:4px 2px 14px;font-size:14px}
+      .trade-position-stat{gap:10px;padding:10px 8px}
+      .trade-position-stat span{font-size:10px}
+      .trade-position-stat strong{max-width:60%;font-size:14px}
+      .trade-position-chart,.trade-position-chart iframe{min-height:300px}
+    }
   </style>
   <link rel="stylesheet" href="synergy-design.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23087f75%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%2338c7b5%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230b1423%27/%3E%3Cpath d=%27M16 40 L27 28 L35 35 L48 20%27 fill=%27none%27 stroke=%27url(%23g)%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M39 20 H48 V29%27 fill=%27none%27 stroke=%27url(%23g)%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
@@ -210,7 +268,7 @@
       </button>
       <a class="brand" href="index.html">SynergyechoTrade</a>
       <div class="account">
-        <span class="account-balance" id="accountBalance" aria-label="Shared USD balance">USD —</span>
+        <span class="account-balance" id="accountBalance" aria-label="Available trading balance">USD —</span>
         <a class="account-profile-link" id="accountProfileLink" href="login.html" aria-label="Open profile" title="Open profile"><span class="account-profile-avatar" id="topbarProfileAvatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5Z"/></svg></span></a>
         <a class="account-link" id="accountLink" href="login.html">Sign in</a>
         <button type="button" id="theme-toggle" aria-label="Toggle theme" title="Toggle theme" style="display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9999px;border:1px solid rgba(148,163,184,.35);background:rgba(148,163,184,.12);color:inherit;cursor:pointer;padding:0;flex:none"><svg class="moon-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.7 8.7 0 1 0 20.5 14.2Z"/></svg><svg class="sun-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
@@ -303,32 +361,64 @@
         <button type="button" class="asset-detail-back" id="assetDetailBack">← Assets</button>
         <div style="text-align:right"><div class="asset-detail-price" id="assetDetailPrice">—</div><div class="asset-detail-change" id="assetDetailChange">Market data</div></div>
       </div>
-      <div><h1 class="asset-detail-name" id="assetDetailName">Asset</h1><div class="asset-detail-symbol" id="assetDetailSymbol">SYMBOL</div></div>
-      <div class="chart-ranges" aria-label="Chart time range">
-        <button type="button" class="chart-range active" data-chart-range="1D">1D</button>
-        <button type="button" class="chart-range" data-chart-range="1W">1W</button>
-        <button type="button" class="chart-range" data-chart-range="1M">1M</button>
-        <button type="button" class="chart-range" data-chart-range="3M">3M</button>
-        <button type="button" class="chart-range" data-chart-range="1Y">1Y</button>
-        <button type="button" class="chart-range" data-chart-range="ALL">All</button>
+      <aside class="open-trades-panel" aria-label="Open trades">
+        <h2 class="open-trades-heading">Open Trades</h2>
+        <div class="open-trades-list" id="detailOpenTrades"><p class="empty-state">Sign in to view open trades.</p></div>
+      </aside>
+      <div class="asset-detail-market">
+        <div class="asset-detail-heading"><div><h1 class="asset-detail-name" id="assetDetailName">Asset</h1><div class="asset-detail-symbol" id="assetDetailSymbol">SYMBOL</div></div><button type="button" class="asset-detail-star" id="detailAssetStar" aria-label="Add asset to favorites" aria-pressed="false">☆</button></div>
+        <div class="chart-ranges" aria-label="Chart time range">
+          <button type="button" class="chart-range active" data-chart-range="1D">1D</button>
+          <button type="button" class="chart-range" data-chart-range="1W">1W</button>
+          <button type="button" class="chart-range" data-chart-range="1M">1M</button>
+          <button type="button" class="chart-range" data-chart-range="3M">3M</button>
+          <button type="button" class="chart-range" data-chart-range="1Y">1Y</button>
+          <button type="button" class="chart-range" data-chart-range="ALL">All</button>
+        </div>
+        <div class="asset-detail-chart" id="assetDetailChart"><p class="empty-state">Chart loads from TradingView.</p></div>
       </div>
-      <div class="asset-detail-chart" id="assetDetailChart"><p class="empty-state">Chart loads from TradingView.</p></div>
       <div class="detail-exec">
         <div class="detail-exec-tabs"><button type="button" class="detail-mode-btn active" data-detail-mode="timed">TIMED</button><button type="button" class="detail-mode-btn" data-detail-mode="untimed">UNTIMED</button></div>
-        <div class="detail-field"><label for="detailAmount">Amount (USD)</label><input id="detailAmount" type="number" min="1" step="any" placeholder="100.00"></div>
-        <div class="detail-field"><label for="detailLeverage">Leverage</label><select id="detailLeverage"><option value="1">1x</option><option value="5">5x</option><option value="10">10x</option><option value="25" selected>25x</option><option value="50">50x</option><option value="100">100x</option></select></div>
+        <div class="detail-field"><label id="detailAmountLabel" for="detailAmount">Amount (USD)</label><input id="detailAmount" type="number" min="0.01" step="0.01" placeholder="100.00"></div>
+        <div class="detail-field"><label for="detailAssetAmount" id="detailAssetAmountLabel">Amount (Asset)</label><input id="detailAssetAmount" type="text" readonly placeholder="—"></div>
+        <div class="detail-field"><label for="detailLeverage">Leverage (250 MAX)</label><select id="detailLeverage"><option value="1">1x</option><option value="5">5x</option><option value="10">10x</option><option value="25" selected>25x</option><option value="50">50x</option><option value="100">100x</option><option value="250">250x</option></select></div>
         <div class="detail-field detail-duration"><label for="detailDuration">Time (Minutes)</label><input id="detailDuration" type="number" min="1" max="1440" value="5"></div>
-        <div class="detail-field detail-tp"><label for="detailTakeProfit">Take Profit (USD)</label><input id="detailTakeProfit" type="number" min="0" step="any" placeholder="Optional"></div>
-        <div class="detail-field detail-sl"><label for="detailStopLoss">Stop Loss (USD)</label><input id="detailStopLoss" type="number" min="0" step="any" placeholder="Optional"></div>
+        <div class="detail-field detail-tp"><label id="detailTakeProfitLabel" for="detailTakeProfit">Take Profit (USD)</label><input id="detailTakeProfit" type="number" min="0" step="any" placeholder="Optional"></div>
+        <div class="detail-field detail-sl"><label id="detailStopLossLabel" for="detailStopLoss">Stop Loss (USD)</label><input id="detailStopLoss" type="number" min="0" step="any" placeholder="Optional"></div>
+        <p class="detail-summary" id="detailTradeSummary" aria-live="polite">Account balance and margin details will appear here.</p>
         <div class="detail-action-row"><button type="button" class="detail-buy" id="assetDetailBuy">BUY</button><button type="button" class="detail-sell" id="assetDetailSell">SELL</button></div>
+        <p class="detail-feedback" id="assetDetailFeedback" aria-live="polite"></p>
       </div>
-      <p class="detail-feedback" id="assetDetailFeedback" aria-live="polite"></p>
     </section>
 
     <section id="tradesView" class="content-panel" aria-label="Trade history" hidden>
       <h1 class="trade-heading" id="tradesHeading">Trade</h1>
       <p class="trade-status" id="tradesStatus" role="status" aria-live="polite">Loading trade records…</p>
       <div class="trade-list" id="tradeList"></div>
+    </section>
+
+    <section id="tradePositionView" class="trade-position-view" aria-label="Trade position details" hidden>
+      <button type="button" class="trade-position-back" id="tradePositionBack">← Open Trades</button>
+      <div class="trade-position-layout">
+        <div class="trade-position-info">
+          <div class="trade-position-summary">
+            <div>TRADING BALANCE: <strong id="positionTradingBalance">—</strong></div>
+            <div>PROFIT FROM THIS TRADE: <strong id="positionTradeProfit">—</strong></div>
+          </div>
+          <div class="trade-position-stats">
+            <div class="trade-position-stat"><span>TIME LEFT</span><strong id="positionTimeLeft">—</strong></div>
+            <div class="trade-position-stat"><span>CURRENT PRICE</span><strong id="positionCurrentPrice">—</strong></div>
+            <div class="trade-position-stat"><span>OPENING PRICE</span><strong id="positionOpeningPrice">—</strong></div>
+            <div class="trade-position-stat"><span>TYPE</span><strong id="positionSide">—</strong></div>
+            <div class="trade-position-stat"><span>SYMBOL</span><strong id="positionSymbol">—</strong></div>
+            <div class="trade-position-stat"><span>AMOUNT</span><strong id="positionAmount">—</strong></div>
+            <div class="trade-position-stat"><span>LEVERAGE</span><strong id="positionLeverage">—</strong></div>
+            <div class="trade-position-stat"><span>OPENED</span><strong id="positionOpened">—</strong></div>
+          </div>
+          <p class="trade-status" id="tradePositionStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="trade-position-chart" id="tradePositionChart"></div>
+      </div>
     </section>
   </main>
 
@@ -351,6 +441,7 @@
   </nav>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="country-currencies.js"></script>
   <script>
     const SUPABASE_URL='https://cebzqvaxyzjprnjnoaba.supabase.co';
     const SUPABASE_KEY='sb_publishable_qD5tl1S_gvHe_ETKDNpc4Q_ENszeew6';
@@ -370,7 +461,15 @@
     const PAGE_SIZE=100;
     const marketState={etf:[],crypto:[],forex:[],stocks:[]};
     const providerTimes={};
+    let fxRatesFromUsd={USD:1};
     let activeUser=null;
+    let accountCurrency='USD';
+    let availableTradeBalanceUsd=0;
+    let tradeBalanceLoaded=false;
+    let openTradesCache=[];
+    let activePositionTrade=null;
+    let positionReturnView='assetDetail';
+    let positionChartTradeId=null;
     let accountReady=Promise.resolve();
     let page=1;
     let currentView='assets';
@@ -438,6 +537,7 @@
           }
         }
         if(!rates)throw new Error('FX rate provider returned invalid data.');
+        fxRatesFromUsd={...rates,USD:1};
         const quotes=[];
         FX_PAIRS.forEach(([symbol,base,quote])=>{
           const rBase=base==='USD'?1:toFinite(rates[base]);
@@ -453,6 +553,10 @@
         marketState.forex=quotes;
         providerTimes['FX quotes']=new Date();
         delete providerErrors['FX market data'];
+        renderAccountBalance();
+        renderTradeTicket();
+        renderOpenTrades(openTradesCache);
+        if(activePositionTrade)renderTradePosition();
       }catch(error){
         marketState.forex=[];
         delete providerTimes['FX quotes'];
@@ -556,7 +660,20 @@
       refresh.setAttribute('aria-busy','true');
       try{
         await Promise.all([loadCrypto(),loadForex(),loadStocks()]);
+        if(activeDetailAsset){
+          const updatedAsset=allAssets().find(asset=>asset.id===activeDetailAsset.id);
+          if(updatedAsset){
+            activeDetailAsset=updatedAsset;
+            $('#assetDetailPrice').textContent=formatPrice(updatedAsset.price,updatedAsset.type);
+            const change=$('#assetDetailChange');
+            change.textContent=updatedAsset.change===null?'Market data':formatPercent(updatedAsset.change);
+            change.className=`asset-detail-change ${updatedAsset.change===null?'':updatedAsset.change>=0?'positive':'negative'}`;
+          }
+        }
         renderAssets();
+        renderAccountBalance();
+        renderTradeTicket();
+        renderOpenTrades(openTradesCache);
       }finally{
         refreshingMarkets=false;
         refresh.disabled=false;
@@ -565,6 +682,9 @@
     }
     function setView(view){
       currentView=view;
+      activePositionTrade=null;
+      positionChartTradeId=null;
+      $('#tradePositionView').hidden=true;
       const tradeView=view==='openTrades'||view==='closedTrades';
       $('#assetsView').hidden=tradeView||view==='assetDetail';
       $('#assetDetailView').hidden=view!== 'assetDetail';
@@ -582,6 +702,318 @@
       else renderAssets();
       window.scrollTo({top:0,behavior:'instant'});
     }
+    function currencyRateFromUsd(currency){
+      if(currency==='USD')return 1;
+      const rate=toFinite(fxRatesFromUsd[currency]);
+      return rate!==null&&rate>0?rate:null;
+    }
+    function formatCurrencyAmount(value,currency){
+      if(!Number.isFinite(value))return '—';
+      try{
+        return new Intl.NumberFormat(undefined,{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2}).format(value);
+      }catch(_){
+        return `${currency} ${value.toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+      }
+    }
+    function formatAssetAmount(value){
+      if(!Number.isFinite(value))return '—';
+      const digits=Math.abs(value)>=100?2:Math.abs(value)>=1?4:8;
+      return value.toLocaleString(undefined,{minimumFractionDigits:Math.min(digits,2),maximumFractionDigits:digits});
+    }
+    function renderAccountBalance(){
+      const balance=$('#accountBalance');
+      if(!balance||!activeUser)return;
+      const rate=currencyRateFromUsd(accountCurrency);
+      if(!tradeBalanceLoaded||rate===null){
+        balance.textContent=`${accountCurrency} Unavailable`;
+        balance.title=rate===null?`A live ${accountCurrency} exchange rate is unavailable.`:'Wallet balances are unavailable.';
+        return;
+      }
+      balance.textContent=formatCurrencyAmount(availableTradeBalanceUsd*rate,accountCurrency);
+      balance.title=`Available trading margin in ${accountCurrency}, converted from the largest single USD or USDT wallet.`;
+    }
+    function assetForTradeSymbol(symbol){
+      const normalized=String(symbol||'').toUpperCase();
+      return allAssets().find(asset=>{
+        const assetSymbol=String(asset.symbol||'').toUpperCase();
+        return assetSymbol===normalized
+          ||(asset.type==='crypto'&&[`${assetSymbol}USD`,`${assetSymbol}USDT`].includes(normalized));
+      })||null;
+    }
+    function estimatedTradePnl(trade){
+      const asset=assetForTradeSymbol(trade.symbol);
+      const entry=toFinite(trade.entry_price);
+      const current=toFinite(asset?.price);
+      const margin=toFinite(trade.amount_usd);
+      const leverage=toFinite(trade.leverage);
+      if(entry===null||entry<=0||current===null||margin===null||leverage===null)return null;
+      const direction=String(trade.side).toLowerCase()==='buy'?1:-1;
+      const pnlUsd=margin*leverage*((current-entry)/entry)*direction;
+      const rate=currencyRateFromUsd(String(trade.display_currency||accountCurrency).toUpperCase());
+      return rate===null?null:pnlUsd*rate;
+    }
+    function tradeTimeLeft(trade){
+      if(String(trade.mode||'').toLowerCase()!=='timed')return null;
+      const duration=toFinite(trade.duration_minutes);
+      const openedAt=Date.parse(trade.opened_at||'');
+      if(duration===null||duration<=0||!Number.isFinite(openedAt))return null;
+      return Math.max(0,Math.ceil((openedAt+duration*60000-Date.now())/1000));
+    }
+    function formatCountdown(totalSeconds){
+      if(totalSeconds===null)return '—';
+      if(totalSeconds===0)return 'Expired';
+      const minutes=Math.floor(totalSeconds/60);
+      const seconds=totalSeconds%60;
+      return `${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+    }
+    function expiredTradeNotice(assetType){
+      return assetType==='crypto'
+        ?'Expired; waiting for a fresh crypto quote for automatic settlement.'
+        :'Expired; automatic settlement currently supports crypto only, so this trade remains open.';
+    }
+    function renderOpenTrades(trades){
+      const list=$('#detailOpenTrades');
+      if(!list)return;
+      if(!activeUser){list.innerHTML='<p class="empty-state">Sign in to view open trades.</p>';return;}
+      if(!trades.length){list.innerHTML='<p class="empty-state">No open trades.</p>';return;}
+      list.innerHTML=trades.map(trade=>{
+        const currency=String(trade.display_currency||'USD').toUpperCase();
+        const displayAmount=toFinite(trade.display_amount);
+        const quantity=toFinite(trade.position_size);
+        const pnl=estimatedTradePnl(trade);
+        const pnlClass=pnl===null?'':pnl>=0?'positive':'negative';
+        const leverage=toFinite(trade.leverage);
+        const marginUsd=toFinite(trade.amount_usd);
+        const marginRate=currencyRateFromUsd(currency);
+        const margin=marginUsd!==null&&marginRate!==null?marginUsd*marginRate:null;
+        const asset=assetForTradeSymbol(trade.symbol);
+        const assetSymbol=asset?.symbol||trade.symbol;
+        const entry=toFinite(trade.entry_price);
+        const current=toFinite(asset?.price);
+        const prices=entry!==null?`${formatPrice(entry,asset?.type||'stocks')} - ${current!==null?formatPrice(current,asset?.type||'stocks'):'—'}`:'Prices unavailable';
+        const timeLeft=tradeTimeLeft(trade);
+        return`<button type="button" class="open-trade-card" data-open-trade="${escapeHtml(trade.id)}" aria-label="View ${escapeHtml(String(trade.side||'').toUpperCase())} ${escapeHtml(assetSymbol)} trade details">
+          <span class="open-trade-flag" aria-hidden="true">${escapeHtml(asset?.flag||'🌐')}</span>
+          <span class="open-trade-copy">
+            <span class="open-trade-title">${escapeHtml(String(trade.side||'').toUpperCase())} ${quantity!==null?`${escapeHtml(formatAssetAmount(quantity))} `:''}${escapeHtml(assetSymbol)}${leverage!==null?` (${leverage}x)`:''}</span>
+            <span class="open-trade-meta">${escapeHtml(prices)}</span>
+          </span>
+          <span class="open-trade-side"><span class="open-trade-pnl ${pnlClass}" title="Estimated P/L from the latest quote">${pnl===null?'—':escapeHtml(formatCurrencyAmount(pnl,currency))}</span><span class="open-trade-time" title="${timeLeft===0?escapeHtml(expiredTradeNotice(asset?.type)):''}">${formatCountdown(timeLeft)}</span></span>
+        </button>`;
+      }).join('');
+    }
+    function renderOpenTradeCountdowns(){
+      document.querySelectorAll('.open-trade-card[data-open-trade]').forEach(card=>{
+        const trade=openTradesCache.find(item=>item.id===card.dataset.openTrade);
+        const timer=card.querySelector('.open-trade-time');
+        if(trade&&timer){
+          const timeLeft=tradeTimeLeft(trade);
+          timer.textContent=formatCountdown(timeLeft);
+          timer.title=timeLeft===0?expiredTradeNotice(assetForTradeSymbol(trade.symbol)?.type):'';
+        }
+      });
+    }
+    async function loadOpenTradeCards(){
+      const list=$('#detailOpenTrades');
+      if(!list)return;
+      try{
+        await accountReady;
+        if(!activeUser){openTradesCache=[];renderOpenTrades(openTradesCache);return;}
+        const{data,error}=await db.from('user_trades')
+          .select('id,symbol,side,mode,amount_usd,notional_usd,position_size,display_amount,display_currency,leverage,duration_minutes,entry_price,status,opened_at')
+          .eq('user_id',activeUser.id).eq('status','open').order('opened_at',{ascending:false}).limit(50);
+        if(error)throw error;
+        openTradesCache=data||[];
+        renderOpenTrades(openTradesCache);
+        if(activePositionTrade){
+          const refreshedTrade=openTradesCache.find(trade=>trade.id===activePositionTrade.id);
+          if(refreshedTrade){
+            activePositionTrade=refreshedTrade;
+          }else if(activePositionTrade.status!=='closed'){
+            const{data:latestTrade,error:latestTradeError}=await db.from('user_trades')
+              .select('id,symbol,side,mode,amount_usd,notional_usd,position_size,display_amount,display_currency,leverage,duration_minutes,entry_price,exit_price,pnl,status,opened_at,closed_at')
+              .eq('id',activePositionTrade.id).eq('user_id',activeUser.id).maybeSingle();
+            if(latestTradeError)throw latestTradeError;
+            if(!latestTrade)throw new Error('This trade could not be found on your account.');
+            activePositionTrade=latestTrade;
+          }
+          renderTradePosition();
+        }
+      }catch(error){
+        list.textContent=`Open trades could not be loaded: ${error.message||String(error)}`;
+      }
+    }
+    function positionSizeFor(notionalUsd,asset){
+      if(!Number.isFinite(notionalUsd)||notionalUsd<=0||!asset||!Number.isFinite(asset.price)||asset.price<=0)return null;
+      if(asset.type==='forex'){
+        const pair=FX_PAIRS.find(([symbol])=>symbol===asset.symbol);
+        const quoteRate=pair?currencyRateFromUsd(pair[2]):null;
+        if(quoteRate===null)return null;
+        return notionalUsd*quoteRate/asset.price;
+      }
+      return notionalUsd/asset.price;
+    }
+    function renderTradeTicket(){
+      const amountInput=$('#detailAmount');
+      const assetAmount=$('#detailAssetAmount');
+      if(!amountInput||!assetAmount)return;
+      const leverage=Number($('#detailLeverage').value)||25;
+      const rate=currencyRateFromUsd(accountCurrency);
+      const label=`Amount (${accountCurrency})`;
+      $('#detailAmountLabel').textContent=label;
+      $('#detailTakeProfitLabel').textContent=`Take Profit (${accountCurrency})`;
+      $('#detailStopLossLabel').textContent=`Stop Loss (${accountCurrency})`;
+      const asset=activeDetailAsset;
+      const assetSymbol=asset?.symbol||'Asset';
+      $('#detailAssetAmountLabel').textContent=`Amount (${assetSymbol})`;
+      const amount=toFinite(amountInput.value);
+      const availableLocal=tradeBalanceLoaded&&rate!==null?availableTradeBalanceUsd*rate:null;
+      const maxNotionalLocal=availableLocal===null?null:availableLocal*leverage;
+      amountInput.max=maxNotionalLocal!==null?String(maxNotionalLocal):'';
+      amountInput.placeholder=maxNotionalLocal!==null?maxNotionalLocal.toFixed(2):'—';
+      if(amount===null||rate===null||!asset){
+        assetAmount.value='';
+        $('#detailTradeSummary').textContent=rate===null
+          ?`A live ${accountCurrency} conversion rate is unavailable; order sizing is disabled.`
+          :`Available margin: ${availableLocal===null?'Loading…':formatCurrencyAmount(availableLocal,accountCurrency)} · Max position at ${leverage}x: ${maxNotionalLocal===null?'—':formatCurrencyAmount(maxNotionalLocal,accountCurrency)}`;
+        return;
+      }
+      const notionalUsd=amount/rate;
+      const positionSize=positionSizeFor(notionalUsd,asset);
+      assetAmount.value=positionSize===null?'—':formatAssetAmount(positionSize);
+      const marginLocal=amount/leverage;
+      const quotePair=asset.type==='forex'?FX_PAIRS.find(([symbol])=>symbol===asset.symbol):null;
+      const quoteHint=quotePair?` · Price ${formatPrice(asset.price,'forex')} ${quotePair[2]}`:'';
+      $('#detailTradeSummary').textContent=`Required margin: ${formatCurrencyAmount(marginLocal,accountCurrency)} · Available: ${availableLocal===null?'Loading…':formatCurrencyAmount(availableLocal,accountCurrency)} · Max at ${leverage}x: ${maxNotionalLocal===null?'—':formatCurrencyAmount(maxNotionalLocal,accountCurrency)}${quoteHint}`;
+    }
+    function tradeAssetForPosition(trade){
+      const currentAsset=assetForTradeSymbol(trade.symbol);
+      if(currentAsset)return currentAsset;
+      const symbol=String(trade.symbol||'').toUpperCase();
+      const pair=FX_PAIRS.find(([pairSymbol])=>pairSymbol===symbol);
+      if(pair){
+        return{id:`forex:${symbol}`,type:'forex',symbol,name:`${pair[1]}/${pair[2]}`,price:null,change:null,flag:CURRENCY_FLAGS[pair[1]]||'🌐'};
+      }
+      const cryptoSymbol=symbol.replace(/USDT?$/,'')||symbol;
+      return{id:`crypto:${cryptoSymbol.toLowerCase()}`,type:'crypto',symbol:cryptoSymbol,name:cryptoSymbol,price:null,change:null,icon:'',flag:''};
+    }
+    function renderTradePositionChart(trade,asset){
+      if(positionChartTradeId===trade.id)return;
+      const chart=$('#tradePositionChart');
+      const symbol=tradingViewSymbol(asset);
+      if(!symbol){
+        chart.innerHTML=`<p class="empty-state">A chart is not available for ${escapeHtml(asset.name)}.</p>`;
+        positionChartTradeId=trade.id;
+        return;
+      }
+      const side=String(trade.side||'').toUpperCase();
+      const quantity=toFinite(trade.position_size);
+      const amount=quantity===null?String(trade.display_amount??''):formatAssetAmount(quantity);
+      const entry=toFinite(trade.entry_price);
+      chart.innerHTML=`<iframe title="${escapeHtml(asset.name)} trade chart" src="https://www.tradingview.com/widgetembed/?frameElementId=trade_position_${encodeURIComponent(String(trade.id))}&symbol=${encodeURIComponent(symbol)}&interval=5&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=000000&studies=[]&theme=dark&style=3&timezone=Etc%2FUTC&withdateranges=0&hideideas=1" loading="lazy" allowtransparency="true" allowfullscreen></iframe><h1 class="trade-position-chart-heading">${escapeHtml(asset.symbol)}</h1><div class="trade-position-chart-label">${escapeHtml(side)} ${escapeHtml(amount)} ${escapeHtml(asset.symbol)} · ${entry===null?'—':formatPrice(entry,asset.type)}</div>`;
+      positionChartTradeId=trade.id;
+    }
+    function renderTradePosition(){
+      const trade=activePositionTrade;
+      if(!trade)return;
+      const asset=tradeAssetForPosition(trade);
+      const currency=String(trade.display_currency||accountCurrency).toUpperCase();
+      const currencyRate=currencyRateFromUsd(currency);
+      const balance=tradeBalanceLoaded&&currencyRate!==null?availableTradeBalanceUsd*currencyRate:null;
+      const isClosed=String(trade.status||'').toLowerCase()==='closed';
+      const pnl=isClosed?toFinite(trade.pnl):estimatedTradePnl(trade);
+      const profit=$('#positionTradeProfit');
+      $('#positionTradingBalance').textContent=balance===null?'Unavailable':formatCurrencyAmount(balance,currency);
+      profit.textContent=pnl===null?'Unavailable':formatCurrencyAmount(pnl,currency);
+      profit.className=pnl===null?'':pnl>=0?'positive':'negative';
+      const timeLeft=String(trade.mode||'').toLowerCase()==='timed'?tradeTimeLeft(trade):null;
+      $('#positionTimeLeft').textContent=isClosed?'Closed':timeLeft===null?'—':formatCountdown(timeLeft);
+      $('#positionTimeLeft').title=isClosed&&trade.closed_at
+        ?`Closed ${new Date(trade.closed_at).toLocaleString()}.`
+        :timeLeft===0
+        ?expiredTradeNotice(asset.type)
+        :'';
+      const currentPrice=isClosed?toFinite(trade.exit_price):toFinite(asset.price);
+      $('#positionCurrentPrice').textContent=currentPrice!==null?formatPrice(currentPrice,asset.type):'Unavailable';
+      const quoteProvider=asset.type==='crypto'?'Crypto (CoinGecko)':asset.type==='forex'?'FX quotes':null;
+      const quoteTime=quoteProvider?providerTimes[quoteProvider]:null;
+      const positionStatus=$('#tradePositionStatus');
+      positionStatus.textContent=isClosed
+        ?`Trade settled at ${trade.closed_at?new Date(trade.closed_at).toLocaleString():'the recorded close time'} using its final exit price.`
+        :timeLeft===0
+        ?expiredTradeNotice(asset.type)
+        :Number.isFinite(asset.price)
+        ?quoteTime?`Latest available ${asset.type==='forex'?'FX':'crypto'} quote · retrieved ${quoteTime.toLocaleTimeString()}. Quotes may be delayed.`
+          :'Latest available market quote. Quotes may be delayed.'
+        :asset.type==='stocks'||asset.type==='etf'
+          ?`A market-price feed is not configured for ${asset.type==='etf'?'this ETF':'this stock'}; current price and estimated P/L are unavailable.`
+          :'A current market quote is unavailable; estimated P/L cannot be calculated.';
+      $('#positionOpeningPrice').textContent=toFinite(trade.entry_price)!==null?formatPrice(Number(trade.entry_price),asset.type):'Unavailable';
+      $('#positionSide').textContent=String(trade.side||'').toUpperCase();
+      $('#positionSymbol').textContent=asset.symbol;
+      const quantity=toFinite(trade.position_size);
+      const displayAmount=toFinite(trade.display_amount);
+      $('#positionAmount').textContent=quantity!==null?`${formatAssetAmount(quantity)} ${asset.symbol}`:displayAmount!==null?formatCurrencyAmount(displayAmount,currency):'Unavailable';
+      const leverage=toFinite(trade.leverage);
+      $('#positionLeverage').textContent=leverage!==null?`${leverage}x`:'Unavailable';
+      $('#positionOpened').textContent=trade.opened_at?new Date(trade.opened_at).toLocaleString():'—';
+      renderTradePositionChart(trade,asset);
+    }
+    function openTradePosition(trade){
+      if(!trade)return;
+      activePositionTrade=trade;
+      positionReturnView='assetDetail';
+      positionChartTradeId=null;
+      $('#assetsView').hidden=true;
+      $('#assetDetailView').hidden=true;
+      $('#tradesView').hidden=true;
+      $('#tradePositionView').hidden=false;
+      currentView='tradePosition';
+      document.querySelectorAll('[data-view]').forEach(button=>{
+        if(button.closest('.bottom-nav')){
+          if(button.dataset.view==='openTrades')button.setAttribute('aria-current','page');
+          else button.removeAttribute('aria-current');
+        }
+      });
+      renderTradePosition();
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+    async function openTradePositionById(tradeId){
+      await accountReady;
+      if(!activeUser){
+        $('#assetDetailFeedback').textContent='Sign in to view this trade.';
+        return;
+      }
+      try{
+        const{data,error}=await db.from('user_trades')
+          .select('id,symbol,side,mode,amount_usd,notional_usd,position_size,display_amount,display_currency,leverage,duration_minutes,entry_price,exit_price,pnl,status,opened_at,closed_at')
+          .eq('id',tradeId).eq('user_id',activeUser.id).maybeSingle();
+        if(error)throw error;
+        if(!data)throw new Error('This trade could not be found on your account.');
+        openTradePosition(data);
+      }catch(error){
+        $('#assetDetailFeedback').textContent=`Trade details could not be loaded: ${error.message||String(error)}`;
+      }
+    }
+    function closeTradePosition(){
+      activePositionTrade=null;
+      positionChartTradeId=null;
+      $('#tradePositionView').hidden=true;
+      if(positionReturnView==='tradesView'){
+        $('#assetsView').hidden=true;
+        $('#assetDetailView').hidden=true;
+        $('#tradesView').hidden=false;
+        currentView='openTrades';
+        loadTrades('open');
+      }else{
+        $('#assetsView').hidden=true;
+        $('#assetDetailView').hidden=false;
+        $('#tradesView').hidden=true;
+        currentView='assetDetail';
+        renderOpenTrades(openTradesCache);
+      }
+      window.scrollTo({top:0,behavior:'instant'});
+    }
     async function loadTrades(status){
       const list=$('#tradeList'),feedback=$('#tradesStatus');
       if(!db){feedback.textContent='Trade history is unavailable because the account service did not load.';feedback.classList.add('trade-feedback');return;}
@@ -591,21 +1023,32 @@
       feedback.classList.remove('trade-feedback');
       try{
         const{data,error}=await db.from('user_trades')
-          .select('id,symbol,side,mode,amount_usd,leverage,entry_price,exit_price,pnl,status,opened_at,closed_at')
+          .select('id,symbol,side,mode,amount_usd,notional_usd,position_size,display_amount,display_currency,leverage,duration_minutes,entry_price,exit_price,pnl,status,opened_at,closed_at')
           .eq('user_id',activeUser.id).eq('status',status).order('opened_at',{ascending:false}).limit(50);
         if(error)throw error;
+        if(status==='open'){
+          openTradesCache=data||[];
+          renderOpenTrades(openTradesCache);
+        }
         feedback.textContent=`${data.length} ${status==='open'?'open':'closed'} trades · Updated ${new Date().toLocaleTimeString()}`;
         if(!data.length){list.innerHTML=`<p class="empty-state">No ${status==='open'?'open':'closed'} trades recorded on this account.</p>`;return;}
         list.innerHTML=data.map(trade=>{
           const opened=trade.opened_at?new Date(trade.opened_at).toLocaleString():'—';
           const amount=toFinite(trade.amount_usd);
+          const notional=toFinite(trade.notional_usd);
+          const positionSize=toFinite(trade.position_size);
+          const displayAmount=toFinite(trade.display_amount);
+          const currency=String(trade.display_currency||'USD').toUpperCase();
           const entry=toFinite(trade.entry_price);
           const exit=toFinite(trade.exit_price);
           const pnl=toFinite(trade.pnl);
+          const asset=assetForTradeSymbol(trade.symbol);
+          const formattedEntry=entry!==null?formatPrice(entry,asset?.type||'stocks'):'—';
+          const formattedExit=exit!==null?formatPrice(exit,asset?.type||'stocks'):'—';
           return`<article class="trade-row">
             <span class="trade-symbol">${escapeHtml(trade.symbol)} <span class="trade-side">${escapeHtml(String(trade.side||'').toUpperCase())}</span></span>
             <span class="trade-side">${escapeHtml(String(trade.status||'').toUpperCase())}</span>
-            <span class="trade-detail"><span>Amount: ${amount!==null?`$${amount.toFixed(2)}`:'—'}</span><span>Leverage: ${toFinite(trade.leverage)!==null?`${toFinite(trade.leverage)}×`:'—'}</span><span>Entry: ${entry!==null?formatPrice(entry,'stocks'):'—'}</span>${status==='closed'?`<span>Exit: ${exit!==null?formatPrice(exit,'stocks'):'—'}</span><span>Recorded P/L: ${pnl!==null?`$${pnl.toFixed(2)}`:'—'}</span>`:''}<span>${escapeHtml(opened)}</span></span>
+            <span class="trade-detail"><span>Margin: ${amount!==null?`$${amount.toFixed(2)}`:'—'}</span>${notional!==null?`<span>Position: ${escapeHtml(formatCurrencyAmount(notional,'USD'))}</span>`:''}${positionSize!==null?`<span>Asset amount: ${escapeHtml(formatAssetAmount(positionSize))}</span>`:''}${displayAmount!==null?`<span>Account amount: ${escapeHtml(formatCurrencyAmount(displayAmount,currency))}</span>`:''}<span>Leverage: ${toFinite(trade.leverage)!==null?`${toFinite(trade.leverage)}×`:'—'}</span><span>Entry: ${formattedEntry}</span>${status==='closed'?`<span>Exit: ${formattedExit}</span><span>Recorded P/L: ${pnl!==null?`$${pnl.toFixed(2)}`:'—'}</span>`:''}<span>${escapeHtml(opened)}</span></span>
           </article>`;
         }).join('');
       }catch(error){
@@ -621,8 +1064,17 @@
         const{data,error}=await db.auth.getSession();
         if(error)throw error;
         activeUser=data.session?.user||null;
-        if(!activeUser){name.textContent='Sign in';name.href='login.html';profile.href='login.html';balance.textContent='USD —';balance.title='Sign in to view your shared USD balance.';return;}
+        if(!activeUser){
+          tradeBalanceLoaded=false;
+          name.textContent='Sign in';name.href='login.html';profile.href='login.html';balance.textContent='USD —';balance.title='Sign in to view your trading balance.';
+          renderTradeTicket();
+          renderOpenTrades(openTradesCache);
+          return;
+        }
         const metadata=activeUser.user_metadata||{};
+        const countryCurrencies=window.SYNERGY_COUNTRY_CURRENCIES||{};
+        const countryCurrency=countryCurrencies[metadata.country];
+        accountCurrency=countryCurrency||'USD';
         name.textContent=metadata.full_name||metadata.name||activeUser.email?.split('@')[0]||'Account';
         $('#drawerUserName').textContent=name.textContent;
         name.href='dashboard.html';
@@ -640,25 +1092,33 @@
             avatar.appendChild(image);
           });
         }
-        const{data:balanceData,error:balanceError}=await db.rpc('get_my_usd_balance_v1');
-        if(balanceError)throw balanceError;
-        let availableBalance=balanceData;
-        if(Array.isArray(availableBalance)){
-          if(availableBalance.length!==1)throw new Error('The shared USD balance response was not a single result.');
-          availableBalance=availableBalance[0];
+        const{data:walletRows,error:walletsError}=await db.from('wallets').select('id,currency_code').eq('user_id',activeUser.id);
+        if(walletsError)throw walletsError;
+        const wallets=(walletRows||[]).filter(wallet=>['USD','USDT'].includes(String(wallet.currency_code||'').toUpperCase()));
+        const walletIds=(wallets||[]).map(wallet=>wallet.id);
+        let bestBalance=0;
+        if(walletIds.length){
+          const{data:walletBalances,error:walletBalancesError}=await db.from('wallet_balances').select('wallet_id,balance').in('wallet_id',walletIds);
+          if(walletBalancesError)throw walletBalancesError;
+          const balancesByWallet=new Map((walletBalances||[]).map(item=>[item.wallet_id,Number(item.balance)]));
+          for(const wallet of wallets||[]){
+            const walletBalance=balancesByWallet.get(wallet.id)??0;
+            if(!Number.isFinite(walletBalance)||walletBalance<0)throw new Error(`The ${wallet.currency_code} wallet returned an invalid available balance.`);
+            bestBalance=Math.max(bestBalance,walletBalance);
+          }
         }
-        if(availableBalance&&typeof availableBalance==='object')availableBalance=availableBalance.available_balance;
-        if(typeof availableBalance==='string'&&availableBalance.trim()!=='')availableBalance=Number(availableBalance);
-        if(typeof availableBalance!=='number'||!Number.isFinite(availableBalance)||availableBalance<0){
-          throw new Error('The shared USD balance response did not contain a valid available balance.');
-        }
-        balance.textContent=`USD ${availableBalance.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:8})}`;
-        balance.title='Shared available USD balance. Trading order submission still uses the existing USDT flow.';
+        availableTradeBalanceUsd=bestBalance;
+        tradeBalanceLoaded=true;
+        renderAccountBalance();
+        renderTradeTicket();
+        if(activePositionTrade)renderTradePosition();
       }catch(error){
         name.textContent='Account';
-        console.error('Shared USD balance could not be loaded:',error);
-        balance.textContent='USD Unavailable';
-        balance.title=`Shared USD balance unavailable: ${error.message||String(error)}`;
+        console.error('Available trade balance could not be loaded:',error);
+        tradeBalanceLoaded=false;
+        balance.textContent=`${accountCurrency} Unavailable`;
+        balance.title=`Available trade balance unavailable: ${error.message||String(error)}`;
+        renderTradeTicket();
       }
     }
 
@@ -686,7 +1146,7 @@
     function tradingViewSymbol(asset){
       if(asset.type==='crypto'){
         const symbolMap={BTC:'COINBASE:BTCUSD',ETH:'COINBASE:ETHUSD',SOL:'COINBASE:SOLUSD',DOGE:'COINBASE:DOGEUSD',ADA:'COINBASE:ADAUSD',XRP:'COINBASE:XRPUSD',BNB:'BINANCE:BNBUSDT',USDT:'COINBASE:USDTUSD'};
-        return symbolMap[asset.symbol]||`COINBASE:${asset.symbol}USD`;
+        return symbolMap[asset.symbol]||null;
       }
       if(asset.type==='forex')return `FX:${asset.symbol}`;
       if(asset.type==='etf')return `AMEX:${asset.symbol}`;
@@ -696,7 +1156,12 @@
       if(!activeDetailAsset)return;
       const ranges={'1D':{interval:'60',range:'1D'},'1W':{interval:'240',range:'7D'},'1M':{interval:'D',range:'1M'},'3M':{interval:'D',range:'3M'},'1Y':{interval:'W',range:'12M'},'ALL':{interval:'W',range:'ALL'}};
       const config=ranges[activeDetailRange]||ranges['1D'];
-      const src=`https://www.tradingview.com/widgetembed/?frameElementId=tradingview_detail_${Date.now()}&symbol=${encodeURIComponent(tradingViewSymbol(activeDetailAsset))}&interval=${config.interval}&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=101b2b&studies=[]&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&range=${config.range}`;
+      const symbol=tradingViewSymbol(activeDetailAsset);
+      if(!symbol){
+        $('#assetDetailChart').innerHTML=`<p class="empty-state">A chart is not available for ${escapeHtml(activeDetailAsset.name)}.</p>`;
+        return;
+      }
+      const src=`https://www.tradingview.com/widgetembed/?frameElementId=tradingview_detail_${Date.now()}&symbol=${encodeURIComponent(symbol)}&interval=${config.interval}&hidesidetoolbar=1&symboledit=0&saveimage=0&toolbarbg=101b2b&studies=[]&theme=dark&style=1&timezone=Etc%2FUTC&withdateranges=1&hideideas=1&range=${config.range}`;
       $('#assetDetailChart').innerHTML=`<iframe title="${escapeHtml(activeDetailAsset.name)} market chart" src="${src}" loading="lazy" allowtransparency="true" allowfullscreen></iframe>`;
     }
     function openDefaultTradeAsset(){
@@ -711,10 +1176,14 @@
     function openAssetDetail(assetId){
       const asset=typeof assetId==='object'?assetId:allAssets().find(item=>item.id===assetId);
       if(!asset)return;
+      activePositionTrade=null;
+      positionChartTradeId=null;
+      $('#tradePositionView').hidden=true;
       activeDetailAsset=asset;
       activeDetailRange='1D';
       $('#assetDetailName').textContent=asset.name;
       $('#assetDetailSymbol').textContent=asset.type==='crypto'?`${asset.symbol} / USD`:asset.symbol;
+      updateDetailStar();
       $('#assetDetailPrice').textContent=formatPrice(asset.price,asset.type);
       const change=$('#assetDetailChange');
       change.textContent=asset.change===null?'Market data':formatPercent(asset.change);
@@ -726,7 +1195,39 @@
       currentView='assetDetail';
       window.scrollTo({top:0,behavior:'instant'});
       renderAssetDetailChart();
+      renderTradeTicket();
+      renderOpenTrades(openTradesCache);
+      loadOpenTradeCards();
     }
+    $('#detailOpenTrades').addEventListener('click',event=>{
+      const card=event.target.closest('[data-open-trade]');
+      if(!card)return;
+      const trade=openTradesCache.find(item=>item.id===card.dataset.openTrade);
+      if(trade)openTradePosition(trade);
+    });
+    $('#tradePositionBack').addEventListener('click',closeTradePosition);
+    function updateDetailStar(){
+      if(!activeDetailAsset)return;
+      const star=$('#detailAssetStar');
+      const starred=savedWatchlist.includes(activeDetailAsset.id);
+      star.textContent=starred?'★':'☆';
+      star.setAttribute('aria-pressed',String(starred));
+      star.setAttribute('aria-label',`${starred?'Remove':'Add'} ${activeDetailAsset.symbol} ${starred?'from':'to'} favorites`);
+    }
+    $('#detailAssetStar').addEventListener('click',()=>{
+      if(!activeDetailAsset)return;
+      const id=activeDetailAsset.id;
+      savedWatchlist=savedWatchlist.includes(id)?savedWatchlist.filter(item=>item!==id):[...savedWatchlist,id];
+      updateDetailStar();
+      try{
+        localStorage.setItem('synergy-market-watchlist',JSON.stringify(savedWatchlist));
+        delete providerErrors.storage;
+      }catch(error){
+        providerErrors.storage=`Favorites could not be saved: ${error.message}`;
+        $('#assetDetailFeedback').textContent=providerErrors.storage;
+      }
+      renderAssets();
+    });
     $('#assetDetailBack').addEventListener('click',()=>setView('assets'));
     document.querySelectorAll('[data-chart-range]').forEach(button=>button.addEventListener('click',()=>{
       activeDetailRange=button.dataset.chartRange;
@@ -734,6 +1235,7 @@
       renderAssetDetailChart();
     }));
     let activeDetailMode='timed';
+    let pendingDetailTradeKey=null;
     document.querySelectorAll('[data-detail-mode]').forEach(button=>button.addEventListener('click',()=>{
       activeDetailMode=button.dataset.detailMode;
       document.querySelectorAll('[data-detail-mode]').forEach(item=>item.classList.toggle('active',item===button));
@@ -742,6 +1244,8 @@
       document.querySelector('.detail-tp').style.display=timed?'none':'grid';
       document.querySelector('.detail-sl').style.display=timed?'none':'grid';
     }));
+    $('#detailAmount').addEventListener('input',renderTradeTicket);
+    $('#detailLeverage').addEventListener('change',renderTradeTicket);
     async function detailAction(side){
       if(!activeDetailAsset)return;
       const amount=Number($('#detailAmount').value);
@@ -752,14 +1256,52 @@
       const feedback=$('#assetDetailFeedback');
       if(!Number.isFinite(amount)||amount<=0){feedback.textContent='Enter a trade amount greater than zero.';return;}
       if(!activeUser){feedback.innerHTML='Sign in to place a trade. <a href="login.html">Sign in</a>';return;}
+      const rate=currencyRateFromUsd(accountCurrency);
+      if(rate===null){feedback.textContent=`A live ${accountCurrency} conversion rate is unavailable, so this order cannot be sized.`;return;}
+      if(!Number.isFinite(activeDetailAsset.price)||activeDetailAsset.price<=0){feedback.textContent='A current asset price is unavailable. Refresh market quotes and try again.';return;}
+      const notionalUsd=amount/rate;
+      const positionSize=positionSizeFor(notionalUsd,activeDetailAsset);
+      if(positionSize===null||!Number.isFinite(positionSize)||positionSize<=0){feedback.textContent='The asset amount could not be calculated from the current quote.';return;}
+      const marginUsd=notionalUsd/leverage;
+      if(!tradeBalanceLoaded){feedback.textContent='Your USD/USDT wallet balance is not available yet. Refresh and try again.';return;}
+      if(marginUsd>availableTradeBalanceUsd){feedback.textContent=`Insufficient balance for this position. Required margin: ${formatCurrencyAmount(amount/leverage,accountCurrency)}; available: ${formatCurrencyAmount(availableTradeBalanceUsd*rate,accountCurrency)}.`;return;}
+      const buyButton=$('#assetDetailBuy');
+      const sellButton=$('#assetDetailSell');
+      buyButton.disabled=true;
+      sellButton.disabled=true;
+      if(!pendingDetailTradeKey)pendingDetailTradeKey=crypto.randomUUID();
       feedback.textContent=`Submitting ${side.toUpperCase()} order…`;
       try{
-        const chartSymbol=tradingViewSymbol(activeDetailAsset).replace('COINBASE:','').replace('BINANCE:','').replace('FX:','');
-        const {error}=await db.rpc('place_user_trade',{p_symbol:chartSymbol,p_side:side,p_mode:activeDetailMode,p_amount:amount,p_leverage:leverage,p_duration_minutes:activeDetailMode==='timed'?duration:null,p_take_profit:activeDetailMode==='untimed'&&takeProfit?Number(takeProfit):null,p_stop_loss:activeDetailMode==='untimed'&&stopLoss?Number(stopLoss):null,p_entry_price:activeDetailAsset.price||null,p_currency:'USDT',p_idempotency_key:crypto.randomUUID()});
+        const {data,error}=await db.rpc('place_leveraged_user_trade',{
+          p_symbol:activeDetailAsset.symbol,
+          p_side:side,
+          p_mode:activeDetailMode,
+          p_notional_usd:notionalUsd,
+          p_position_size:positionSize,
+          p_display_amount:amount,
+          p_display_currency:accountCurrency,
+          p_leverage:leverage,
+          p_duration_minutes:activeDetailMode==='timed'?duration:null,
+          p_take_profit:activeDetailMode==='untimed'&&takeProfit?Number(takeProfit)/rate:null,
+          p_stop_loss:activeDetailMode==='untimed'&&stopLoss?Number(stopLoss)/rate:null,
+          p_entry_price:activeDetailAsset.price,
+          p_currency:'AUTO',
+          p_idempotency_key:pendingDetailTradeKey,
+          p_market_data_id:activeDetailAsset.type==='crypto'&&activeDetailAsset.id.startsWith('crypto:')
+            ?activeDetailAsset.id.slice('crypto:'.length)
+            :null
+        });
         if(error)throw error;
-        feedback.textContent=`${side.toUpperCase()} ${activeDetailAsset.symbol} order opened for $${amount.toFixed(2)}.`;
+        pendingDetailTradeKey=null;
+        feedback.textContent=`${side.toUpperCase()} ${formatAssetAmount(positionSize)} ${activeDetailAsset.symbol} position opened at ${formatCurrencyAmount(amount,accountCurrency)} (${leverage}x). Margin used: ${formatCurrencyAmount(amount/leverage,accountCurrency)} from ${data?.currency||'USD/USDT'}.`;
         $('#detailAmount').value='';
+        renderTradeTicket();
+        await Promise.all([loadAccount(),loadTrades('open')]);
       }catch(error){feedback.textContent=error.message||'Could not place trade.';}
+      finally{
+        buyButton.disabled=false;
+        sellButton.disabled=false;
+      }
     }
     $('#assetDetailBuy').addEventListener('click',()=>detailAction('buy'));
     $('#assetDetailSell').addEventListener('click',()=>detailAction('sell'));
@@ -794,14 +1336,26 @@
       if(event.key==='Escape'&&!drawer.inert)setDrawerOpen(false);
     });
     accountReady=loadAccount();
+    accountReady.then(loadOpenTradeCards);
     refreshMarkets();
     const currentParam=new URLSearchParams(window.location.search).get('current');
+    const tradeParam=new URLSearchParams(window.location.search).get('trade');
     if(currentParam==='trade')openDefaultTradeAsset();
     else setView('assets');
+    if(tradeParam)openTradePositionById(tradeParam);
+    setInterval(()=>{
+      if(document.hidden)return;
+      renderOpenTradeCountdowns();
+      if(activePositionTrade)renderTradePosition();
+    },1000);
     setInterval(()=>{
       if(!document.hidden)refreshMarkets();
       if(currentView==='openTrades')loadTrades('open');
       else if(currentView==='closedTrades')loadTrades('closed');
+    else if(activeUser){
+      loadOpenTradeCards();
+      if(activePositionTrade)loadAccount();
+    }
     },60000);
   </script>
   <script src="site-footer.js"></script>
