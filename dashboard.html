@@ -549,11 +549,30 @@
     .drawer-language{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;padding:14px 20px 10px;font-size:inherit;letter-spacing:normal}
     .drawer-language label{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px;font-weight:600;letter-spacing:.04em}
     .drawer-language label svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-    .drawer-language select{width:100%;height:42px;padding:0 10px;border:1px solid rgba(66,183,200,.35);border-radius:8px;background:rgba(255,255,255,.92);color:#101820;font-size:14px}
+    .language-picker{position:relative;z-index:2;width:100%;min-width:0}
+    .language-picker-control{display:grid;grid-template-columns:minmax(0,1fr) 42px;min-width:0}
+    .language-picker-input{width:100%;min-width:0;height:44px;padding:0 12px;border:1px solid #cbd5e1;border-right:0;border-radius:9px 0 0 9px;background:#fff;color:#0f172a;font:500 14px Outfit,system-ui,sans-serif}
+    .language-picker-toggle{display:grid;place-items:center;width:42px;height:44px;border:1px solid #cbd5e1;border-radius:0 9px 9px 0;background:#f1f5f9;color:#334155}
+    .language-picker-toggle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .16s ease}
+    .language-picker-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+    .language-picker-input:focus-visible,.language-picker-toggle:focus-visible{position:relative;z-index:1;outline:3px solid rgba(56,199,181,.55);outline-offset:2px}
+    .language-options{position:absolute;top:calc(100% + 6px);right:0;left:0;z-index:60;max-height:min(18rem,38vh);overflow-y:auto;overscroll-behavior:contain;padding:5px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;box-shadow:0 16px 36px rgba(15,23,42,.24)}
+    .language-options[hidden],.language-native-select[hidden]{display:none!important}
+    .language-option{display:flex;width:100%;min-height:40px;align-items:center;padding:8px 11px;border:0;border-radius:7px;background:transparent;color:#334155;cursor:pointer;font:500 14px Outfit,system-ui,sans-serif;text-align:start}
+    .language-option:hover,.language-option.is-active{background:#e0f2fe;color:#075985}
+    .language-option[aria-selected="true"]{background:#ccfbf1;color:#115e59;font-weight:650}
+    .language-empty{padding:10px 11px;color:#64748b;font-size:13px}
     .drawer-close{display:grid;place-items:center;width:44px;height:44px}
     .drawer-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
     body.dark-mode .drawer-language{font-size:inherit}
-    body.dark-mode .drawer-language select{background:#101827;color:#eef4fa;border-color:#344256}
+    body.dark-mode .language-picker-input{background:#101827;color:#eef4fa;border-color:#344256}
+    body.dark-mode .language-picker-toggle{background:#172235;color:#cbd5e1;border-color:#344256}
+    body.dark-mode .language-picker-toggle:hover{background:#1e293b;color:#f8fafc}
+    body.dark-mode .language-options{background:#0b1118;color:#f8fafc;border-color:#344256;box-shadow:0 16px 36px rgba(0,0,0,.55)}
+    body.dark-mode .language-option{color:#cbd5e1}
+    body.dark-mode .language-option:hover,body.dark-mode .language-option.is-active{background:#1e293b;color:#bae6fd}
+    body.dark-mode .language-option[aria-selected="true"]{background:rgba(56,199,181,.2);color:#8ce5d6}
+    body.dark-mode .language-empty{color:#94a3b8}
     @media(max-width:650px){
       .topbar{padding-left:max(10px,env(safe-area-inset-left));padding-right:max(10px,env(safe-area-inset-right));gap:clamp(8px,2vw,14px)}
       .user-name{max-width:42vw;font-size:14px}
@@ -1163,10 +1182,19 @@
       </button>
     </div>
     <div class="drawer-language">
-      <label for="languageSelect"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>Select language</span></label>
-      <select id="languageSelect" aria-label="Select language">
-        <option value="en">English</option><option value="af">Afrikaans</option><option value="sq">Shqip</option><option value="am">አማርኛ</option><option value="ar">العربية</option><option value="hy">Հայերեն</option><option value="az">Azərbaycan dili</option><option value="eu">Euskara</option><option value="be">Беларуская</option><option value="bn">বাংলা</option><option value="bs">Bosanski</option><option value="bg">Български</option><option value="ca">Català</option><option value="zh-CN">中文（简体）</option><option value="zh-TW">中文（繁體）</option><option value="hr">Hrvatski</option><option value="cs">Čeština</option><option value="da">Dansk</option><option value="nl">Nederlands</option><option value="eo">Esperanto</option><option value="et">Eesti</option><option value="tl">Filipino</option><option value="fi">Suomi</option><option value="fr">Français</option><option value="gl">Galego</option><option value="ka">ქართული</option><option value="de">Deutsch</option><option value="el">Ελληνικά</option><option value="gu">ગુજરાતી</option><option value="ht">Kreyòl Ayisyen</option><option value="ha">Hausa</option><option value="he">עברית</option><option value="hi">हिन्दी</option><option value="hu">Magyar</option><option value="is">Íslenska</option><option value="ig">Igbo</option><option value="id">Bahasa Indonesia</option><option value="ga">Gaeilge</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="jv">Basa Jawa</option><option value="kn">ಕನ್ನಡ</option><option value="kk">Қазақ тілі</option><option value="km">ខ្មែរ</option><option value="ko">한국어</option><option value="ku">Kurdî</option><option value="ky">Кыргызча</option><option value="lo">ລາວ</option><option value="la">Latina</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="lb">Lëtzebuergesch</option><option value="mk">Македонски</option><option value="mg">Malagasy</option><option value="ms">Bahasa Melayu</option><option value="ml">മലയാളം</option><option value="mt">Malti</option><option value="mi">Māori</option><option value="mr">मराठी</option><option value="mn">Монгол</option><option value="ne">नेपाली</option><option value="no">Norsk</option><option value="ny">Chichewa</option><option value="ps">پښتو</option><option value="fa">فارسی</option><option value="pl">Polski</option><option value="pt">Português</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ro">Română</option><option value="ru">Русский</option><option value="sm">Gagana Samoa</option><option value="gd">Gàidhlig</option><option value="sr">Српски</option><option value="st">Sesotho</option><option value="sn">ChiShona</option><option value="sd">سنڌي</option><option value="si">සිංහල</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="so">Soomaali</option><option value="su">Basa Sunda</option><option value="es">Español</option><option value="sw">Kiswahili</option><option value="sv">Svenska</option><option value="tg">Тоҷикӣ</option><option value="ta">தமிழ்</option><option value="tt">Татар теле</option><option value="te">తెలుగు</option><option value="th">ไทย</option><option value="tr">Türkçe</option><option value="uk">Українська</option><option value="ur">اردو</option><option value="uz">Oʻzbekcha</option><option value="vi">Tiếng Việt</option><option value="cy">Cymraeg</option><option value="xh">isiXhosa</option><option value="yi">ייִדיש</option>
-      </select>
+      <label for="languageSearch"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span>Select language</span></label>
+      <div class="language-picker" id="dashboardLanguagePicker">
+        <div class="language-picker-control">
+          <input id="languageSearch" class="language-picker-input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="languageOptions" aria-haspopup="listbox" aria-label="Search or choose a language" autocomplete="off" spellcheck="false" placeholder="Search or choose a language" dir="auto">
+          <button type="button" class="language-picker-toggle" id="languagePickerToggle" aria-label="Show language options" aria-controls="languageOptions" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+        <select id="languageSelect" class="language-native-select" tabindex="-1" aria-hidden="true" hidden>
+          <option value="en">English</option><option value="af">Afrikaans</option><option value="sq">Shqip</option><option value="am">አማርኛ</option><option value="ar">العربية</option><option value="hy">Հայերեն</option><option value="az">Azərbaycan dili</option><option value="eu">Euskara</option><option value="be">Беларуская</option><option value="bn">বাংলা</option><option value="bs">Bosanski</option><option value="bg">Български</option><option value="ca">Català</option><option value="zh-CN">中文（简体）</option><option value="zh-TW">中文（繁體）</option><option value="hr">Hrvatski</option><option value="cs">Čeština</option><option value="da">Dansk</option><option value="nl">Nederlands</option><option value="eo">Esperanto</option><option value="et">Eesti</option><option value="tl">Filipino</option><option value="fi">Suomi</option><option value="fr">Français</option><option value="gl">Galego</option><option value="ka">ქართული</option><option value="de">Deutsch</option><option value="el">Ελληνικά</option><option value="gu">ગુજરાતી</option><option value="ht">Kreyòl Ayisyen</option><option value="ha">Hausa</option><option value="he">עברית</option><option value="hi">हिन्दी</option><option value="hu">Magyar</option><option value="is">Íslenska</option><option value="ig">Igbo</option><option value="id">Bahasa Indonesia</option><option value="ga">Gaeilge</option><option value="it">Italiano</option><option value="ja">日本語</option><option value="jv">Basa Jawa</option><option value="kn">ಕನ್ನಡ</option><option value="kk">Қазақ тілі</option><option value="km">ខ្មែរ</option><option value="ko">한국어</option><option value="ku">Kurdî</option><option value="ky">Кыргызча</option><option value="lo">ລາວ</option><option value="la">Latina</option><option value="lv">Latviešu</option><option value="lt">Lietuvių</option><option value="lb">Lëtzebuergesch</option><option value="mk">Македонски</option><option value="mg">Malagasy</option><option value="ms">Bahasa Melayu</option><option value="ml">മലയാളം</option><option value="mt">Malti</option><option value="mi">Māori</option><option value="mr">मराठी</option><option value="mn">Монгол</option><option value="ne">नेपाली</option><option value="no">Norsk</option><option value="ny">Chichewa</option><option value="ps">پښتو</option><option value="fa">فارسی</option><option value="pl">Polski</option><option value="pt">Português</option><option value="pa">ਪੰਜਾਬੀ</option><option value="ro">Română</option><option value="ru">Русский</option><option value="sm">Gagana Samoa</option><option value="gd">Gàidhlig</option><option value="sr">Српски</option><option value="st">Sesotho</option><option value="sn">ChiShona</option><option value="sd">سنڌي</option><option value="si">සිංහල</option><option value="sk">Slovenčina</option><option value="sl">Slovenščina</option><option value="so">Soomaali</option><option value="su">Basa Sunda</option><option value="es">Español</option><option value="sw">Kiswahili</option><option value="sv">Svenska</option><option value="tg">Тоҷикӣ</option><option value="ta">தமிழ்</option><option value="tt">Татар теле</option><option value="te">తెలుగు</option><option value="th">ไทย</option><option value="tr">Türkçe</option><option value="uk">Українська</option><option value="ur">اردو</option><option value="uz">Oʻzbekcha</option><option value="vi">Tiếng Việt</option><option value="cy">Cymraeg</option><option value="xh">isiXhosa</option><option value="yi">ייִדיש</option>
+        </select>
+        <div id="languageOptions" class="language-options" role="listbox" aria-label="Available languages" hidden></div>
+      </div>
     </div>
     <div id="google_translate_element" hidden></div>
     <nav class="drawer-links">
@@ -3472,7 +3500,83 @@
   </script>
 <script>
   const languageSelect = document.getElementById('languageSelect');
+  const languageSearch = document.getElementById('languageSearch');
+  const languagePicker = document.getElementById('dashboardLanguagePicker');
+  const languagePickerToggle = document.getElementById('languagePickerToggle');
+  const languageOptionsList = document.getElementById('languageOptions');
   const dashboardLanguageCodes = new Set(Array.from(languageSelect.options, option => option.value));
+  const dashboardLanguages = Array.from(languageSelect.options, option => ({
+    code: option.value,
+    name: option.textContent.trim()
+  }));
+  let activeLanguageIndex = -1;
+  function selectedDashboardLanguageName() {
+    return languageSelect.options[languageSelect.selectedIndex]?.textContent.trim() || 'English';
+  }
+  function syncDashboardLanguageSearch() {
+    languageSearch.value = selectedDashboardLanguageName();
+  }
+  function setActiveDashboardLanguage(index) {
+    const options = languageOptionsList.querySelectorAll('[role="option"]');
+    if (!options.length) return;
+    activeLanguageIndex = (index + options.length) % options.length;
+    options.forEach((option, optionIndex) => {
+      option.classList.toggle('is-active', optionIndex === activeLanguageIndex);
+    });
+    const activeOption = options[activeLanguageIndex];
+    languageSearch.setAttribute('aria-activedescendant', activeOption.id);
+    activeOption.scrollIntoView({ block: 'nearest' });
+  }
+  function closeDashboardLanguageOptions(restoreSelection = true) {
+    languageOptionsList.hidden = true;
+    languageSearch.setAttribute('aria-expanded', 'false');
+    languagePickerToggle.setAttribute('aria-expanded', 'false');
+    languageSearch.removeAttribute('aria-activedescendant');
+    activeLanguageIndex = -1;
+    if (restoreSelection) syncDashboardLanguageSearch();
+  }
+  function renderDashboardLanguageOptions(query = '') {
+    const normalizedQuery = query.trim().toLocaleLowerCase();
+    const exactCodeMatch = dashboardLanguages.find(language =>
+      language.code.toLocaleLowerCase() === normalizedQuery
+    );
+    const matchingLanguages = exactCodeMatch
+      ? [exactCodeMatch]
+      : dashboardLanguages.filter(language =>
+          language.name.toLocaleLowerCase().includes(normalizedQuery)
+          || language.code.toLocaleLowerCase().includes(normalizedQuery)
+        );
+    languageOptionsList.replaceChildren();
+    if (!matchingLanguages.length) {
+      const emptyMessage = document.createElement('div');
+      emptyMessage.className = 'language-empty';
+      emptyMessage.setAttribute('role', 'status');
+      emptyMessage.textContent = 'No languages found.';
+      languageOptionsList.appendChild(emptyMessage);
+    } else {
+      matchingLanguages.forEach((language, index) => {
+        const option = document.createElement('div');
+        option.className = 'language-option';
+        option.id = `dashboard-language-option-${index}`;
+        option.setAttribute('role', 'option');
+        option.setAttribute('aria-selected', String(language.code === languageSelect.value));
+        option.textContent = language.name;
+        option.addEventListener('mousedown', event => event.preventDefault());
+        option.addEventListener('click', () => {
+          languageSelect.value = language.code;
+          syncDashboardLanguageSearch();
+          closeDashboardLanguageOptions(false);
+          languageSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        languageOptionsList.appendChild(option);
+      });
+    }
+    languageOptionsList.hidden = false;
+    languageSearch.setAttribute('aria-expanded', 'true');
+    languagePickerToggle.setAttribute('aria-expanded', 'true');
+    activeLanguageIndex = -1;
+    languageSearch.removeAttribute('aria-activedescendant');
+  }
   function clearDashboardGoogleTranslateCookie() {
     const paths = new Set(['/']);
     let path = window.location.pathname;
@@ -3504,9 +3608,11 @@
       clearDashboardGoogleTranslateCookie();
     }
   } catch (_) {}
+  syncDashboardLanguageSearch();
 
   function applyDashboardLanguage() {
     try { localStorage.setItem('synergy-lang', languageSelect.value); } catch (_) {}
+    syncDashboardLanguageSearch();
     document.documentElement.dir = languageSelect.value === 'ar' ? 'rtl' : 'ltr';
     if (languageSelect.value === 'en') {
       clearDashboardGoogleTranslateCookie();
@@ -3531,13 +3637,71 @@
     const activeLanguage = document.querySelector('.goog-te-combo')?.value;
     if (activeLanguage && dashboardLanguageCodes.has(activeLanguage)) {
       languageSelect.value = activeLanguage;
+      syncDashboardLanguageSearch();
     } else if (activeLanguage) {
       languageSelect.value = 'en';
+      syncDashboardLanguageSearch();
       clearDashboardGoogleTranslateCookie();
       try { localStorage.setItem('synergy-lang', 'en'); } catch (_) {}
     }
     if (languageSelect.value !== 'en') applyDashboardLanguage();
   };
+
+  languageSearch.addEventListener('focus', () => {
+    languageSearch.select();
+    renderDashboardLanguageOptions();
+  });
+  languageSearch.addEventListener('input', () => renderDashboardLanguageOptions(languageSearch.value));
+  languageSearch.addEventListener('keydown', event => {
+    const optionsOpen = !languageOptionsList.hidden;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (!optionsOpen) renderDashboardLanguageOptions();
+      const optionCount = languageOptionsList.querySelectorAll('[role="option"]').length;
+      if (optionCount) {
+        const direction = event.key === 'ArrowDown' ? 1 : -1;
+        const nextIndex = activeLanguageIndex < 0
+          ? (direction > 0 ? 0 : optionCount - 1)
+          : activeLanguageIndex + direction;
+        setActiveDashboardLanguage(nextIndex);
+      }
+    } else if (event.key === 'Enter' && optionsOpen) {
+      const activeOption = languageOptionsList.querySelector('.language-option.is-active');
+      const query = languageSearch.value.trim().toLocaleLowerCase();
+      const exactMatch = dashboardLanguages.find(language =>
+        language.name.toLocaleLowerCase() === query || language.code.toLocaleLowerCase() === query
+      );
+      event.preventDefault();
+      if (activeOption || exactMatch) {
+        const selectedCode = activeOption
+          ? dashboardLanguages.find(language => language.name === activeOption.textContent)?.code
+          : exactMatch.code;
+        if (selectedCode) {
+          languageSelect.value = selectedCode;
+          syncDashboardLanguageSearch();
+          closeDashboardLanguageOptions(false);
+          languageSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      }
+    } else if (event.key === 'Escape' && optionsOpen) {
+      event.preventDefault();
+      closeDashboardLanguageOptions();
+    } else if (event.key === 'Tab') {
+      closeDashboardLanguageOptions();
+    }
+  });
+  languagePickerToggle.addEventListener('click', () => {
+    if (!languageOptionsList.hidden) {
+      closeDashboardLanguageOptions();
+      return;
+    }
+    languageSearch.focus();
+    languageSearch.select();
+    renderDashboardLanguageOptions();
+  });
+  document.addEventListener('pointerdown', event => {
+    if (!languagePicker.contains(event.target)) closeDashboardLanguageOptions();
+  });
 
   languageSelect.addEventListener('change', applyDashboardLanguage);
 

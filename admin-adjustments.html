@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adjustments &amp; Profit | SynergyechoTrade Admin</title>
+<meta name="description" content="SynergyechoTrade administration console for wallet balance and profit adjustments.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23087f75%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%2338c7b5%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230b1423%27/%3E%3Cpath d=%27M16 40 L27 28 L35 35 L48 20%27 fill=%27none%27 stroke=%27url(%23g)%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M39 20 H48 V29%27 fill=%27none%27 stroke=%27url(%23g)%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="synergy-design.css">
+<link rel="stylesheet" href="admin-console.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-admin-page="adjustments">
+<header class="topbar" id="adminTopbar"></header>
+<main class="wrap hidden" id="adminApp">
+  <div class="page-heading">
+    <div><h1 id="adminPageTitle">Adjustments &amp; Profit</h1><p id="adminPageDescription">Manage audited wallet balance and profit entries.</p></div>
+    <div class="status" id="lastUpdated">Not yet refreshed</div>
+  </div>
+  <section id="section-adjust">
+    <div class="grid-two">
+      <div class="panel">
+        <div class="panel-head"><div><h2>Adjust wallet balance</h2><div class="panel-sub">This creates an auditable ledger entry; it does not represent a customer deposit.</div></div></div>
+        <form id="adjustForm">
+          <div class="form-grid">
+            <div class="form-field full"><label for="adjustWallet">Wallet</label><select id="adjustWallet" required><option value="">Load wallets first…</option></select></div>
+            <div class="form-field"><label for="adjustDirection">Adjustment type</label><select id="adjustDirection" required><option value="credit">Credit</option><option value="debit">Debit</option></select></div>
+            <div class="form-field"><label for="adjustAmount">Amount</label><input class="field" id="adjustAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+            <div class="form-field full"><label for="adjustReason">Reason (required for audit)</label><textarea id="adjustReason" maxlength="500" required placeholder="Explain why this adjustment is required"></textarea></div>
+          </div>
+          <button class="btn" style="margin-top:15px" id="submitAdjustment" type="submit">Submit adjustment</button>
+          <div class="feedback" id="adjustFeedback" role="status"></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Important safeguards</h2>
+        <div class="notice">Adjustments are submitted through the database function <strong>admin_adjust_wallet</strong>. The function must validate the active admin role, record the adjustment in the ledger and reject overdrafts.</div>
+        <div class="notice">Never use this adjustment form to mark an unverified bank transfer or blockchain payment as received. Deposit confirmation needs its own provider or on-chain verification workflow.</div>
+        <div class="notice">The browser uses the public Supabase anon key and the signed-in user's session. A service-role key must never be placed in this page.</div>
+      </div>
+    </div>
+  </section>
+  <section id="section-profit">
+    <div class="grid-two">
+      <div class="panel">
+        <div class="panel-head"><div><h2>Profit management</h2><div class="panel-sub">Record audited profit adjustments separately while applying each change once to the shared USD wallet.</div></div></div>
+        <form id="profitForm">
+          <div class="form-grid">
+            <div class="form-field full"><label for="profitUser">Customer</label><select id="profitUser" required><option value="">Load customers first…</option></select></div>
+            <div class="form-field"><label for="profitDirection">Adjustment</label><select id="profitDirection" required><option value="credit">Add profit</option><option value="debit">Reduce profit</option></select></div>
+            <div class="form-field"><label for="profitAmount">USD amount</label><input class="field" id="profitAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>
+            <div class="form-field full"><label for="profitReason">Reason (required for audit)</label><textarea id="profitReason" maxlength="500" required placeholder="Explain the profit adjustment"></textarea></div>
+          </div>
+          <button class="btn" style="margin-top:15px" id="submitProfit" type="submit">Submit profit adjustment</button>
+          <div class="feedback" id="profitFeedback" role="status"></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>How profit adjustments work</h2>
+        <div class="notice">Each adjustment is recorded in the profit audit ledger and a matching credit or debit is applied to the customer's shared USD wallet in the same database transaction.</div>
+        <div class="notice">Profit is reported separately from spendable funds. Adding profit does not add a second amount to Portfolio Total; reducing profit is rejected if the shared USD wallet does not have enough available ledger balance.</div>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="login-state" id="gate"><h2>Checking administrator access</h2><p class="muted" id="gateMessage">Please wait…</p><p><a href="admin-login.html">Go to sign in</a></p></div>
+<script src="admin-console.js"></script>
+</body>
+</html>

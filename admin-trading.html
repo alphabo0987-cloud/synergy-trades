@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trading | SynergyechoTrade Admin</title>
+<meta name="description" content="SynergyechoTrade administration console for opening and closing customer trades.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%25%27 stop-color=%27%23087f75%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%2338c7b5%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230b1423%27/%3E%3Cpath d=%27M16 40 L27 28 L35 35 L48 20%27 fill=%27none%27 stroke=%27url(%23g)%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M39 20 H48 V29%27 fill=%27none%27 stroke=%27url(%23g)%27 stroke-width=%275%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="synergy-design.css">
+<link rel="stylesheet" href="admin-console.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body data-admin-page="trading">
+<header class="topbar" id="adminTopbar"></header>
+<main class="wrap hidden" id="adminApp">
+  <div class="page-heading">
+    <div><h1 id="adminPageTitle">Trading</h1><p id="adminPageDescription">Open and close customer trades.</p></div>
+    <div class="status" id="lastUpdated">Not yet refreshed</div>
+  </div>
+  <section id="section-trades">
+    <div class="panel">
+      <div class="panel-head">
+        <div><h2>Trade management</h2><div class="panel-sub">Open and close customer positions with an auditable wallet ledger entry.</div></div>
+        <div class="toolbar"><button class="btn secondary" id="refreshTrades" type="button">Refresh trades</button><button class="btn" id="newTradeButton" type="button">New trade</button></div>
+      </div>
+      <div class="trade-toolbar">
+        <div class="trade-filters" role="group" aria-label="Filter trades">
+          <button class="trade-filter active" type="button" data-trade-filter="all" aria-pressed="true">All</button>
+          <button class="trade-filter" type="button" data-trade-filter="open" aria-pressed="false">Open</button>
+          <button class="trade-filter" type="button" data-trade-filter="closed" aria-pressed="false">Closed</button>
+        </div>
+        <input class="field" id="tradeSearch" type="search" placeholder="Search customer, symbol or trade ID" aria-label="Search trades">
+      </div>
+      <div class="table-wrap">
+        <table class="trade-table">
+          <thead><tr><th>Opened</th><th>Customer</th><th>Market</th><th>Direction</th><th>Size</th><th>Entry price</th><th>Realized result</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="tradesBody"><tr><td colspan="9" class="empty">Loading trades…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="feedback" id="tradesFeedback" role="status"></div>
+    </div>
+  </section>
+</main>
+<div class="login-state" id="gate"><h2>Checking administrator access</h2><p class="muted" id="gateMessage">Please wait…</p><p><a href="admin-login.html">Go to sign in</a></p></div>
+<div class="trade-modal" id="openTradeModal" role="dialog" aria-modal="true" aria-labelledby="openTradeTitle" hidden>
+  <div class="trade-modal-card">
+    <div class="trade-modal-head"><div><h2 id="openTradeTitle">New trade</h2><p>Open a position on behalf of an active customer.</p></div><button class="btn secondary small-btn" id="dismissOpenTrade" type="button">Close</button></div>
+    <form id="openTradeForm">
+      <div class="trade-form-grid">
+        <div class="form-field full"><label for="tradeCustomer">Customer</label><select id="tradeCustomer" required><option value="">Load customers first…</option></select></div>
+        <div class="form-field"><label for="tradeSymbol">Symbol</label><select id="tradeSymbol" required><option value="BTC">BTC / USD</option><option value="ETH">ETH / USD</option><option value="SOL">SOL / USD</option><option value="EURUSD">EUR / USD</option><option value="GBPUSD">GBP / USD</option><option value="AUDUSD">AUD / USD</option></select></div>
+        <div class="form-field"><label for="tradeSide">Direction</label><select id="tradeSide" required><option value="buy">Buy</option><option value="sell">Sell</option></select></div>
+        <div class="form-field"><label for="tradeSize">Size (asset units)</label><input class="field" id="tradeSize" type="number" min="0.00000001" step="0.00000001" placeholder="0.00" required></div>
+        <div class="form-field"><label for="tradeEntryPrice">Entry price (USD)</label><input class="field" id="tradeEntryPrice" type="number" min="0.00000001" step="0.00000001" placeholder="0.00" required></div>
+      </div>
+      <div class="trade-margin-preview" id="tradeMarginPreview" role="status">Enter a size and entry price to preview required margin. Trades use 25x leverage.</div>
+      <div class="feedback" id="tradeOpenFeedback" role="status"></div>
+      <div class="trade-modal-actions"><button class="btn secondary" id="cancelOpenTrade" type="button">Cancel</button><button class="btn" id="submitOpenTrade" type="submit">Open trade</button></div>
+    </form>
+  </div>
+</div>
+<div class="trade-modal" id="closeTradeModal" role="dialog" aria-modal="true" aria-labelledby="closeTradeTitle" hidden>
+  <div class="trade-modal-card">
+    <div class="trade-modal-head"><div><h2 id="closeTradeTitle">Close trade</h2><p id="closeTradeSummary"></p></div><button class="btn secondary small-btn" id="dismissCloseTrade" type="button">Close</button></div>
+    <form id="closeTradeForm">
+      <div class="form-field"><label for="tradeExitPrice">Close price (USD)</label><input class="field" id="tradeExitPrice" type="number" min="0.00000001" step="0.00000001" placeholder="0.00" required></div>
+      <div class="trade-result-preview"><span>Estimated realized result</span><strong id="tradeResultPreview">Enter a valid close price to preview.</strong></div>
+      <div class="notice">The database calculates the final payout as reserved margin plus realized result, floored at zero if losses exhaust the margin.</div>
+      <div class="feedback" id="tradeCloseFeedback" role="status"></div>
+      <div class="trade-modal-actions"><button class="btn secondary" id="cancelCloseTrade" type="button">Cancel</button><button class="btn danger" id="submitCloseTrade" type="submit">Close trade</button></div>
+    </form>
+  </div>
+</div>
+<script src="admin-console.js"></script>
+</body>
+</html>
