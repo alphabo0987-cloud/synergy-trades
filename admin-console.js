@@ -920,6 +920,40 @@
   }
 
   function wirePage() {
+    if ($('signalStrengthForm')) {
+      const signalRange = $('signalStrengthRange');
+      const signalValue = $('signalStrengthValue');
+      const SIGNAL_STRENGTH_KEY = 'synergy-admin-signal-strength';
+
+      let initialStrength = 0;
+      try {
+        const saved = Number(localStorage.getItem(SIGNAL_STRENGTH_KEY));
+        if (Number.isFinite(saved)) initialStrength = Math.min(100, Math.max(0, Math.round(saved)));
+      } catch (_) {}
+      signalRange.value = String(initialStrength);
+      signalValue.value = String(initialStrength);
+
+      signalRange.addEventListener('input', () => {
+        signalValue.value = signalRange.value;
+      });
+      signalValue.addEventListener('input', () => {
+        const value = Math.min(100, Math.max(0, Number(signalValue.value) || 0));
+        signalRange.value = String(value);
+      });
+      $('signalStrengthForm').addEventListener('submit', event => {
+        event.preventDefault();
+        const value = Math.min(100, Math.max(0, Math.round(Number(signalValue.value) || 0)));
+        signalRange.value = String(value);
+        signalValue.value = String(value);
+        try {
+          localStorage.setItem(SIGNAL_STRENGTH_KEY, String(value));
+          feedback('signalStrengthFeedback', `Dashboard signal strength saved at ${value}%.`);
+        } catch (_) {
+          feedback('signalStrengthFeedback', 'Could not save the signal strength in this browser.', 'error');
+        }
+      });
+    }
+
     if ($('userSearch')) $('userSearch').addEventListener('input', renderUsers);
     if ($('refreshUsers')) $('refreshUsers').addEventListener('click', async () => { await loadUsers(); updateLastUpdated(); });
 

@@ -20,6 +20,31 @@
     <div><h1 id="adminPageTitle">Adjustments &amp; Profit</h1><p id="adminPageDescription">Adjust customer totals and deposits, and manage profit entries.</p></div>
     <div class="status" id="lastUpdated">Not yet refreshed</div>
   </div>
+  <section id="section-signal-strength">
+    <div class="grid-two">
+      <div class="panel">
+        <div class="panel-head"><div><h2>Dashboard signal strength</h2><div class="panel-sub">Set the signal-strength bar shown on customer dashboards.</div></div></div>
+        <form id="signalStrengthForm">
+          <div class="form-grid">
+            <div class="form-field full">
+              <label for="signalStrengthRange">Signal strength</label>
+              <input class="field" id="signalStrengthRange" type="range" min="0" max="100" step="1" value="0">
+            </div>
+            <div class="form-field">
+              <label for="signalStrengthValue">Percentage</label>
+              <input class="field" id="signalStrengthValue" type="number" min="0" max="100" step="1" value="0" required>
+            </div>
+          </div>
+          <button class="btn" style="margin-top:15px" id="saveSignalStrength" type="submit">Save signal strength</button>
+          <div class="feedback" id="signalStrengthFeedback" role="status"></div>
+        </form>
+      </div>
+      <div class="panel">
+        <h2>Local dashboard control</h2>
+        <div class="notice">This setting is stored locally in the browser. It controls only the dashboard signal-strength bar and does not change trades or any wallet data.</div>
+      </div>
+    </div>
+  </section>
   <section id="section-adjust">
     <div class="grid-two">
       <div class="panel">
