@@ -23,13 +23,13 @@
   <section id="section-users">
     <div class="panel">
       <div class="panel-head">
-        <div><h2>User accounts</h2><div class="panel-sub">Profile records available under the current admin permissions.</div></div>
+        <div><h2>User accounts</h2><div class="panel-sub">Manage customer access. Deleting an account is permanent.</div></div>
         <div class="toolbar"><input class="field" id="userSearch" placeholder="Search name or user ID"><button class="btn" id="refreshUsers" type="button">Refresh</button></div>
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>User</th><th>Name</th><th>Account status</th><th>Verification</th><th>Created</th></tr></thead>
-          <tbody id="usersBody"><tr><td colspan="5" class="empty">Loading users…</td></tr></tbody>
+          <thead><tr><th>User</th><th>Name</th><th>Account status</th><th>Verification</th><th>Created</th><th>Actions</th></tr></thead>
+          <tbody id="usersBody"><tr><td colspan="6" class="empty">Loading users…</td></tr></tbody>
         </table>
       </div>
       <div class="feedback" id="usersFeedback"></div>

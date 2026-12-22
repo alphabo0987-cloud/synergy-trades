@@ -57,6 +57,7 @@ select:not(.wallet-native-select) option:checked{background:#dff5f7;color:#155e6
 .hidden{display:none!important}
 .small-btn{padding:7px 10px;font-size:12.4px}
 .user-id{font-family:monospace;font-size:12.4px;color:#71808b}
+.user-actions{display:flex;gap:6px;align-items:center}
 
 /* Navigation & Hamburger */
 .topbar .admin-nav{display:flex;align-items:center;gap:3px;flex:1;min-width:0;margin:0 8px;padding:0;overflow-x:auto;scrollbar-width:thin}
@@ -120,6 +121,10 @@ select:not(.wallet-native-select) option:checked{background:#dff5f7;color:#155e6
 .btn.danger::before,.btn.danger::after{content:none!important}
 .btn.danger:hover{background:#a83e4b!important}
 .btn.danger:disabled{cursor:not-allowed!important}
+.user-actions .btn[data-user-action="suspend"]{background:#eab308;color:#111827}
+.user-actions .btn[data-user-action="suspend"]:hover{background:#ca9a06}
+.user-actions .btn[data-user-action="reactivate"]{background:#16824b}
+.user-actions .btn[data-user-action="reactivate"]:hover{background:#126b3e}
 .deposit-admin-note{flex:1 1 210px}
 .deposit-admin-note label{display:block;margin-bottom:4px;font-size:11.5px;color:var(--muted)}
 .deposit-admin-note input{width:100%}

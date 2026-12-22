@@ -5,7 +5,7 @@
 
   const ADMIN_PAGES = [
     { key: 'overview', label: 'Overview', href: 'admin.html', title: 'Overview', description: 'Track platform activity and navigate administration tools.' },
-    { key: 'users', label: 'Users', href: 'admin-users.html', title: 'Users', description: 'Review customer accounts and verification.' },
+    { key: 'users', label: 'Users', href: 'admin-users.html', title: 'Users', description: 'Manage customer access and verification.' },
     { key: 'finance', label: 'Wallets & Ledger', href: 'admin-finance.html', title: 'Wallets & Ledger', description: 'Review customer balances and wallet transaction history.' },
     { key: 'requests', label: 'Requests', href: 'admin-requests.html', title: 'Requests', description: 'Review customer deposit and withdrawal requests.' },
     { key: 'trading', label: 'Trading', href: 'admin-trading.html', title: 'Trading', description: 'Open and close customer trades.' },
@@ -219,16 +219,16 @@
 
   async function loadUsers() {
     const body = $('usersBody');
-    if (body) body.innerHTML = '<tr><td colspan="5" class="empty">Loading…</td></tr>';
+    if (body) body.innerHTML = '<tr><td colspan="6" class="empty">Loading…</td></tr>';
     const [profilesResult, countResult] = await Promise.all([
       fetchPagedRows((from, to) => db.from('profiles').select('*').order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to), 1000, 5000),
       db.from('profiles').select('*', { count: 'exact', head: true })
     ]);
     const { data, error } = profilesResult;
     if (error) {
-      if (body) body.innerHTML = `<tr><td colspan="5" class="empty">${esc(error.message)}</td></tr>`;
+      if (body) body.innerHTML = `<tr><td colspan="6" class="empty">${esc(error.message)}</td></tr>`;
       feedback('usersFeedback', 'Could not load profiles. Check the profiles SELECT policy.', 'error');
-      return;
+      return false;
     }
     profiles = data || [];
     if ($('statUsers')) {
@@ -247,6 +247,7 @@
     fillDepositAdjustmentUserSelect();
     fillTradeUserSelect();
     feedback('usersFeedback', `${profiles.length} profile record(s) loaded.`);
+    return true;
   }
 
   function renderUsers() {
@@ -256,8 +257,11 @@
     const rows = profiles.filter(p => JSON.stringify(p).toLowerCase().includes(q));
     body.innerHTML = rows.map(p => {
       const uid = val(p, ['id', 'user_id']);
-      return `<tr><td class="user-id">${esc(uid)}</td><td>${esc(val(p, ['full_name', 'name', 'display_name', 'first_name']))}</td><td><span class="pill">${esc(val(p, ['account_status', 'status']))}</span></td><td>${esc(val(p, ['verification_status', 'kyc_status']))}</td><td>${esc(dateText(val(p, ['created_at'])))}</td></tr>`;
-    }).join('') || '<tr><td colspan="5" class="empty">No matching profiles.</td></tr>';
+      const suspended = String(p.account_status || '').trim().toLowerCase() === 'suspended';
+      const toggleAction = suspended ? 'reactivate' : 'suspend';
+      const toggleLabel = suspended ? 'Reactivate' : 'Suspend';
+      return `<tr><td class="user-id">${esc(uid)}</td><td>${esc(val(p, ['full_name', 'name', 'display_name', 'first_name']))}</td><td><span class="pill">${esc(val(p, ['account_status', 'status']))}</span></td><td>${esc(val(p, ['verification_status', 'kyc_status']))}</td><td>${esc(dateText(val(p, ['created_at'])))}</td><td><div class="user-actions"><button class="btn small-btn" type="button" data-user-action="${toggleAction}" data-user-id="${esc(uid)}">${toggleLabel}</button><button class="btn small-btn danger" type="button" data-user-action="delete" data-user-id="${esc(uid)}">Delete Account</button></div></td></tr>`;
+    }).join('') || '<tr><td colspan="6" class="empty">No matching profiles.</td></tr>';
   }
 
   function fillProfitUserSelect() {
@@ -956,6 +960,60 @@
 
     if ($('userSearch')) $('userSearch').addEventListener('input', renderUsers);
     if ($('refreshUsers')) $('refreshUsers').addEventListener('click', async () => { await loadUsers(); updateLastUpdated(); });
+    if ($('usersBody')) {
+      $('usersBody').addEventListener('click', async event => {
+        const button = event.target.closest('[data-user-action]');
+        if (!button || button.disabled) return;
+
+        const userId = button.dataset.userId;
+        const action = button.dataset.userAction;
+        const profile = profiles.find(item => String(item.id) === userId);
+        if (!profile || !['suspend', 'reactivate', 'delete'].includes(action)) {
+          feedback('usersFeedback', 'The selected user action is invalid. Refresh the user list and try again.', 'error');
+          return;
+        }
+
+        const name = ownerByUserId(userId, 'Customer').name;
+        if (action === 'delete') {
+          if (!confirm(`Permanently delete ${name} (${userId}) and all of this customer's account and financial records? This action is irreversible. Other customers' financial history will be retained.`)) return;
+          if (prompt('This deletion is permanent and cannot be undone. Type DELETE to confirm.') !== 'DELETE') return;
+        } else if (!confirm(`${action === 'suspend' ? 'Suspend' : 'Reactivate'} ${name} (${userId})?`)) {
+          return;
+        }
+
+        button.disabled = true;
+        feedback('usersFeedback', `${action === 'delete' ? 'Permanently deleting' : action === 'suspend' ? 'Suspending' : 'Reactivating'} account…`);
+        try {
+          const { data, error } = await db.functions.invoke('admin-manage-user', {
+            body: { user_id: userId, action }
+          });
+          if (error) {
+            let message = error.message || 'The account action failed.';
+            if (error.context instanceof Response) {
+              try {
+                const responseBody = await error.context.clone().json();
+                if (typeof responseBody?.error === 'string') message = responseBody.error;
+              } catch (parseError) {
+                console.warn('Could not read the account-action error response:', parseError);
+              }
+            }
+            throw new Error(message);
+          }
+          if (data?.error) throw new Error(data.error);
+          const refreshed = await loadUsers();
+          feedback(
+            'usersFeedback',
+            refreshed
+              ? `Account ${action === 'delete' ? 'permanently deleted' : action === 'suspend' ? 'suspended' : 'reactivated'} successfully.`
+              : `Account ${action === 'delete' ? 'permanently deleted' : action === 'suspend' ? 'suspended' : 'reactivated'} successfully, but the user list could not be refreshed. Use Refresh Users to verify the latest status.`,
+            refreshed ? 'success' : ''
+          );
+        } catch (error) {
+          feedback('usersFeedback', error.message || 'The account action failed. No success was assumed.', 'error');
+          button.disabled = false;
+        }
+      });
+    }
 
     if ($('walletSearch')) $('walletSearch').addEventListener('input', () => renderWallets());
     if ($('transactionSearch')) $('transactionSearch').addEventListener('input', renderTransactions);
