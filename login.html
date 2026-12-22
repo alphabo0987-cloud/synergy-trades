@@ -222,7 +222,28 @@
           throw new Error('Login could not be completed. Please try again.');
         }
 
-        loginSuccess.textContent = 'Login successful! Opening your dashboard...';
+        const [profileResult, historyResult] = await Promise.all([
+          synergyLoginClient.from('profiles').select('account_status').eq('id', data.user.id).maybeSingle(),
+          synergyLoginClient.from('account_suspension_history')
+            .select('id')
+            .eq('user_id', data.user.id)
+            .is('reactivated_at', null)
+            .limit(1)
+            .maybeSingle()
+        ]);
+        if (profileResult.error || historyResult.error) {
+          const verificationError = profileResult.error || historyResult.error;
+          const { error: signOutError } = await synergyLoginClient.auth.signOut();
+          if (signOutError) console.error('Could not sign out after account-status verification failed:', signOutError);
+          throw new Error(`Could not verify account access: ${verificationError.message}`);
+        }
+        const accountSuspended =
+          String(profileResult.data?.account_status || '').toLowerCase() === 'suspended'
+          || Boolean(historyResult.data);
+
+        loginSuccess.textContent = accountSuspended
+          ? 'Login successful! Opening your account suspension notice...'
+          : 'Login successful! Opening your dashboard...';
         loginSuccess.classList.remove('hidden');
 
         try {
@@ -234,7 +255,7 @@
           console.warn('Could not reset dashboard activity time after login.', storageError);
         }
 
-        window.location.replace('dashboard.html');
+        window.location.replace(accountSuspended ? 'account-suspended.html' : 'dashboard.html');
 
       } catch (error) {
         console.error('Login error:', error);

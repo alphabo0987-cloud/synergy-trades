@@ -23,9 +23,13 @@
   <section id="section-signal-strength">
     <div class="grid-two">
       <div class="panel">
-        <div class="panel-head"><div><h2>Dashboard signal strength</h2><div class="panel-sub">Set the signal-strength bar shown on customer dashboards.</div></div></div>
+        <div class="panel-head"><div><h2>Dashboard signal strength</h2><div class="panel-sub">Set the signal-strength bar for an individual customer.</div></div></div>
         <form id="signalStrengthForm">
           <div class="form-grid">
+            <div class="form-field full">
+              <label for="signalStrengthUser">Customer</label>
+              <select id="signalStrengthUser" required><option value="">Choose a customer…</option></select>
+            </div>
             <div class="form-field full">
               <label for="signalStrengthRange">Signal strength</label>
               <input class="field" id="signalStrengthRange" type="range" min="0" max="100" step="1" value="0">
@@ -40,8 +44,8 @@
         </form>
       </div>
       <div class="panel">
-        <h2>Local dashboard control</h2>
-        <div class="notice">This setting is stored locally in the browser. It controls only the dashboard signal-strength bar and does not change trades or any wallet data.</div>
+        <h2>Customer-specific display</h2>
+        <div class="notice">Each saved value is linked to the selected customer's user ID and is shown only on that customer's dashboard. This display does not change trades or wallet data.</div>
       </div>
     </div>
   </section>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account Suspended | SynergyechoTrade</title>
+  <link rel="stylesheet" href="synergy-design.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body{min-height:100vh;display:grid;place-items:center;margin:0;padding:24px;background:#e7f5ff;color:#111827;font:16px "Outfit",system-ui,sans-serif}
+    .suspension-card{width:min(560px,100%);padding:30px;border:1px solid #f0bf67;border-radius:12px;background:#fff;box-shadow:0 12px 35px rgba(18,55,75,.12)}
+    h1{margin:0 0 12px;font-size:26px}
+    p{line-height:1.55}
+    .reason{padding:14px;border-radius:8px;background:#fff7e6;white-space:pre-wrap;overflow-wrap:anywhere}
+    .date{color:#667781;font-size:14px}
+    button{margin-top:12px;padding:10px 16px;border:0;border-radius:7px;background:#0b7285;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+    #suspensionStatus{min-height:22px;color:#a33}
+  </style>
+</head>
+<body>
+  <main class="suspension-card" aria-live="polite">
+    <h1 id="suspensionHeading">Checking account status…</h1>
+    <p id="suspensionMessage">Please wait while we verify your account.</p>
+    <p class="date" id="suspensionDate"></p>
+    <p class="reason" id="suspensionReason" hidden></p>
+    <p id="suspensionStatus" role="status"></p>
+    <button id="suspensionLogout" type="button">Log out</button>
+  </main>
+  <script>
+    const SUPABASE_URL = 'https://cebzqvaxyzjprnjnoaba.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_qD5tl1S_gvHe_ETKDNpc4Q_ENszeew6';
+    const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+    const heading = document.getElementById('suspensionHeading');
+    const message = document.getElementById('suspensionMessage');
+    const date = document.getElementById('suspensionDate');
+    const reason = document.getElementById('suspensionReason');
+    const status = document.getElementById('suspensionStatus');
+    let checking = false;
+
+    async function checkSuspension() {
+      if (checking) return;
+      checking = true;
+      try {
+        const { data: sessionData, error: sessionError } = await client.auth.getSession();
+        if (sessionError) throw sessionError;
+        const user = sessionData.session?.user;
+        if (!user) {
+          window.location.replace('login.html');
+          return;
+        }
+        const [profileResult, historyResult] = await Promise.all([
+          client.from('profiles').select('account_status,suspended_at').eq('id', user.id).maybeSingle(),
+          client.from('account_suspension_history')
+            .select('reason,suspended_at')
+            .eq('user_id', user.id)
+            .is('reactivated_at', null)
+            .order('suspended_at', { ascending: false })
+            .limit(1)
+            .maybeSingle()
+        ]);
+        if (historyResult.error) throw historyResult.error;
+        if (profileResult.error && !historyResult.data) throw profileResult.error;
+
+        const profileSuspended = String(profileResult.data?.account_status || '').toLowerCase() === 'suspended';
+        const suspension = historyResult.data;
+        if (!profileSuspended && !suspension) {
+          window.location.replace('dashboard.html');
+          return;
+        }
+
+        heading.textContent = 'Your account is suspended';
+        message.textContent = 'Access to your dashboard and account operations is disabled while this suspension is active.';
+        const suspendedAt = suspension?.suspended_at || profileResult.data?.suspended_at;
+        date.textContent = suspendedAt
+          ? `Suspended ${new Date(suspendedAt).toLocaleString()}`
+          : '';
+        reason.textContent = suspension?.reason || 'A suspension reason is not available. Please contact support.';
+        reason.hidden = false;
+        status.textContent = '';
+      } catch (error) {
+        heading.textContent = 'Account status could not be verified';
+        message.textContent = 'Access remains blocked until your account status can be confirmed.';
+        reason.hidden = true;
+        status.textContent = error.message || 'Account status could not be loaded.';
+      } finally {
+        checking = false;
+      }
+    }
+
+    document.getElementById('suspensionLogout').addEventListener('click', async () => {
+      const { error } = await client.auth.signOut();
+      if (error) {
+        status.textContent = `Could not log out: ${error.message}`;
+        return;
+      }
+      window.location.replace('login.html');
+    });
+
+    client.auth.onAuthStateChange(event => {
+      if (event === 'SIGNED_OUT') window.location.replace('login.html');
+    });
+    checkSuspension();
+    window.setInterval(checkSuspension, 30000);
+  </script>
+</body>
+</html>

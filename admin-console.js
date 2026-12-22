@@ -29,6 +29,8 @@
 
   let currentUser = null;
   let profiles = [];
+  let signalStrengthByUserId = new Map();
+  let signalStrengthDataAvailable = true;
   let wallets = [];
   let usdWallets = [];
   let walletOwnerProfiles = [];
@@ -62,6 +64,55 @@
     if (!el) return;
     el.textContent = msg;
     el.className = 'feedback ' + type;
+  }
+
+  function requestSuspensionReason(customerName) {
+    const dialog = $('suspendReasonDialog');
+    const form = $('suspendReasonForm');
+    const input = $('suspendReasonInput');
+    const cancelButton = $('cancelSuspendReason');
+    if (!dialog || !form || !input || !cancelButton || typeof dialog.showModal !== 'function') {
+      feedback('usersFeedback', 'Suspension reason entry is unavailable in this browser.', 'error');
+      return Promise.resolve(null);
+    }
+
+    $('suspendReasonCustomer').textContent = customerName;
+    input.value = '';
+    feedback('suspendReasonFeedback', '');
+
+    return new Promise(resolve => {
+      let settled = false;
+      const finish = reason => {
+        if (settled) return;
+        settled = true;
+        form.removeEventListener('submit', onSubmit);
+        cancelButton.removeEventListener('click', onCancel);
+        dialog.removeEventListener('close', onClose);
+        resolve(reason);
+      };
+      const onSubmit = event => {
+        event.preventDefault();
+        const reason = input.value;
+        if (!reason.trim()) {
+          feedback('suspendReasonFeedback', 'Enter a reason before continuing.', 'error');
+          input.focus();
+          return;
+        }
+        dialog.close();
+        finish(reason);
+      };
+      const onCancel = () => {
+        dialog.close();
+        finish(null);
+      };
+      const onClose = () => finish(null);
+
+      form.addEventListener('submit', onSubmit);
+      cancelButton.addEventListener('click', onCancel);
+      dialog.addEventListener('close', onClose);
+      dialog.showModal();
+      input.focus();
+    });
   }
 
   function updateLastUpdated() {
@@ -219,18 +270,27 @@
 
   async function loadUsers() {
     const body = $('usersBody');
-    if (body) body.innerHTML = '<tr><td colspan="6" class="empty">Loading…</td></tr>';
-    const [profilesResult, countResult] = await Promise.all([
+    if (body) body.innerHTML = '<tr><td colspan="7" class="empty">Loading…</td></tr>';
+    const [profilesResult, countResult, signalStrengthResult] = await Promise.all([
       fetchPagedRows((from, to) => db.from('profiles').select('*').order('created_at', { ascending: false }).order('id', { ascending: true }).range(from, to), 1000, 5000),
-      db.from('profiles').select('*', { count: 'exact', head: true })
+      db.from('profiles').select('*', { count: 'exact', head: true }),
+      fetchPagedRows((from, to) => db.from('customer_signal_strengths').select('user_id,strength').order('user_id').range(from, to), 1000, 10000)
     ]);
     const { data, error } = profilesResult;
     if (error) {
-      if (body) body.innerHTML = `<tr><td colspan="6" class="empty">${esc(error.message)}</td></tr>`;
+      if (body) body.innerHTML = `<tr><td colspan="7" class="empty">${esc(error.message)}</td></tr>`;
       feedback('usersFeedback', 'Could not load profiles. Check the profiles SELECT policy.', 'error');
       return false;
     }
     profiles = data || [];
+    signalStrengthDataAvailable = !signalStrengthResult.error;
+    signalStrengthByUserId = new Map(
+      (signalStrengthResult.data || []).map(setting => [String(setting.user_id), Number(setting.strength)])
+    );
+    if (signalStrengthResult.error) {
+      console.error('Customer signal-strength load error:', signalStrengthResult.error);
+      feedback('signalStrengthFeedback', `Could not load customer signal values: ${signalStrengthResult.error.message}`, 'error');
+    }
     if ($('statUsers')) {
       if (countResult.error) {
         $('statUsers').textContent = 'Unavailable';
@@ -241,12 +301,19 @@
       }
     }
     renderUsers();
+    fillSignalStrengthUserSelect();
     renderWallets();
     fillWalletSelect();
     fillProfitUserSelect();
     fillDepositAdjustmentUserSelect();
     fillTradeUserSelect();
-    feedback('usersFeedback', `${profiles.length} profile record(s) loaded.`);
+    feedback(
+      'usersFeedback',
+      signalStrengthResult.error && !$('signalStrengthFeedback')
+        ? `${profiles.length} profile record(s) loaded, but customer signal values are unavailable.`
+        : `${profiles.length} profile record(s) loaded.`,
+      signalStrengthResult.error && !$('signalStrengthFeedback') ? 'error' : ''
+    );
     return true;
   }
 
@@ -260,8 +327,33 @@
       const suspended = String(p.account_status || '').trim().toLowerCase() === 'suspended';
       const toggleAction = suspended ? 'reactivate' : 'suspend';
       const toggleLabel = suspended ? 'Reactivate' : 'Suspend';
-      return `<tr><td class="user-id">${esc(uid)}</td><td>${esc(val(p, ['full_name', 'name', 'display_name', 'first_name']))}</td><td><span class="pill">${esc(val(p, ['account_status', 'status']))}</span></td><td>${esc(val(p, ['verification_status', 'kyc_status']))}</td><td>${esc(dateText(val(p, ['created_at'])))}</td><td><div class="user-actions"><button class="btn small-btn" type="button" data-user-action="${toggleAction}" data-user-id="${esc(uid)}">${toggleLabel}</button><button class="btn small-btn danger" type="button" data-user-action="delete" data-user-id="${esc(uid)}">Delete Account</button></div></td></tr>`;
-    }).join('') || '<tr><td colspan="6" class="empty">No matching profiles.</td></tr>';
+      const signalStrength = signalStrengthDataAvailable
+        ? `${signalStrengthByUserId.get(String(uid)) ?? 0}%`
+        : 'Unavailable';
+      return `<tr><td class="user-id">${esc(uid)}</td><td>${esc(val(p, ['full_name', 'name', 'display_name', 'first_name']))}</td><td><span class="pill">${esc(val(p, ['account_status', 'status']))}</span></td><td>${esc(val(p, ['verification_status', 'kyc_status']))}</td><td>${signalStrength}</td><td>${esc(dateText(val(p, ['created_at'])))}</td><td><div class="user-actions"><button class="btn small-btn" type="button" data-user-action="${toggleAction}" data-user-id="${esc(uid)}">${toggleLabel}</button><button class="btn small-btn danger" type="button" data-user-action="delete" data-user-id="${esc(uid)}">Delete Account</button></div></td></tr>`;
+    }).join('') || '<tr><td colspan="7" class="empty">No matching profiles.</td></tr>';
+  }
+
+  function fillSignalStrengthUserSelect() {
+    const select = $('signalStrengthUser');
+    if (!select) return;
+    const selected = select.value;
+    select.replaceChildren(new Option('Choose a customer…', ''));
+    profiles.forEach(profile => {
+      const option = new Option(ownerByUserId(profile.id, 'Customer').name, String(profile.id));
+      select.add(option);
+    });
+    if (profiles.some(profile => String(profile.id) === selected)) select.value = selected;
+    setSignalStrengthInputs(signalStrengthByUserId.get(select.value) ?? 0);
+  }
+
+  function setSignalStrengthInputs(value) {
+    const signalRange = $('signalStrengthRange');
+    const signalValue = $('signalStrengthValue');
+    if (!signalRange || !signalValue) return;
+    const normalized = Math.min(100, Math.max(0, Math.round(Number(value) || 0)));
+    signalRange.value = String(normalized);
+    signalValue.value = String(normalized);
   }
 
   function fillProfitUserSelect() {
@@ -927,15 +1019,8 @@
     if ($('signalStrengthForm')) {
       const signalRange = $('signalStrengthRange');
       const signalValue = $('signalStrengthValue');
-      const SIGNAL_STRENGTH_KEY = 'synergy-admin-signal-strength';
-
-      let initialStrength = 0;
-      try {
-        const saved = Number(localStorage.getItem(SIGNAL_STRENGTH_KEY));
-        if (Number.isFinite(saved)) initialStrength = Math.min(100, Math.max(0, Math.round(saved)));
-      } catch (_) {}
-      signalRange.value = String(initialStrength);
-      signalValue.value = String(initialStrength);
+      const signalUser = $('signalStrengthUser');
+      setSignalStrengthInputs(0);
 
       signalRange.addEventListener('input', () => {
         signalValue.value = signalRange.value;
@@ -944,16 +1029,38 @@
         const value = Math.min(100, Math.max(0, Number(signalValue.value) || 0));
         signalRange.value = String(value);
       });
-      $('signalStrengthForm').addEventListener('submit', event => {
+      signalUser.addEventListener('change', () => {
+        setSignalStrengthInputs(signalStrengthByUserId.get(signalUser.value) ?? 0);
+      });
+      $('signalStrengthForm').addEventListener('submit', async event => {
         event.preventDefault();
+        const userId = signalUser.value;
+        if (!userId) {
+          feedback('signalStrengthFeedback', 'Choose a customer before saving a signal value.', 'error');
+          return;
+        }
         const value = Math.min(100, Math.max(0, Math.round(Number(signalValue.value) || 0)));
-        signalRange.value = String(value);
-        signalValue.value = String(value);
+        setSignalStrengthInputs(value);
+        const saveButton = $('saveSignalStrength');
+        saveButton.disabled = true;
         try {
-          localStorage.setItem(SIGNAL_STRENGTH_KEY, String(value));
-          feedback('signalStrengthFeedback', `Dashboard signal strength saved at ${value}%.`);
-        } catch (_) {
-          feedback('signalStrengthFeedback', 'Could not save the signal strength in this browser.', 'error');
+          const { error } = await db.from('customer_signal_strengths').upsert({
+            user_id: userId,
+            strength: value,
+            updated_by: currentUser.id,
+            updated_at: new Date().toISOString()
+          }, { onConflict: 'user_id' });
+          if (error) {
+            feedback('signalStrengthFeedback', `Could not save this customer's signal strength: ${error.message}`, 'error');
+            return;
+          }
+          signalStrengthByUserId.set(userId, value);
+          renderUsers();
+          feedback('signalStrengthFeedback', `Signal strength for ${ownerByUserId(userId, 'Customer').name} saved at ${value}%.`);
+        } catch (error) {
+          feedback('signalStrengthFeedback', error.message || 'Could not save the selected customer signal strength.', 'error');
+        } finally {
+          saveButton.disabled = false;
         }
       });
     }
@@ -974,10 +1081,15 @@
         }
 
         const name = ownerByUserId(userId, 'Customer').name;
+        let suspensionReason = '';
         if (action === 'delete') {
           if (!confirm(`Permanently delete ${name} (${userId}) and all of this customer's account and financial records? This action is irreversible. Other customers' financial history will be retained.`)) return;
           if (prompt('This deletion is permanent and cannot be undone. Type DELETE to confirm.') !== 'DELETE') return;
-        } else if (!confirm(`${action === 'suspend' ? 'Suspend' : 'Reactivate'} ${name} (${userId})?`)) {
+        } else if (action === 'suspend') {
+          suspensionReason = await requestSuspensionReason(name);
+          if (!suspensionReason) return;
+          if (!confirm(`Suspend ${name} (${userId})?\n\nReason: ${suspensionReason}`)) return;
+        } else if (!confirm(`Reactivate ${name} (${userId})?`)) {
           return;
         }
 
@@ -985,7 +1097,7 @@
         feedback('usersFeedback', `${action === 'delete' ? 'Permanently deleting' : action === 'suspend' ? 'Suspending' : 'Reactivating'} account…`);
         try {
           const { data, error } = await db.functions.invoke('admin-manage-user', {
-            body: { user_id: userId, action }
+            body: { user_id: userId, action, ...(action === 'suspend' ? { reason: suspensionReason } : {}) }
           });
           if (error) {
             let message = error.message || 'The account action failed.';

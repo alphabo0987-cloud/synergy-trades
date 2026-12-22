@@ -1155,6 +1155,24 @@
           renderOpenTrades(openTradesCache);
           return;
         }
+        const[profileStatus,activeSuspension]=await Promise.all([
+          db.from('profiles').select('account_status').eq('id',activeUser.id).maybeSingle(),
+          db.from('account_suspension_history')
+            .select('id')
+            .eq('user_id',activeUser.id)
+            .is('reactivated_at',null)
+            .limit(1)
+            .maybeSingle()
+        ]);
+        if(profileStatus.error||activeSuspension.error){
+          console.error('Could not verify trading account access:',profileStatus.error||activeSuspension.error);
+          window.location.replace('account-suspended.html?status=unverified');
+          return;
+        }
+        if(String(profileStatus.data?.account_status||'').toLowerCase()==='suspended'||activeSuspension.data){
+          window.location.replace('account-suspended.html');
+          return;
+        }
         const metadata=activeUser.user_metadata||{};
         accountCurrency=accountCurrencyForUser(metadata);
         name.textContent=metadata.full_name||metadata.name||activeUser.email?.split('@')[0]||'Account';

@@ -38,11 +38,15 @@ Deno.serve(async req => {
   const request = payload as Record<string, unknown>;
   const userId = typeof request.user_id === 'string' ? request.user_id : '';
   const requestedAction = typeof request.action === 'string' ? request.action : '';
+  const suspensionReason = typeof request.reason === 'string' ? request.reason : '';
   if (!UUID_PATTERN.test(userId)) return json({ error: 'Select a valid user.' }, 400);
   if (!isUserAction(requestedAction)) {
     return json({ error: 'Choose a valid account action.' }, 400);
   }
   const action = requestedAction;
+  if (action === 'suspend' && (!suspensionReason.trim() || suspensionReason.length > 1000)) {
+    return json({ error: 'A suspension reason of 1 to 1000 characters is required.' }, 400);
+  }
 
   const supabaseUrl = Deno.env.get('SUPABASE_URL');
   const serviceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
@@ -121,7 +125,7 @@ Deno.serve(async req => {
     if (profileUpdateError) throw new Error(`Could not update account status: ${profileUpdateError.message}`);
 
     const { error: authUpdateError } = await supabase.auth.admin.updateUserById(userId, {
-      ban_duration: action === 'suspend' ? '876000h' : 'none',
+      ban_duration: 'none',
     });
     if (authUpdateError) {
       const { error: rollbackError } = await supabase
@@ -134,6 +138,47 @@ Deno.serve(async req => {
         .eq('id', userId);
       if (rollbackError) console.error(`Could not roll back user ${userId} profile status after auth update failed:`, rollbackError.message);
       throw new Error(`Could not ${action} the authentication account: ${authUpdateError.message}`);
+    }
+
+    if (action === 'suspend') {
+      const { error: historyInsertError } = await supabase
+        .from('account_suspension_history')
+        .insert({
+          user_id: userId,
+          reason: suspensionReason,
+          suspended_at: nextProfile.suspended_at,
+          suspended_by: authData.user.id,
+        });
+      if (historyInsertError) {
+        const { error: profileRollbackError } = await supabase
+          .from('profiles')
+          .update({
+            account_status: profile.account_status,
+            status_before_suspension: profile.status_before_suspension,
+            suspended_at: profile.suspended_at,
+          })
+          .eq('id', userId);
+        if (profileRollbackError) console.error(`Could not roll back user ${userId} profile status after suspension history failed:`, profileRollbackError.message);
+        throw new Error(`Could not save the suspension reason: ${historyInsertError.message}`);
+      }
+    } else {
+      const { error: historyUpdateError } = await supabase
+        .from('account_suspension_history')
+        .update({ reactivated_at: new Date().toISOString() })
+        .eq('user_id', userId)
+        .is('reactivated_at', null);
+      if (historyUpdateError) {
+        const { error: profileRollbackError } = await supabase
+          .from('profiles')
+          .update({
+            account_status: profile.account_status,
+            status_before_suspension: profile.status_before_suspension,
+            suspended_at: profile.suspended_at,
+          })
+          .eq('id', userId);
+        if (profileRollbackError) console.error(`Could not roll back user ${userId} profile status after suspension history update failed:`, profileRollbackError.message);
+        throw new Error(`Could not record account reactivation: ${historyUpdateError.message}`);
+      }
     }
 
     return json({ success: true, action });

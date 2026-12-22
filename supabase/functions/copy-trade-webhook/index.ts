@@ -98,6 +98,36 @@ Deno.serve(async (req) => {
       return json({ error: subsErr.message }, 500);
     }
 
+    const subscriberIds = [...new Set((subs || []).map((sub) => sub.user_id))];
+    const blockedSubscriberIds = new Set<string>();
+    for (let offset = 0; offset < subscriberIds.length; offset += 100) {
+      const batch = subscriberIds.slice(offset, offset + 100);
+      const [{ data: profiles, error: profilesError }, { data: suspensions, error: suspensionsError }] = await Promise.all([
+        supabase.from('profiles').select('id,account_status').in('id', batch),
+        supabase.from('account_suspension_history').select('user_id').in('user_id', batch).is('reactivated_at', null),
+      ]);
+      if (profilesError || suspensionsError) {
+        batch.forEach((userId) => blockedSubscriberIds.add(userId));
+        console.error('Could not verify copy-trading subscriber status; affected subscribers were skipped.');
+        continue;
+      }
+      const verifiedProfiles = new Set((profiles || []).map((profile) => profile.id));
+      const suspendedSubscriberIds = new Set((suspensions || []).map((suspension) => suspension.user_id));
+      for (const profile of profiles || []) {
+        if (String(profile.account_status || '').toLowerCase() === 'suspended') {
+          suspendedSubscriberIds.add(profile.id);
+        }
+      }
+      for (const userId of batch) {
+        if (!verifiedProfiles.has(userId) || suspendedSubscriberIds.has(userId)) {
+          blockedSubscriberIds.add(userId);
+        }
+      }
+      if (batch.some((userId) => !verifiedProfiles.has(userId))) {
+        console.warn('Copy-trade opening skipped for subscriber accounts without a verifiable profile.');
+      }
+    }
+
     const rows = (subs || []).map((sub) => ({
       master_trade_id: masterTrade.id,
       subscription_id: sub.id,
@@ -108,7 +138,7 @@ Deno.serve(async (req) => {
       entry_price: price,
       amount: Number((Number(sub.current_equity) * allocationRatio).toFixed(8)),
       status: 'open',
-    })).filter((r) => r.amount > 0);
+    })).filter((r) => r.amount > 0 && !blockedSubscriberIds.has(r.user_id));
 
     if (rows.length > 0) {
       const { error: insertErr } = await supabase.from('copied_trades').insert(rows);

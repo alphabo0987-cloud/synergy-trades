@@ -28,14 +28,27 @@
       </div>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>User</th><th>Name</th><th>Account status</th><th>Verification</th><th>Created</th><th>Actions</th></tr></thead>
-          <tbody id="usersBody"><tr><td colspan="6" class="empty">Loading users…</td></tr></tbody>
+          <thead><tr><th>User</th><th>Name</th><th>Account status</th><th>Verification</th><th>Signal</th><th>Created</th><th>Actions</th></tr></thead>
+          <tbody id="usersBody"><tr><td colspan="7" class="empty">Loading users…</td></tr></tbody>
         </table>
       </div>
       <div class="feedback" id="usersFeedback"></div>
     </div>
   </section>
 </main>
+<dialog id="suspendReasonDialog" class="suspend-reason-dialog" aria-labelledby="suspendReasonTitle">
+  <form id="suspendReasonForm">
+    <h2 id="suspendReasonTitle">Suspend customer</h2>
+    <p id="suspendReasonCustomer"></p>
+    <label for="suspendReasonInput">Reason for suspension</label>
+    <textarea id="suspendReasonInput" maxlength="1000" required placeholder="Enter the reason for suspending this customer"></textarea>
+    <div class="user-actions">
+      <button class="btn secondary" type="button" id="cancelSuspendReason">Cancel</button>
+      <button class="btn" type="submit">Continue</button>
+    </div>
+    <div class="feedback error" id="suspendReasonFeedback" role="status"></div>
+  </form>
+</dialog>
 <div class="login-state" id="gate"><h2>Checking administrator access</h2><p class="muted" id="gateMessage">Please wait…</p><p><a href="admin-login.html">Go to sign in</a></p></div>
 <script src="dropdown.js"></script>
 <script src="admin-console.js"></script>

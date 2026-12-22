@@ -58,6 +58,13 @@ select:not(.wallet-native-select) option:checked{background:#dff5f7;color:#155e6
 .small-btn{padding:7px 10px;font-size:12.4px}
 .user-id{font-family:monospace;font-size:12.4px;color:#71808b}
 .user-actions{display:flex;gap:6px;align-items:center}
+.suspend-reason-dialog{width:min(520px,calc(100% - 32px));border:0;border-radius:10px;padding:24px;color:var(--ink);box-shadow:var(--shadow)}
+.suspend-reason-dialog::backdrop{background:rgba(0,0,0,.45)}
+.suspend-reason-dialog h2{margin:0 0 10px;font-size:20px}
+.suspend-reason-dialog p{color:var(--muted);overflow-wrap:anywhere}
+.suspend-reason-dialog label{display:block;margin:14px 0 7px;font-size:13.5px}
+.suspend-reason-dialog textarea{display:block;width:100%;min-height:110px;resize:vertical}
+.suspend-reason-dialog .user-actions{justify-content:flex-end;margin-top:12px}
 
 /* Navigation & Hamburger */
 .topbar .admin-nav{display:flex;align-items:center;gap:3px;flex:1;min-width:0;margin:0 8px;padding:0;overflow-x:auto;scrollbar-width:thin}

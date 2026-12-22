@@ -62,27 +62,47 @@ Deno.serve(async (req) => {
     const user = userResult.user;
     if (authError || !user) return json({ error: 'Your session is invalid. Please sign in again.' }, 401);
 
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles')
+      .select('account_status')
+      .eq('id', user.id)
+      .maybeSingle();
+    if (profileError) throw new Error(`Could not verify account access: ${profileError.message}`);
+    if (!profile || String(profile.account_status || '').toLowerCase() === 'suspended') {
+      return json({ error: 'This account is suspended and cannot perform account operations.' }, 403);
+    }
+    const { data: activeSuspension, error: suspensionError } = await supabase
+      .from('account_suspension_history')
+      .select('id')
+      .eq('user_id', user.id)
+      .is('reactivated_at', null)
+      .limit(1)
+      .maybeSingle();
+    if (suspensionError) throw new Error(`Could not verify account suspension: ${suspensionError.message}`);
+    if (activeSuspension) {
+      return json({ error: 'This account is suspended and cannot perform account operations.' }, 403);
+    }
+
     const { data: wallets, error: walletsError } = await supabase
       .from('wallets')
       .select('id, currency_code')
       .eq('user_id', user.id);
     if (walletsError) throw new Error(`Could not verify account wallets: ${walletsError.message}`);
 
-    const walletIds = (wallets || []).map((wallet) => wallet.id);
-    const { data: balances, error: balancesError } = walletIds.length
-      ? await supabase
-        .from('wallet_balances')
-        .select('wallet_id, balance')
-        .in('wallet_id', walletIds)
-      : { data: [], error: null };
-    if (balancesError) throw new Error(`Could not verify wallet balances: ${balancesError.message}`);
-
-    const balancesByWallet = new Map((balances || []).map((row) => [String(row.wallet_id), row]));
     const selectedWallet = (wallets || []).find((wallet) =>
       String(wallet.currency_code || '').toUpperCase() === currency
     );
     if (!selectedWallet) return json({ error: `No ${currency} wallet is linked to this account.` }, 400);
-    const selectedBalance = Number(balancesByWallet.get(String(selectedWallet.id))?.balance ?? 0);
+
+    const { data: walletBalance, error: balancesError } = await supabase
+      .from('wallet_balances')
+      .select('balance')
+      .eq('wallet_id', selectedWallet.id)
+      .eq('user_id', user.id)
+      .maybeSingle();
+    if (balancesError) throw new Error(`Could not verify wallet balance: ${balancesError.message}`);
+
+    const selectedBalance = Number(walletBalance?.balance ?? 0);
     if (!Number.isFinite(selectedBalance) || selectedBalance < COPY_MINIMUM_WALLET_BALANCE) {
       return json({ error: `Keep at least 200 ${currency} in that wallet to copy a trader.` }, 400);
     }
